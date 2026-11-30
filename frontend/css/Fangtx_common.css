@@ -1,0 +1,260 @@
+/* 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy */
+
+:root {
+  --Fangtx-bg: #0d0d10;
+  --Fangtx-surface: #1b1b20;
+  --Fangtx-surface2: #25252b;
+  --Fangtx-line: rgba(255, 255, 255, 0.08);
+  --Fangtx-text: #f3f3f5;
+  --Fangtx-muted: #9595a0;
+  --Fangtx-red: #ff5a4e;
+  --Fangtx-orange: #ff9f43;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body.Fangtx_appBody {
+  min-height: 100vh;
+  background: #08080a;
+  color: var(--Fangtx-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Fangtx_phone {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  max-height: 900px;
+  background: var(--Fangtx-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.65);
+}
+
+.Fangtx_statusBar {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.Fangtx_statusRight { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.Fangtx_battery {
+  width: 20px; height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  opacity: 0.9;
+}
+.Fangtx_battery::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 2px; bottom: 2px;
+  width: 70%;
+  background: currentColor;
+  border-radius: 1px;
+}
+.Fangtx_battery::after {
+  content: "";
+  position: absolute;
+  right: -3px; top: 3px;
+  width: 2px; height: 4px;
+  background: currentColor;
+  border-radius: 0 1px 1px 0;
+}
+
+.Fangtx_header { flex: 0 0 auto; padding: 2px 16px 0; }
+
+.Fangtx_searchRow { display: flex; align-items: center; gap: 12px; }
+
+.Fangtx_searchBar {
+  flex: 1;
+  height: 40px;
+  border-radius: 22px;
+  background: #26262c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: #9c9ca6;
+  min-width: 0;
+}
+.Fangtx_searchBar svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.Fangtx_searchBar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--Fangtx-text);
+  font-size: 13px;
+  font-family: inherit;
+}
+.Fangtx_searchBar input::placeholder { color: #8d8d97; }
+
+.Fangtx_headerAction {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d9d9de;
+  font-size: 13px;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.Fangtx_headerAction svg { width: 20px; height: 20px; }
+
+.Fangtx_topTabs {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 14px 0 10px;
+  white-space: nowrap;
+}
+.Fangtx_topTabs::-webkit-scrollbar { display: none; }
+.Fangtx_topTab {
+  position: relative;
+  font-size: 15px;
+  color: #8f8f99;
+  background: none;
+  border: none;
+  padding: 0 0 8px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.Fangtx_topTab.Fangtx_active { color: #fff; font-weight: 700; font-size: 17px; }
+.Fangtx_topTab.Fangtx_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--Fangtx-red);
+  transform: translateX(-50%);
+}
+
+.Fangtx_main {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: 4px 16px 18px;
+}
+.Fangtx_main::-webkit-scrollbar { display: none; }
+
+.Fangtx_bottomNav {
+  flex: 0 0 auto;
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: #161619;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: stretch;
+}
+.Fangtx_navItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #82828d;
+  text-decoration: none;
+  font-size: 11px;
+  transition: color 0.2s ease;
+}
+.Fangtx_navItem svg { width: 23px; height: 23px; }
+.Fangtx_navItem:hover { color: #d6d6dc; }
+.Fangtx_navItem.Fangtx_active { color: var(--Fangtx-red); font-weight: 600; }
+.Fangtx_navItem.Fangtx_active svg { filter: drop-shadow(0 3px 8px rgba(255, 90, 78, 0.4)); }
+
+.Fangtx_card {
+  background: var(--Fangtx-surface);
+  border: 1px solid var(--Fangtx-line);
+  border-radius: 16px;
+  padding: 15px;
+}
+.Fangtx_muted { color: var(--Fangtx-muted); }
+.Fangtx_accent { color: var(--Fangtx-red); }
+
+.Fangtx_cover {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--Fangtx_coverColor, #7a1f1f), #131318 92%);
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+  isolation: isolate;
+}
+.Fangtx_cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.22), transparent 58%),
+    linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.6));
+  z-index: -1;
+}
+.Fangtx_coverText {
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  word-break: break-all;
+}
+.Fangtx_coverBadge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 9px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.Fangtx_coverBadge.Fangtx_green { background: #1f9d6b; border-color: transparent; }
+
+.Fangtx_sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 2px 12px;
+}
+.Fangtx_sectionTitle h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.Fangtx_sectionTitle span { font-size: 11px; color: var(--Fangtx-muted); }
+
+.Fangtx_pill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 90, 78, 0.14);
+  color: #ff9d92;
+  border: 1px solid rgba(255, 90, 78, 0.28);
+}
+
+@media (min-width: 520px) {
+  .Fangtx_phone { border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.1); }
+}

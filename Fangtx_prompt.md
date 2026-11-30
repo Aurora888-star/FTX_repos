@@ -1,0 +1,7 @@
+<!-- 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy -->
+
+# Fangtx_prompt.md — AI 开发指令记录（追加写入）
+
+| 时间 | 提示词全文 | 大模型名称 |
+| --- | --- | --- |
+| 2026-11-30 14:35:00 | 请初始化本项目：<br>1、 git init + .gitignore（排除 node_modules、.env）+ 首次提交<br>2、按 AGENTS.md 规则创建前后端目录骨架、安装依赖、<br>3、创建前端首页index.html，包括姓名FTX、学号24001010733、项目名称：番茄读书、项目类别：模仿，所有完成的html页面的超链接。有canvas背景动画。主体是页面链接导航。页面美观。<br>4、创建readme.md，在根目录下，包括学号、姓名。@image#1:4d28776386d8a7086dc3fe3abdbc6d84_compress.jpg @image#2:2e5665eaff60d9b38ebc7ab45638dce9_compress.jpg @image#3:c7d48076e92a770b93a3c1eec13d7a1a_compress.jpg @image#4:dd2414177d3b173e53171a8fb6546a3b_compress.jpg @image#5:6f9015c00780d1de6c0021f8651eff0a_compress.jpg 参考这几个页面，但是我不要赚钱模块的，所以就是底部导航栏一共四块 | Tencent Hunyuan Hy |

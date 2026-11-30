@@ -1,0 +1,103 @@
+/* 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy */
+
+const Fangtx_fallbackShelf = [
+  { Fangtx_title: '十日终焉', Fangtx_type: '阅读', Fangtx_progress: '1章/1496章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#8e1b1b', Fangtx_cover_text: '十日终焉' },
+  { Fangtx_title: '我不是戏神', Fangtx_type: '阅读', Fangtx_progress: '1章/1928章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#b7332e', Fangtx_cover_text: '我不是戏神' },
+  { Fangtx_title: '漫剧合集', Fangtx_type: '漫剧', Fangtx_progress: '共6部', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#2f3a4a', Fangtx_cover_text: '漫剧合集' },
+  { Fangtx_title: '我以香火弑神', Fangtx_type: '阅读', Fangtx_progress: '1章/489章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#a8791f', Fangtx_cover_text: '香火弑神' },
+  { Fangtx_title: '罪名不朽', Fangtx_type: '阅读', Fangtx_progress: '88章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#1f4f6d', Fangtx_cover_text: '罪名不朽' },
+  { Fangtx_title: '灵异复苏，永夜降临', Fangtx_type: '阅读', Fangtx_progress: '1章/1174章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#24425c', Fangtx_cover_text: '灵异复苏' },
+  { Fangtx_title: '我说不出口的，都是假话', Fangtx_type: '漫剧', Fangtx_progress: '更新至32集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话' },
+  { Fangtx_title: '规则怪谈除这七本神作', Fangtx_type: '漫剧', Fangtx_progress: '更新至18集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本' },
+  { Fangtx_title: '你们拜正神啊', Fangtx_type: '阅读', Fangtx_progress: '24章/8892章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#6b2d8f', Fangtx_cover_text: '拜我邪神' }
+];
+
+let Fangtx_allShelfItems = Fangtx_fallbackShelf;
+let Fangtx_showAllShelf = false;
+
+function Fangtx_renderShelf(Fangtx_items) {
+  const Fangtx_grid = document.getElementById('Fangtx_shelfGrid');
+  if (!Fangtx_grid) return;
+  const Fangtx_visible = Fangtx_showAllShelf ? Fangtx_items : Fangtx_items.slice(0, 6);
+  let Fangtx_html = '';
+  for (const Fangtx_item of Fangtx_visible) {
+    const Fangtx_badgeClass = Fangtx_item.Fangtx_status_badge === '完结' || Fangtx_item.Fangtx_status_badge === '漫剧' ? ' Fangtx_green' : '';
+    Fangtx_html += '<article class="Fangtx_shelfItem" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
+      + '<div class="Fangtx_cover Fangtx_shelfCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_color) + '">'
+      + '<span class="Fangtx_coverBadge' + Fangtx_badgeClass + '">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_status_badge) + '</span>'
+      + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_text) + '</span></div>'
+      + '<span class="Fangtx_shelfDots">⋮</span>'
+      + '<div class="Fangtx_shelfTitle">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '</div>'
+      + '<div class="Fangtx_shelfProgress">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_progress) + '</div></article>';
+  }
+  Fangtx_grid.innerHTML = Fangtx_html;
+  const Fangtx_expandBtn = document.getElementById('Fangtx_expandBtn');
+  if (Fangtx_expandBtn) {
+    Fangtx_expandBtn.style.display = Fangtx_items.length > 6 ? 'block' : 'none';
+    Fangtx_expandBtn.textContent = Fangtx_showAllShelf ? '收起 ⌃' : '展开全部 ⌄';
+  }
+}
+
+async function Fangtx_loadShelf(Fangtx_type) {
+  const Fangtx_url = '/api/shelf' + (Fangtx_type && Fangtx_type !== '全部' ? '?type=' + encodeURIComponent(Fangtx_type) : '');
+  const Fangtx_data = await Fangtx_fetchData(Fangtx_url);
+  let Fangtx_items = Fangtx_data && Fangtx_data.shelf ? Fangtx_data.shelf : Fangtx_fallbackShelf;
+  if (Fangtx_type && Fangtx_type !== '全部' && Fangtx_items.length === 0) {
+    Fangtx_items = Fangtx_fallbackShelf.filter(function (Fangtx_item) { return Fangtx_item.Fangtx_type === Fangtx_type; });
+  }
+  Fangtx_allShelfItems = Fangtx_items;
+  Fangtx_renderShelf(Fangtx_items);
+}
+
+function Fangtx_renderRecommendations(Fangtx_dramas) {
+  const Fangtx_grid = document.getElementById('Fangtx_recoGrid');
+  if (!Fangtx_grid) return;
+  let Fangtx_html = '';
+  for (const Fangtx_drama of Fangtx_dramas.slice(0, 2)) {
+    Fangtx_html += '<article class="Fangtx_recoCard">'
+      + '<div class="Fangtx_cover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_color) + '">'
+      + '<span class="Fangtx_recoBadge">爆款</span>'
+      + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_text) + '</span></div>'
+      + '<div class="Fangtx_recoTitle">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_title) + '</div></article>';
+  }
+  Fangtx_grid.innerHTML = Fangtx_html;
+}
+
+async function Fangtx_initBookshelf() {
+  Fangtx_renderNav('bookshelf');
+
+  const Fangtx_searchBtn = document.getElementById('Fangtx_searchBtn');
+  const Fangtx_moreBtn = document.getElementById('Fangtx_moreBtn');
+  if (Fangtx_searchBtn) {
+    Fangtx_searchBtn.innerHTML = Fangtx_icons.search;
+    Fangtx_searchBtn.addEventListener('click', function () { console.log('[Fangtx_bookshelf] 打开搜索'); });
+  }
+  if (Fangtx_moreBtn) {
+    Fangtx_moreBtn.innerHTML = Fangtx_icons.more;
+    Fangtx_moreBtn.addEventListener('click', function () { console.log('[Fangtx_bookshelf] 打开更多菜单'); });
+  }
+
+  await Fangtx_loadShelf('全部');
+
+  Fangtx_setupTabs('Fangtx_filterRow', async function (Fangtx_value) {
+    Fangtx_showAllShelf = false;
+    await Fangtx_loadShelf(Fangtx_value);
+  });
+
+  const Fangtx_expandBtn = document.getElementById('Fangtx_expandBtn');
+  if (Fangtx_expandBtn) {
+    Fangtx_expandBtn.addEventListener('click', function () {
+      Fangtx_showAllShelf = !Fangtx_showAllShelf;
+      console.log('[Fangtx_bookshelf] 展开全部：' + Fangtx_showAllShelf);
+      Fangtx_renderShelf(Fangtx_allShelfItems);
+    });
+  }
+
+  const Fangtx_data = await Fangtx_fetchData('/api/shortplays');
+  Fangtx_renderRecommendations(Fangtx_data && Fangtx_data.shortplays ? Fangtx_data.shortplays : [
+    { Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话', Fangtx_title: '我说不出口的，都是假话' },
+    { Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本', Fangtx_title: '规则怪谈：这七本神作不服来辩' }
+  ]);
+}
+
+Fangtx_initBookshelf();

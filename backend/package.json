@@ -1,0 +1,17 @@
+{
+  "_comment": "姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy",
+  "name": "fangtx-reading",
+  "version": "1.0.0",
+  "private": true,
+  "description": "番茄读书 - 模仿类阅读产品前后端项目",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.1"
+  }
+}

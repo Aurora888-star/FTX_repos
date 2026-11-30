@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书架 - 番茄读书</title>
+  <link rel="stylesheet" href="css/Fangtx_common.css">
+  <link rel="stylesheet" href="css/Fangtx_pages.css">
+</head>
+<body class="Fangtx_appBody">
+  <div class="Fangtx_phone">
+    <div class="Fangtx_statusBar">
+      <span>14:30</span>
+      <span class="Fangtx_statusRight"><span>5G</span><span>◕</span><span class="Fangtx_battery"></span></span>
+    </div>
+
+    <header class="Fangtx_header">
+      <div class="Fangtx_searchRow" style="justify-content:space-between">
+        <div style="display:flex;gap:20px;align-items:center;font-size:16px">
+          <strong>书架</strong><span class="Fangtx_muted">历史</span><span class="Fangtx_muted">收藏</span><span class="Fangtx_muted">圈子</span>
+        </div>
+        <div style="display:flex;gap:14px;color:#d9d9de">
+          <button class="Fangtx_headerAction" type="button" aria-label="搜索" id="Fangtx_searchBtn"></button>
+          <button class="Fangtx_headerAction" type="button" aria-label="更多" id="Fangtx_moreBtn"></button>
+        </div>
+      </div>
+      <div class="Fangtx_filterRow" id="Fangtx_filterRow">
+        <button class="Fangtx_filterChip Fangtx_active" data-value="全部" type="button">全部</button>
+        <button class="Fangtx_filterChip" data-value="阅读" type="button">阅读</button>
+        <button class="Fangtx_filterChip" data-value="漫剧" type="button">漫剧</button>
+        <button class="Fangtx_filterChip" data-value="出版" type="button">出版</button>
+        <span class="Fangtx_filterRight">⚑ 筛选</span>
+      </div>
+    </header>
+
+    <main class="Fangtx_main">
+      <div class="Fangtx_shelfGrid" id="Fangtx_shelfGrid"></div>
+      <button class="Fangtx_expandBtn" id="Fangtx_expandBtn" type="button">展开全部 ⌄</button>
+
+      <div class="Fangtx_sectionTitle"><h3>为你推荐</h3><span>根据书架内容推荐</span></div>
+      <div class="Fangtx_recoGrid" id="Fangtx_recoGrid"></div>
+    </main>
+
+    <nav class="Fangtx_bottomNav" id="Fangtx_nav"></nav>
+  </div>
+
+  <script src="js/Fangtx_common.js"></script>
+  <script src="js/Fangtx_bookshelf.js"></script>
+</body>
+</html>

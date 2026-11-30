@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书城 - 番茄读书</title>
+  <link rel="stylesheet" href="css/Fangtx_common.css">
+  <link rel="stylesheet" href="css/Fangtx_pages.css">
+</head>
+<body class="Fangtx_appBody">
+  <div class="Fangtx_phone">
+    <div class="Fangtx_statusBar">
+      <span>14:28</span>
+      <span class="Fangtx_statusRight"><span>5G</span><span>◕</span><span class="Fangtx_battery"></span></span>
+    </div>
+
+    <header class="Fangtx_header">
+      <div class="Fangtx_searchRow">
+        <label class="Fangtx_searchBar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="text" id="Fangtx_searchInput" placeholder="搜书名、作者，找好书">
+        </label>
+        <button class="Fangtx_headerAction" id="Fangtx_categoryBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          分类
+        </button>
+      </div>
+      <div class="Fangtx_topTabs" id="Fangtx_tabs">
+        <button class="Fangtx_topTab Fangtx_active" data-value="推荐" type="button">推荐</button>
+        <button class="Fangtx_topTab" data-value="悬疑脑洞" type="button">悬疑</button>
+        <button class="Fangtx_topTab" data-value="都市异能" type="button">小说</button>
+        <button class="Fangtx_topTab" data-value="东方玄幻" type="button">听书</button>
+        <button class="Fangtx_topTab" data-value="都市高武" type="button">看剧</button>
+        <button class="Fangtx_topTab" data-value="灵异奇谈" type="button">经典</button>
+        <button class="Fangtx_topTab" data-value="悬疑推理" type="button">短篇</button>
+      </div>
+    </header>
+
+    <main class="Fangtx_main">
+      <section class="Fangtx_rankCard">
+        <div class="Fangtx_rankHead">
+          <h2>推荐榜</h2>
+          <div class="Fangtx_rankSubTabs"><span>完本榜</span><span>巅峰榜</span><span>新书榜</span></div>
+          <span class="Fangtx_rankMore">完整榜单 ›</span>
+        </div>
+        <div class="Fangtx_rankGrid" id="Fangtx_rankGrid"></div>
+      </section>
+
+      <div class="Fangtx_sectionTitle"><h3>热门漫剧</h3><span>换一换 ›</span></div>
+      <div class="Fangtx_promoGrid" id="Fangtx_promoGrid"></div>
+
+      <div class="Fangtx_sectionTitle"><h3>猜你喜欢</h3><span>根据你的阅读记录</span></div>
+      <div class="Fangtx_promoGrid" id="Fangtx_likeGrid"></div>
+    </main>
+
+    <nav class="Fangtx_bottomNav" id="Fangtx_nav"></nav>
+  </div>
+
+  <script src="js/Fangtx_common.js"></script>
+  <script src="js/Fangtx_bookstore.js"></script>
+</body>
+</html>

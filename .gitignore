@@ -1,0 +1,18 @@
+# 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+
+# 依赖目录
+node_modules/
+
+# 环境变量（含数据库密码，禁止提交）
+.env
+**/.env
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 编辑器临时文件
+.vscode/
+.idea/
+*.swp

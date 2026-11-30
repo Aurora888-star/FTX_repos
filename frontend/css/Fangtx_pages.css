@@ -152,17 +152,6 @@
 .Fangtx_funcIcon svg { width: 21px; height: 21px; }
 .Fangtx_funcDot { position: absolute; top: -4px; right: -4px; background: var(--Fangtx-orange); color: #fff; font-size: 9px; padding: 2px 5px; border-radius: 8px; }
 
-.Fangtx_walletCard { margin-top: 14px; background: #1b1b20; border: 1px solid var(--Fangtx-line); border-radius: 16px; padding: 18px 16px; }
-.Fangtx_walletRow { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--Fangtx-muted); }
-.Fangtx_walletRow b { color: #fff; font-size: 17px; margin-left: 5px; }
-.Fangtx_walletRow .Fangtx_withdraw { margin-left: auto; color: #2fbf71; display: flex; align-items: center; gap: 4px; }
-.Fangtx_welfare {
-  margin-top: 15px; padding: 11px 12px; border-radius: 10px; background: #2a2320;
-  display: flex; align-items: center; gap: 10px; font-size: 12px; color: #d9c2b5;
-}
-.Fangtx_welfareTag { background: #7a3b26; color: #ffd3b8; padding: 2px 6px; border-radius: 4px; font-size: 10px; }
-.Fangtx_welfareBtn { margin-left: auto; color: var(--Fangtx-orange); font-weight: 600; }
-
 .Fangtx_recentCard { margin-top: 14px; padding: 13px; border-radius: 14px; background: #1b1b20; border: 1px solid var(--Fangtx-line); display: flex; align-items: center; gap: 12px; }
 .Fangtx_recentThumb { width: 46px; height: 60px; flex: 0 0 auto; }
 .Fangtx_recentInfo { flex: 1; min-width: 0; }

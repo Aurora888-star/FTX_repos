@@ -74,10 +74,6 @@ async function Fangtx_loadProfile() {
       + '<span><b>' + Fangtx_user.Fangtx_likes + '</b>获赞</span>'
       + '<span><b>' + Fangtx_user.Fangtx_rescue + '</b>拯救书荒</span>';
   }
-  const Fangtx_gold = document.getElementById('Fangtx_gold');
-  if (Fangtx_gold) Fangtx_gold.textContent = Fangtx_user.Fangtx_gold;
-  const Fangtx_balance = document.getElementById('Fangtx_balance');
-  if (Fangtx_balance) Fangtx_balance.textContent = Number(Fangtx_user.Fangtx_balance).toFixed(2);
 }
 
 async function Fangtx_initProfile() {
@@ -96,13 +92,6 @@ async function Fangtx_initProfile() {
   }
   if (Fangtx_menuBtn) Fangtx_menuBtn.addEventListener('click', function () { console.log('[Fangtx_profile] 打开菜单'); });
 
-  const Fangtx_welfareBtn = document.getElementById('Fangtx_welfareBtn');
-  if (Fangtx_welfareBtn) {
-    Fangtx_welfareBtn.addEventListener('click', function () {
-      console.log('[Fangtx_profile] 领取今日专属福利');
-      Fangtx_welfareBtn.textContent = '已领取';
-    });
-  }
 }
 
 Fangtx_initProfile();

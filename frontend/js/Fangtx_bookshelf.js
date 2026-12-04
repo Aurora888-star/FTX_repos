@@ -1,19 +1,23 @@
 /* 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy */
 
 const Fangtx_fallbackShelf = [
-  { Fangtx_title: '十日终焉', Fangtx_type: '阅读', Fangtx_progress: '1章/1496章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#8e1b1b', Fangtx_cover_text: '十日终焉' },
-  { Fangtx_title: '我不是戏神', Fangtx_type: '阅读', Fangtx_progress: '1章/1928章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#b7332e', Fangtx_cover_text: '我不是戏神' },
-  { Fangtx_title: '漫剧合集', Fangtx_type: '漫剧', Fangtx_progress: '共6部', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#2f3a4a', Fangtx_cover_text: '漫剧合集' },
-  { Fangtx_title: '我以香火弑神', Fangtx_type: '阅读', Fangtx_progress: '1章/489章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#a8791f', Fangtx_cover_text: '香火弑神' },
-  { Fangtx_title: '罪名不朽', Fangtx_type: '阅读', Fangtx_progress: '88章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#1f4f6d', Fangtx_cover_text: '罪名不朽' },
-  { Fangtx_title: '灵异复苏，永夜降临', Fangtx_type: '阅读', Fangtx_progress: '1章/1174章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#24425c', Fangtx_cover_text: '灵异复苏' },
-  { Fangtx_title: '我说不出口的，都是假话', Fangtx_type: '漫剧', Fangtx_progress: '更新至32集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话' },
-  { Fangtx_title: '规则怪谈除这七本神作', Fangtx_type: '漫剧', Fangtx_progress: '更新至18集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本' },
-  { Fangtx_title: '你们拜正神啊', Fangtx_type: '阅读', Fangtx_progress: '24章/8892章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#6b2d8f', Fangtx_cover_text: '拜我邪神' }
+  { Fangtx_id: 1, Fangtx_book_id: 1, Fangtx_title: '十日终焉', Fangtx_type: '阅读', Fangtx_progress: '1章/1496章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#8e1b1b', Fangtx_cover_text: '十日终焉' },
+  { Fangtx_id: 2, Fangtx_book_id: 2, Fangtx_title: '我不是戏神', Fangtx_type: '阅读', Fangtx_progress: '1章/1928章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#b7332e', Fangtx_cover_text: '我不是戏神' },
+  { Fangtx_id: 3, Fangtx_book_id: 3, Fangtx_title: '漫剧合集', Fangtx_type: '漫剧', Fangtx_progress: '共6部', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#2f3a4a', Fangtx_cover_text: '漫剧合集' },
+  { Fangtx_id: 4, Fangtx_book_id: 4, Fangtx_title: '我以香火弑神', Fangtx_type: '阅读', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#a8791f', Fangtx_cover_text: '香火弑神' },
+  { Fangtx_id: 5, Fangtx_book_id: 5, Fangtx_title: '罪名不朽', Fangtx_type: '阅读', Fangtx_progress: '88章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#1f4f6d', Fangtx_cover_text: '罪名不朽' },
+  { Fangtx_id: 7, Fangtx_book_id: 7, Fangtx_title: '我说不出口的，都是假话', Fangtx_type: '漫剧', Fangtx_progress: '更新至32集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话' },
+  { Fangtx_id: 8, Fangtx_book_id: 8, Fangtx_title: '规则怪谈除这七本神作', Fangtx_type: '漫剧', Fangtx_progress: '更新至18集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本' },
+  { Fangtx_id: 9, Fangtx_book_id: 9, Fangtx_title: '你们拜正神啊', Fangtx_type: '阅读', Fangtx_progress: '24章/8892章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#6b2d8f', Fangtx_cover_text: '拜我邪神' },
+  { Fangtx_id: 10, Fangtx_book_id: 20, Fangtx_title: '请活到天明时分', Fangtx_type: '阅读', Fangtx_progress: '69章/375章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#3a3f5c', Fangtx_cover_text: '活到天明' },
+  { Fangtx_id: 11, Fangtx_book_id: 21, Fangtx_title: '如果森林有童话', Fangtx_type: '出版', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#3f5c46', Fangtx_cover_text: '森林童话' },
+  { Fangtx_id: 12, Fangtx_book_id: 22, Fangtx_title: '全球躲猫猫，到底谁才是诡异啊', Fangtx_type: '阅读', Fangtx_progress: '105章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#4a3a5c', Fangtx_cover_text: '躲猫猫' },
+  { Fangtx_id: 13, Fangtx_book_id: 23, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨' }
 ];
 
 let Fangtx_allShelfItems = Fangtx_fallbackShelf;
-let Fangtx_showAllShelf = false;
+/* 默认展开全部，新增书籍无需再点“展开全部”即可看到 */
+let Fangtx_showAllShelf = true;
 
 function Fangtx_renderShelf(Fangtx_items) {
   const Fangtx_grid = document.getElementById('Fangtx_shelfGrid');
@@ -22,13 +26,13 @@ function Fangtx_renderShelf(Fangtx_items) {
   let Fangtx_html = '';
   for (const Fangtx_item of Fangtx_visible) {
     const Fangtx_badgeClass = Fangtx_item.Fangtx_status_badge === '完结' || Fangtx_item.Fangtx_status_badge === '漫剧' ? ' Fangtx_green' : '';
-    Fangtx_html += '<article class="Fangtx_shelfItem" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
+    Fangtx_html += '<a class="Fangtx_shelfItem" href="detail.html?id=' + (Fangtx_item.Fangtx_book_id || 1) + '" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
       + '<div class="Fangtx_cover Fangtx_shelfCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_color) + '">'
       + '<span class="Fangtx_coverBadge' + Fangtx_badgeClass + '">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_status_badge) + '</span>'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_text) + '</span></div>'
       + '<span class="Fangtx_shelfDots">⋮</span>'
       + '<div class="Fangtx_shelfTitle">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '</div>'
-      + '<div class="Fangtx_shelfProgress">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_progress) + '</div></article>';
+      + '<div class="Fangtx_shelfProgress">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_progress) + '</div></a>';
   }
   Fangtx_grid.innerHTML = Fangtx_html;
   const Fangtx_expandBtn = document.getElementById('Fangtx_expandBtn');

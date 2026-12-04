@@ -9,30 +9,6 @@
 }
 .Fangtx_statusLeft { display: flex; align-items: center; gap: 6px; }
 .Fangtx_statusApps { font-size: 11px; letter-spacing: -2px; opacity: 0.9; }
-.Fangtx_island {
-  position: absolute;
-  left: 50%;
-  top: 3px;
-  transform: translateX(-50%);
-  height: 28px;
-  min-width: 116px;
-  padding: 0 14px;
-  border-radius: 18px;
-  background: #050506;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 11px;
-  color: #d8d8de;
-}
-.Fangtx_islandDot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: #ffb648;
-  box-shadow: 0 0 8px #ffb648;
-}
-.Fangtx_island b { font-weight: 600; }
 .Fangtx_statusRight { gap: 6px; font-size: 10px; }
 .Fangtx_batteryPercent { font-size: 10px; }
 

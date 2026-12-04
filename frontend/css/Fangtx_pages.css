@@ -353,3 +353,28 @@
 .Fangtx_modalFoot { display: flex; gap: 10px; padding: 12px 16px 18px; border-top: 1px solid var(--Fangtx-line); }
 .Fangtx_modalFoot .Fangtx_ghostBtn { flex: 0 0 90px; }
 .Fangtx_formError { min-height: 16px; font-size: 11px; color: #ff8b7d; }
+
+/* 个人资料详情页：头像、真实账号字段 */
+.Fangtx_avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.Fangtx_profileDetailHero {
+  display: flex; align-items: center; gap: 14px; padding: 16px 4px 18px;
+  border-bottom: 1px solid var(--Fangtx-line);
+}
+.Fangtx_detailAvatar { width: 64px; height: 64px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+.Fangtx_loginHint {
+  margin: 14px 0 0; padding: 11px 13px; border-radius: 12px;
+  background: rgba(255, 160, 60, 0.08); border: 1px solid rgba(255, 160, 60, 0.24);
+  font-size: 11px; line-height: 1.7; color: #e8b98a;
+}
+.Fangtx_loginHint a { color: #ffb26b; margin-left: 6px; text-decoration: none; }
+.Fangtx_infoList {
+  background: #1b1b20; border: 1px solid var(--Fangtx-line); border-radius: 14px; overflow: hidden;
+}
+.Fangtx_infoRow {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 10px 14px; font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.Fangtx_infoRow:last-child { border-bottom: none; }
+.Fangtx_infoRow span { color: var(--Fangtx-muted); flex: 0 0 auto; }
+.Fangtx_infoRow b { color: #f1f1f5; font-weight: 600; text-align: right; word-break: break-all; }

@@ -121,3 +121,73 @@ INSERT INTO Fangtx_users (Fangtx_nickname, Fangtx_avatar_color, Fangtx_following
 ('摸鱼看小说', '#3498db', 3, 21, 96, 2, 55, 3.40),
 ('深夜书房', '#1abc9c', 41, 190, 1102, 24, 620, 48.90),
 ('阅读狂魔', '#e74c3c', 77, 512, 2650, 43, 1500, 128.00);
+
+---
+
+## 2026-12-04 用户表升级（登录注册 / 加密密码 / 角色鉴权）
+
+> 为支持实验指导书要求的登录注册、登录态保持与后台鉴权，对 `Fangtx_users` 增加登录字段。以下语句按执行顺序追加；`Fangtx_init.sql` 已同步为最终结构，新机器可直接执行该脚本重建。
+
+### 方案 A：已有数据库就地升级
+
+```sql
+USE fangtx_reading;
+
+ALTER TABLE Fangtx_users
+  ADD COLUMN Fangtx_username VARCHAR(50) NOT NULL DEFAULT '' COMMENT '登录账号' AFTER Fangtx_id,
+  ADD COLUMN Fangtx_password VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'scrypt加密密码' AFTER Fangtx_username,
+  ADD COLUMN Fangtx_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：user/admin' AFTER Fangtx_password,
+  ADD COLUMN Fangtx_email VARCHAR(100) NOT NULL DEFAULT '' COMMENT '邮箱',
+  ADD COLUMN Fangtx_phone VARCHAR(20) NOT NULL DEFAULT '' COMMENT '手机号',
+  ADD UNIQUE KEY Fangtx_uk_username (Fangtx_username);
+
+-- 为原有 8 条测试数据补齐账号与加密密码（统一测试密码 123456）
+UPDATE Fangtx_users SET Fangtx_username='fangtx', Fangtx_role='admin', Fangtx_password='scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1' WHERE Fangtx_id=1;
+UPDATE Fangtx_users SET Fangtx_username='nightreader' WHERE Fangtx_id=2;
+UPDATE Fangtx_users SET Fangtx_username='tomato' WHERE Fangtx_id=3;
+UPDATE Fangtx_users SET Fangtx_username='booksea' WHERE Fangtx_id=4;
+UPDATE Fangtx_users SET Fangtx_username='dramafan' WHERE Fangtx_id=5;
+UPDATE Fangtx_users SET Fangtx_username='slacker' WHERE Fangtx_id=6;
+UPDATE Fangtx_users SET Fangtx_username='midnight' WHERE Fangtx_id=7;
+UPDATE Fangtx_users SET Fangtx_username='crazyreader' WHERE Fangtx_id=8;
+UPDATE Fangtx_users SET Fangtx_password='scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1' WHERE Fangtx_id BETWEEN 1 AND 8;
+```
+
+### 方案 B：按最终结构完整重建用户表（推荐）
+
+```sql
+USE fangtx_reading;
+
+DROP TABLE IF EXISTS Fangtx_users;
+CREATE TABLE Fangtx_users (
+  Fangtx_id INT NOT NULL AUTO_INCREMENT,
+  Fangtx_username VARCHAR(50) NOT NULL COMMENT '登录账号',
+  Fangtx_password VARCHAR(255) NOT NULL COMMENT 'scrypt加密后的密码',
+  Fangtx_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：user普通用户/admin管理员',
+  Fangtx_nickname VARCHAR(60) NOT NULL COMMENT '昵称',
+  Fangtx_avatar_color VARCHAR(20) NOT NULL DEFAULT '#4a90d9' COMMENT '头像底色',
+  Fangtx_following INT NOT NULL DEFAULT 0 COMMENT '关注数',
+  Fangtx_fans INT NOT NULL DEFAULT 0 COMMENT '粉丝数',
+  Fangtx_likes INT NOT NULL DEFAULT 0 COMMENT '获赞数',
+  Fangtx_rescue INT NOT NULL DEFAULT 0 COMMENT '拯救书荒数',
+  Fangtx_gold INT NOT NULL DEFAULT 0 COMMENT '金币',
+  Fangtx_balance DECIMAL(10,2) NOT NULL DEFAULT 0.00 COMMENT '余额(元)',
+  Fangtx_email VARCHAR(100) NOT NULL DEFAULT '' COMMENT '邮箱',
+  Fangtx_phone VARCHAR(20) NOT NULL DEFAULT '' COMMENT '手机号',
+  Fangtx_create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (Fangtx_id),
+  UNIQUE KEY Fangtx_uk_username (Fangtx_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_following, Fangtx_fans, Fangtx_likes, Fangtx_rescue, Fangtx_gold, Fangtx_balance, Fangtx_email, Fangtx_phone) VALUES
+('fangtx', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'admin', '喜欢三弦琴的游坦之', '#4a90d9', 1, 0, 0, 0, 0, 1.69, 'fangtx@example.com', '13800000001'),
+('nightreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '夜读人', '#d94a4a', 28, 156, 892, 12, 340, 25.60, 'night@example.com', '13800000002'),
+('tomato', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '一只番茄', '#e67e22', 12, 43, 210, 5, 120, 8.80, 'tomato@example.com', '13800000003'),
+('booksea', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '书海拾贝', '#2ecc71', 56, 302, 1580, 31, 890, 66.30, 'booksea@example.com', '13800000004'),
+('dramafan', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '追剧小分队', '#9b59b6', 9, 88, 430, 7, 210, 15.20, 'drama@example.com', '13800000005'),
+('slacker', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '摸鱼看小说', '#3498db', 3, 21, 96, 2, 55, 3.40, 'slacker@example.com', '13800000006'),
+('midnight', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '深夜书房', '#1abc9c', 41, 190, 1102, 24, 620, 48.90, 'midnight@example.com', '13800000007'),
+('crazyreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '阅读狂魔', '#e74c3c', 77, 512, 2650, 43, 1500, 128.00, 'crazy@example.com', '13800000008');
+```
+
+> 哈希说明：`scrypt$盐$哈希`，测试密码统一为 `123456`。注册接口使用随机盐重新计算；管理员账号为 `fangtx / 123456`。

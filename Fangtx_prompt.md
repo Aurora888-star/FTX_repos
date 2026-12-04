@@ -17,3 +17,5 @@
 | 2026-12-04 11:15:00 | 补齐前台页面到不少于 8 页：新增 list.html、detail.html、search.html、login.html、register.html、ai.html、about.html，详情页通过 URLSearchParams 解析 id；新增 admin.html 后台管理（鉴权拦截、SVG 图表、三实体 CRUD）。产出：7 个前台页面 + 1 个后台页面及对应 JS。 | Tencent Hunyuan Hy |
 | 2026-12-04 11:25:00 | 按指导书第 5、9 条补齐动画与交互：首页增加 canvas 粒子背景、榜单可跳转详情；公共 JS 增加 token 保持与 401 拦截、分页组件、表单校验、搜索历史与返回顶部。产出：Fangtx_common.js、Fangtx_index.js、Fangtx_list.css 等样式与脚本更新。 | Tencent Hunyuan Hy |
 | 2026-12-04 11:35:00 | 按指导书阶段 7 更新过程文档：追加接口文档与数据库变更 SQL，更新 README 页面清单和运行步骤，完善 AI 能力说明。产出：Fangtx_interface.md、Fangtx_database.md、readme.md、Fangtx_prompt.md。 | Tencent Hunyuan Hy |
+| 2026-12-04 11:40:00 | 个人中心改造：把头像换成 frontend/images/tx.png；未登录显示“未登录”，登录后从 /api/user/me 读取真实昵称，ID 保持 24001010733 不变；点击头像区跳转新建 profile-detail.html，展示昵称、ID、手机号、邮箱、用户名等真实注册数据；功能入口把“我的订单/我的预约”改为“我的下载/我的点赞”。产出：profile.html、profile.js、profile-detail.html、Fangtx_profileDetail.js、Fangtx_pages.css。 | Tencent Hunyuan Hy |
+| 2026-12-04 11:42:00 | 去掉首页状态栏里来源不明的“取货中 15:10”灵动岛胶囊及其专用样式；随后按指导书核查后端路径，确认为路径 A 目标（Node.js + Express + MySQL），当前处于 seed-fallback 运行态，待提供本机 MySQL 凭据后导入 Fangtx_init.sql 并切换。 | Tencent Hunyuan Hy |

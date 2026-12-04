@@ -15,7 +15,7 @@
 | 开发时间 | 2026-11-30 至 2026-12-04 |
 | 发布地址 | https://github.com/Aurora888-star/FTX_repos |
 
-## 页面清单（前台 12 页 + 后台 1 页）
+## 页面清单（前台 13 页 + 后台 1 页）
 
 | 页面文件 | 名称 | 层级 | 主要功能 |
 | --- | --- | --- | --- |
@@ -26,7 +26,8 @@
 | `frontend/search.html` | 搜索 | — | 书籍/短剧搜索、搜索历史本地存储、分页 |
 | `frontend/shortplay.html` | 短剧 | — | 播放区、收藏/点赞/分享、剧集列表 |
 | `frontend/bookshelf.html` | 书架 | — | 分类筛选、阅读进度、展开全部 |
-| `frontend/profile.html` | 我的 | — | 个人资料、功能入口、最近阅读 |
+| `frontend/profile.html` | 我的 | — | 本地 tx.png 头像、未登录/登录昵称、ID 固定、功能入口、最近阅读；点击头像区进入资料详情 |
+| `frontend/profile-detail.html` | 我的资料 | 三级 | 昵称、ID、手机号、邮箱、用户名等真实注册数据（`/api/user/me`），未登录显示占位并引导登录 |
 | `frontend/login.html` | 登录 | — | 正则校验、token 保存、登录态保持 |
 | `frontend/register.html` | 注册 | — | 表单校验、用户名唯一性、注册后自动登录 |
 | `frontend/ai.html` | AI 智能推荐 | — | 阅读意图识别、真实书籍推荐 |
@@ -141,7 +142,7 @@ node app.js
 
 | 文件 | 内容 |
 | --- | --- |
-| `Fangtx_prompt.md` | 12 条 AI 开发提示词记录（时间 / 提示词全文 / 模型） |
+| `Fangtx_prompt.md` | 14 条 AI 开发提示词记录（时间 / 提示词全文 / 模型） |
 | `backend/Fangtx_interface.md` | 全部接口的路径、方法、请求参数与响应示例 |
 | `backend/Fangtx_database.md` | 建表 SQL（按执行顺序）与每表测试数据 |
 | `backend/Fangtx_init.sql` | 可独立重建数据库的一键脚本 |

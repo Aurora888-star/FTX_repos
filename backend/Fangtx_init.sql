@@ -110,7 +110,7 @@ CREATE TABLE Fangtx_users (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_following, Fangtx_fans, Fangtx_likes, Fangtx_rescue, Fangtx_gold, Fangtx_balance, Fangtx_email, Fangtx_phone) VALUES
-('fangtx', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'admin', '喜欢三弦琴的游坦之', '#4a90d9', 1, 0, 0, 0, 0, 1.69, 'fangtx@example.com', '13800000001'),
+('fangtx', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'admin', '番茄书友', '#4a90d9', 1, 0, 0, 0, 0, 1.69, 'fangtx@example.com', '13800000001'),
 ('nightreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '夜读人', '#d94a4a', 28, 156, 892, 12, 340, 25.60, 'night@example.com', '13800000002'),
 ('tomato', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '一只番茄', '#e67e22', 12, 43, 210, 5, 120, 8.80, 'tomato@example.com', '13800000003'),
 ('booksea', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '书海拾贝', '#2ecc71', 56, 302, 1580, 31, 890, 66.30, 'booksea@example.com', '13800000004'),

@@ -228,7 +228,7 @@
   "data": {
     "user": {
       "Fangtx_id": 1,
-      "Fangtx_nickname": "喜欢三弦琴的游坦之",
+      "Fangtx_nickname": "番茄书友",
       "Fangtx_avatar_color": "#4a90d9",
       "Fangtx_following": 1,
       "Fangtx_fans": 0,
@@ -323,7 +323,7 @@
 - **响应格式**：
 
 ```json
-{ "code": 0, "message": "登录成功", "msg": "登录成功", "data": { "token": "eyJhbGciOiJIUzI1NiIs...", "user": { "Fangtx_id": 1, "Fangtx_username": "fangtx", "Fangtx_role": "admin", "Fangtx_nickname": "喜欢三弦琴的游坦之" } } }
+{ "code": 0, "message": "登录成功", "msg": "登录成功", "data": { "token": "eyJhbGciOiJIUzI1NiIs...", "user": { "Fangtx_id": 1, "Fangtx_username": "fangtx", "Fangtx_role": "admin", "Fangtx_nickname": "番茄书友" } } }
 ```
 
 - **修改时间**：2026-12-04 11:00:00

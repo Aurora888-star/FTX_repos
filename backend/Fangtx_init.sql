@@ -87,10 +87,13 @@ INSERT INTO Fangtx_shelf_items (Fangtx_book_id, Fangtx_title, Fangtx_type, Fangt
 (5, '规则怪谈除这七本神作', '漫剧', '更新至18集', '爆款', '#6b1f1f', '怪谈七本'),
 (6, '你们拜正神啊', '阅读', '24章/8892章', '更新', '#6b2d8f', '拜我邪神');
 
--- 4. 用户表
+-- 4. 用户表（含登录账号、scrypt 加密密码与角色，测试密码统一为 123456）
 DROP TABLE IF EXISTS Fangtx_users;
 CREATE TABLE Fangtx_users (
   Fangtx_id INT NOT NULL AUTO_INCREMENT,
+  Fangtx_username VARCHAR(50) NOT NULL COMMENT '登录账号',
+  Fangtx_password VARCHAR(255) NOT NULL COMMENT 'scrypt加密后的密码',
+  Fangtx_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：user普通用户/admin管理员',
   Fangtx_nickname VARCHAR(60) NOT NULL COMMENT '昵称',
   Fangtx_avatar_color VARCHAR(20) NOT NULL DEFAULT '#4a90d9' COMMENT '头像底色',
   Fangtx_following INT NOT NULL DEFAULT 0 COMMENT '关注数',
@@ -99,16 +102,19 @@ CREATE TABLE Fangtx_users (
   Fangtx_rescue INT NOT NULL DEFAULT 0 COMMENT '拯救书荒数',
   Fangtx_gold INT NOT NULL DEFAULT 0 COMMENT '金币',
   Fangtx_balance DECIMAL(10,2) NOT NULL DEFAULT 0.00 COMMENT '余额(元)',
+  Fangtx_email VARCHAR(100) NOT NULL DEFAULT '' COMMENT '邮箱',
+  Fangtx_phone VARCHAR(20) NOT NULL DEFAULT '' COMMENT '手机号',
   Fangtx_create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (Fangtx_id)
+  PRIMARY KEY (Fangtx_id),
+  UNIQUE KEY Fangtx_uk_username (Fangtx_username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO Fangtx_users (Fangtx_nickname, Fangtx_avatar_color, Fangtx_following, Fangtx_fans, Fangtx_likes, Fangtx_rescue, Fangtx_gold, Fangtx_balance) VALUES
-('喜欢三弦琴的游坦之', '#4a90d9', 1, 0, 0, 0, 0, 1.69),
-('夜读人', '#d94a4a', 28, 156, 892, 12, 340, 25.60),
-('一只番茄', '#e67e22', 12, 43, 210, 5, 120, 8.80),
-('书海拾贝', '#2ecc71', 56, 302, 1580, 31, 890, 66.30),
-('追剧小分队', '#9b59b6', 9, 88, 430, 7, 210, 15.20),
-('摸鱼看小说', '#3498db', 3, 21, 96, 2, 55, 3.40),
-('深夜书房', '#1abc9c', 41, 190, 1102, 24, 620, 48.90),
-('阅读狂魔', '#e74c3c', 77, 512, 2650, 43, 1500, 128.00);
+INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_following, Fangtx_fans, Fangtx_likes, Fangtx_rescue, Fangtx_gold, Fangtx_balance, Fangtx_email, Fangtx_phone) VALUES
+('fangtx', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'admin', '喜欢三弦琴的游坦之', '#4a90d9', 1, 0, 0, 0, 0, 1.69, 'fangtx@example.com', '13800000001'),
+('nightreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '夜读人', '#d94a4a', 28, 156, 892, 12, 340, 25.60, 'night@example.com', '13800000002'),
+('tomato', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '一只番茄', '#e67e22', 12, 43, 210, 5, 120, 8.80, 'tomato@example.com', '13800000003'),
+('booksea', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '书海拾贝', '#2ecc71', 56, 302, 1580, 31, 890, 66.30, 'booksea@example.com', '13800000004'),
+('dramafan', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '追剧小分队', '#9b59b6', 9, 88, 430, 7, 210, 15.20, 'drama@example.com', '13800000005'),
+('slacker', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '摸鱼看小说', '#3498db', 3, 21, 96, 2, 55, 3.40, 'slacker@example.com', '13800000006'),
+('midnight', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '深夜书房', '#1abc9c', 41, 190, 1102, 24, 620, 48.90, 'midnight@example.com', '13800000007'),
+('crazyreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '阅读狂魔', '#e74c3c', 77, 512, 2650, 43, 1500, 128.00, 'crazy@example.com', '13800000008');

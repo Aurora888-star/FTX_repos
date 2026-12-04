@@ -16,3 +16,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# WorkBuddy 本地会话数据（非源码）
+.workbuddy/

@@ -21,3 +21,9 @@
 | 2026-12-04 11:42:00 | 去掉首页状态栏里来源不明的“取货中 15:10”灵动岛胶囊及其专用样式；随后按指导书核查后端路径，确认为路径 A 目标（Node.js + Express + MySQL），当前处于 seed-fallback 运行态，待提供本机 MySQL 凭据后导入 Fangtx_init.sql 并切换。 | Tencent Hunyuan Hy |
 | 2026-12-04 12:35:00 | 扩充书城推荐书单：新增荒原狼、克林索尔的最后夏天、无限：在暗黑童话里艰难求生、慈航市、异兽迷城、窄门、天蓝色的彼岸、人间囚笼、百年孤独共 9 本，写入种子数据、建表 SQL、数据库文档与前端降级数据；书城推荐榜改为展示全部书籍且每条可点击进详情。 | Tencent Hunyuan Hy |
 | 2026-12-04 12:38:00 | 调整书架：新增请活到天明时分（69章/375章）、如果森林有童话（已读完，出版分类）、全球躲猫猫（105章未读）、皮嫁骨（34章未读）；把我以香火弑神改为已读完，从书架移除灵异复苏：永夜降临；书架默认展开全部，条目可点击进详情。 | Tencent Hunyuan Hy |
+| 2026-12-04 19:06:00 | 全被你改毁了，你给我把项目退回到上传GitHub的那版。产出：完整备份后 reset --hard 到 21a4041，工作区 clean。 | Tencent Hunyuan Hy |
+| 2026-12-04 19:43:00 | 推荐榜一行四本、一页八本、左右滑动查看完整排名，且 index 只是壳、榜单统一在 bookstore 实现。产出：Fangtx_pages.css 横向分页网格、bookstore.html 滑动提示、Fangtx_bookstore.js 滚动复位；首页榜单替换为跳转书城的入口卡片。 | Tencent Hunyuan Hy |
+| 2026-12-04 20:14:00 | FTX 账号登录不上，补齐账号数据并保证新注册资料持久化以便下次登录。产出：Fangtx_common.js 本地用户库（localStorage）、Fangtx_seed.js 与 Fangtx_init.sql 写入 FTX/scrypt 账号、登录页提示与缓存版本。 | Tencent Hunyuan Hy |
+| 2026-12-04 20:19:00 | 把仪表盘和书籍详情页做好，数据必须真实获取。产出：由后端种子生成前端真实数据集 Fangtx_seedData.js，仪表盘现场统计 21/9/9/18 与两张柱状图，详情页按 id 查真实书籍并渲染目录与相关推荐。 | Tencent Hunyuan Hy |
+| 2026-12-04 20:29:00 | 加入书架不能是摆设按钮：已在书架显示已加入书架，未加入才显示加入书架，点击可加入、再点可移出，要真实生效。产出：Fangtx_common.js 统一可持久化本地书架库、详情页按钮状态切换与即时生效、书架页共用同一份数据、Fangtx_pages.css 已加入状态样式。 | Tencent Hunyuan Hy |
+| 2026-12-04 20:34:48 | 现在把这个项目传到github上，项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |

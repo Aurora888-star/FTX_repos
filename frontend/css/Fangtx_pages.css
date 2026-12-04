@@ -7,8 +7,26 @@
 .Fangtx_rankSubTabs { display: flex; gap: 13px; font-size: 12px; color: #8e8e99; }
 .Fangtx_rankMore { margin-left: auto; font-size: 11px; color: #9a9aa5; }
 
-.Fangtx_rankGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin-top: 18px; }
-a.Fangtx_rankItem { display: flex; gap: 9px; min-width: 0; cursor: pointer; color: inherit; text-decoration: none; }
+/* 推荐榜：一列 4 本、一页 2 列共 8 本，整页左右滑动切换 */
+.Fangtx_rankGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-columns: calc(50% - 12px);
+  gap: 14px 12px;
+  margin-top: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 3px;
+}
+.Fangtx_rankGrid::-webkit-scrollbar { display: none; }
+a.Fangtx_rankItem { display: flex; gap: 9px; min-width: 0; cursor: pointer; color: inherit; text-decoration: none; scroll-snap-align: none; }
+/* 每页第一本作为整页吸附点：第 1、9、17… 本 */
+a.Fangtx_rankItem:nth-child(8n+1) { scroll-snap-align: start; }
+.Fangtx_rankHint { margin-top: 10px; text-align: center; font-size: 10px; letter-spacing: 1px; color: #6f6f79; }
 a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
 .Fangtx_rankNum { flex: 0 0 14px; font-size: 17px; font-weight: 800; color: #f0f0f3; font-style: italic; line-height: 1.1; }
 .Fangtx_rankItem:nth-child(-n+3) .Fangtx_rankNum { color: var(--Fangtx-red); }
@@ -248,9 +266,15 @@ a.Fangtx_shelfItem:hover .Fangtx_shelfTitle { color: #ff9d92; }
 }
 .Fangtx_primaryBtn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(255, 90, 78, 0.3); }
 .Fangtx_ghostBtn {
-  flex: 0 0 108px; padding: 11px 8px; border-radius: 22px; cursor: pointer;
+  flex: 0 0 116px; padding: 11px 6px; border-radius: 22px; cursor: pointer;
   background: #28282f; color: #ededf2; border: 1px solid var(--Fangtx-line); font-size: 12px; font-family: inherit;
 }
+/* 已在书架：用绿色描边和浅绿底与“未加入”区分，再次点击即可移出 */
+.Fangtx_ghostBtn.Fangtx_inShelf {
+  background: rgba(76, 175, 120, 0.14); color: #7fd7a2;
+  border-color: rgba(76, 175, 120, 0.5);
+}
+.Fangtx_ghostBtn:disabled { opacity: 0.65; cursor: wait; }
 .Fangtx_detailSection { margin-top: 18px; padding: 14px; border-radius: 14px; background: var(--Fangtx-surface); border: 1px solid var(--Fangtx-line); }
 .Fangtx_detailSection h3 { margin: 0 0 10px; font-size: 14px; }
 .Fangtx_detailSection p { margin: 0; font-size: 12px; line-height: 1.8; color: #c3c3cb; }

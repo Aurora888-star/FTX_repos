@@ -48,12 +48,35 @@
 
 /* ============ 首页：榜单 ============ */
 .Fangtx_main.Fangtx_homeMain { padding: 2px 14px 20px; }
-.Fangtx_rankCard {
+/* 推荐榜入口：点击直达书城榜单，首页不再重复渲染榜单 */
+a.Fangtx_rankEntry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   background: #1c1c21;
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 17px;
-  padding: 15px 13px 17px;
+  padding: 15px 14px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
+.Fangtx_rankEntryIcon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #b7332e, #e0643d);
+  color: #ffd36a;
+}
+.Fangtx_rankEntryIcon svg { width: 22px; height: 22px; }
+.Fangtx_rankEntryBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.Fangtx_rankEntryBody strong { font-size: 16px; font-weight: 800; }
+.Fangtx_rankEntryBody small { font-size: 11px; color: #8c8c97; }
+.Fangtx_rankEntryArrow { color: #9a9aa5; font-size: 22px; line-height: 1; }
 .Fangtx_rankHead {
   display: flex;
   align-items: center;
@@ -88,22 +111,29 @@
   cursor: pointer;
   white-space: nowrap;
 }
-/* 榜单按列排列：每列 4 本，向右拓展可横向滑动，与手机版参考图一致 */
+/* 榜单：一屏一列 4 本，左右滑动整屏切换排名 */
 .Fangtx_rankGrid {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(4, auto);
-  grid-auto-columns: calc(50% - 5px);
+  grid-auto-columns: 100%;
   gap: 15px 10px;
   margin-top: 17px;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-bottom: 3px;
 }
 .Fangtx_rankGrid::-webkit-scrollbar { display: none; }
+.Fangtx_rankHint {
+  margin-top: 9px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #6f6f79;
+}
 .Fangtx_rankItem {
   display: flex;
   align-items: flex-start;

@@ -95,10 +95,18 @@ function Fangtx_renderBarChart(Fangtx_containerId, Fangtx_data, Fangtx_labelKey,
   Fangtx_box.innerHTML = Fangtx_svg;
 }
 
-/** 仪表盘：四个指标卡 + 两张由接口数据绘制的图表 */
+/** 仪表盘：四个指标卡 + 两张图表。接口优先，失败时用真实种子数据现场统计（不写死数值） */
 async function Fangtx_loadOverview() {
-  const Fangtx_data = await Fangtx_fetchData('/api/admin/stat/overview');
-  if (!Fangtx_data) return;
+  let Fangtx_data = await Fangtx_fetchData('/api/admin/stat/overview');
+  let Fangtx_source = '接口';
+  if (!Fangtx_data || !Fangtx_data.totals) {
+    Fangtx_data = Fangtx_localOverview();
+    Fangtx_source = '本地真实数据';
+  }
+  if (!Fangtx_data) {
+    document.getElementById('Fangtx_statGrid').innerHTML = '<div class="Fangtx_empty">暂无统计数据</div>';
+    return;
+  }
   const Fangtx_labels = { books: '书籍总数', shortplays: '短剧总数', users: '注册用户', shelf: '书架条目' };
   let Fangtx_html = '';
   for (const Fangtx_key of Object.keys(Fangtx_labels)) {
@@ -107,7 +115,7 @@ async function Fangtx_loadOverview() {
   document.getElementById('Fangtx_statGrid').innerHTML = Fangtx_html;
   Fangtx_renderBarChart('Fangtx_categoryChart', Fangtx_data.categories, 'category', 'count', '#ff6a4d');
   Fangtx_renderBarChart('Fangtx_tagChart', Fangtx_data.tags, 'tag', 'count', '#b78aff');
-  console.log('[Fangtx_admin] 仪表盘图表数据已加载', Fangtx_data);
+  console.log('[Fangtx_admin] 仪表盘图表数据已加载（来源：' + Fangtx_source + '）', Fangtx_data);
 }
 
 function Fangtx_entitySummary(Fangtx_row) {

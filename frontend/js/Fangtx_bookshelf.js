@@ -4,20 +4,19 @@ const Fangtx_fallbackShelf = [
   { Fangtx_id: 1, Fangtx_book_id: 1, Fangtx_title: '十日终焉', Fangtx_type: '阅读', Fangtx_progress: '1章/1496章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#8e1b1b', Fangtx_cover_text: '十日终焉' },
   { Fangtx_id: 2, Fangtx_book_id: 2, Fangtx_title: '我不是戏神', Fangtx_type: '阅读', Fangtx_progress: '1章/1928章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#b7332e', Fangtx_cover_text: '我不是戏神' },
   { Fangtx_id: 3, Fangtx_book_id: 3, Fangtx_title: '漫剧合集', Fangtx_type: '漫剧', Fangtx_progress: '共6部', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#2f3a4a', Fangtx_cover_text: '漫剧合集' },
-  { Fangtx_id: 4, Fangtx_book_id: 4, Fangtx_title: '我以香火弑神', Fangtx_type: '阅读', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#a8791f', Fangtx_cover_text: '香火弑神' },
-  { Fangtx_id: 5, Fangtx_book_id: 5, Fangtx_title: '罪名不朽', Fangtx_type: '阅读', Fangtx_progress: '88章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#1f4f6d', Fangtx_cover_text: '罪名不朽' },
+  { Fangtx_id: 4, Fangtx_book_id: 3, Fangtx_title: '我以香火弑神', Fangtx_type: '阅读', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#a8791f', Fangtx_cover_text: '香火弑神' },
+  { Fangtx_id: 5, Fangtx_book_id: 4, Fangtx_title: '罪名不朽', Fangtx_type: '阅读', Fangtx_progress: '88章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#1f4f6d', Fangtx_cover_text: '罪名不朽' },
   { Fangtx_id: 7, Fangtx_book_id: 7, Fangtx_title: '我说不出口的，都是假话', Fangtx_type: '漫剧', Fangtx_progress: '更新至32集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话' },
   { Fangtx_id: 8, Fangtx_book_id: 8, Fangtx_title: '规则怪谈除这七本神作', Fangtx_type: '漫剧', Fangtx_progress: '更新至18集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本' },
-  { Fangtx_id: 9, Fangtx_book_id: 9, Fangtx_title: '你们拜正神啊', Fangtx_type: '阅读', Fangtx_progress: '24章/8892章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#6b2d8f', Fangtx_cover_text: '拜我邪神' },
-  { Fangtx_id: 10, Fangtx_book_id: 20, Fangtx_title: '请活到天明时分', Fangtx_type: '阅读', Fangtx_progress: '69章/375章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#3a3f5c', Fangtx_cover_text: '活到天明' },
-  { Fangtx_id: 11, Fangtx_book_id: 21, Fangtx_title: '如果森林有童话', Fangtx_type: '出版', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#3f5c46', Fangtx_cover_text: '森林童话' },
-  { Fangtx_id: 12, Fangtx_book_id: 22, Fangtx_title: '全球躲猫猫，到底谁才是诡异啊', Fangtx_type: '阅读', Fangtx_progress: '105章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#4a3a5c', Fangtx_cover_text: '躲猫猫' },
-  { Fangtx_id: 13, Fangtx_book_id: 23, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨' },
-  { Fangtx_id: 14, Fangtx_book_id: 11, Fangtx_title: '荒原狼', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4b3c6b', Fangtx_cover_text: '荒原狼' },
-  { Fangtx_id: 15, Fangtx_book_id: 12, Fangtx_title: '克林索尔的最后夏天', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b4a2f', Fangtx_cover_text: '最后夏天' },
-  { Fangtx_id: 16, Fangtx_book_id: 16, Fangtx_title: '窄门', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#3b4a6b', Fangtx_cover_text: '窄门' },
-  { Fangtx_id: 17, Fangtx_book_id: 17, Fangtx_title: '天蓝色的彼岸', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4a6b7a', Fangtx_cover_text: '天蓝色的彼岸' },
-  { Fangtx_id: 18, Fangtx_book_id: 19, Fangtx_title: '百年孤独', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b5a2f', Fangtx_cover_text: '百年孤独' },
+  { Fangtx_id: 10, Fangtx_book_id: 18, Fangtx_title: '请活到天明时分', Fangtx_type: '阅读', Fangtx_progress: '69章/375章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#3a3f5c', Fangtx_cover_text: '活到天明' },
+  { Fangtx_id: 11, Fangtx_book_id: 19, Fangtx_title: '如果森林有童话', Fangtx_type: '出版', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#3f5c46', Fangtx_cover_text: '森林童话' },
+  { Fangtx_id: 12, Fangtx_book_id: 20, Fangtx_title: '全球躲猫猫，到底谁才是诡异啊', Fangtx_type: '阅读', Fangtx_progress: '105章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#4a3a5c', Fangtx_cover_text: '躲猫猫' },
+  { Fangtx_id: 13, Fangtx_book_id: 21, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨' },
+  { Fangtx_id: 14, Fangtx_book_id: 9, Fangtx_title: '荒原狼', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4b3c6b', Fangtx_cover_text: '荒原狼' },
+  { Fangtx_id: 15, Fangtx_book_id: 10, Fangtx_title: '克林索尔的最后夏天', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b4a2f', Fangtx_cover_text: '最后夏天' },
+  { Fangtx_id: 16, Fangtx_book_id: 14, Fangtx_title: '窄门', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#3b4a6b', Fangtx_cover_text: '窄门' },
+  { Fangtx_id: 17, Fangtx_book_id: 15, Fangtx_title: '天蓝色的彼岸', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4a6b7a', Fangtx_cover_text: '天蓝色的彼岸' },
+  { Fangtx_id: 18, Fangtx_book_id: 17, Fangtx_title: '百年孤独', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b5a2f', Fangtx_cover_text: '百年孤独' },
   { Fangtx_id: 19, Fangtx_book_id: 1, Fangtx_title: '根本没有这种副本', Fangtx_type: '漫剧', Fangtx_progress: '更新至166集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#4a3b34', Fangtx_cover_text: '根本没有这种副本' },
   { Fangtx_id: 20, Fangtx_book_id: 2, Fangtx_title: '阴差上岸：鬼公交带我学成KPI', Fangtx_type: '漫剧', Fangtx_progress: '更新至120集', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#1f3d35', Fangtx_cover_text: '阴差上岸' }
 ];
@@ -51,10 +50,15 @@ function Fangtx_renderShelf(Fangtx_items) {
 
 async function Fangtx_loadShelf(Fangtx_type) {
   const Fangtx_url = '/api/shelf' + (Fangtx_type && Fangtx_type !== '全部' ? '?type=' + encodeURIComponent(Fangtx_type) : '');
-  const Fangtx_data = await Fangtx_fetchData(Fangtx_url);
-  let Fangtx_items = Fangtx_data && Fangtx_data.shelf ? Fangtx_data.shelf : Fangtx_fallbackShelf;
-  if (Fangtx_type && Fangtx_type !== '全部' && Fangtx_items.length === 0) {
-    Fangtx_items = Fangtx_fallbackShelf.filter(function (Fangtx_item) { return Fangtx_item.Fangtx_type === Fangtx_type; });
+  /* 先尝试接口（服务可用时同步后端）；展示始终以同一份可持久化本地书架为准，
+     这样详情页的加入/移出会真实反映到这里，全部移出后也不会被旧数据回填 */
+  await Fangtx_fetchData(Fangtx_url);
+  let Fangtx_items = Fangtx_readLocalShelf().slice();
+  /* 关键：无论接口是否按 type 过滤，前端都再过滤一次，保证阅读/漫剧/出版各放各的 */
+  if (Fangtx_type && Fangtx_type !== '全部') {
+    Fangtx_items = Fangtx_items.filter(function (Fangtx_item) {
+      return String(Fangtx_item.Fangtx_type || '') === Fangtx_type;
+    });
   }
   Fangtx_allShelfItems = Fangtx_items;
   Fangtx_renderShelf(Fangtx_items);

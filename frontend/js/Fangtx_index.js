@@ -2,18 +2,16 @@
 
 /* 首页数据：接口不可用时使用本地数据，保证静态预览也能完整显示 */
 const Fangtx_homeBooks = [
-  { Fangtx_title: '你们拜正神啊，拜我一个邪神干', Fangtx_cover: '拜我邪神', Fangtx_category: '都市高武', Fangtx_heat: 8892000, Fangtx_color: '#6b2d8f', Fangtx_rank: '巅峰榜' },
-  { Fangtx_title: '惊悚游戏：开局加入游戏管理群', Fangtx_cover: '惊悚游戏', Fangtx_category: '悬疑脑洞', Fangtx_heat: 8768000, Fangtx_color: '#7a1f1f', Fangtx_rank: '巅峰榜' },
-  { Fangtx_title: '死去的新娘', Fangtx_cover: '死去的新娘', Fangtx_category: '悬疑推理', Fangtx_heat: 8522000, Fangtx_color: '#3b2b5c', Fangtx_rank: '推荐榜' },
-  { Fangtx_title: '灵魂缓刑', Fangtx_cover: '灵魂缓刑', Fangtx_category: '悬疑推理', Fangtx_heat: 8477000, Fangtx_color: '#2f4858', Fangtx_rank: '完本榜' },
-  { Fangtx_title: '无限：我的话里藏诡', Fangtx_cover: '话里藏诡', Fangtx_category: '悬疑推理', Fangtx_heat: 8100000, Fangtx_color: '#5c2a2a', Fangtx_rank: '推荐榜' },
-  { Fangtx_title: '童年规则：还好我提前跑了', Fangtx_cover: '还好我', Fangtx_category: '动漫衍生', Fangtx_heat: 7900000, Fangtx_color: '#375a3b', Fangtx_rank: '新书榜' },
-  { Fangtx_title: '太好了，是邻居', Fangtx_cover: '太好了邻居', Fangtx_category: '都市异能', Fangtx_heat: 7700000, Fangtx_color: '#2b4a6b', Fangtx_rank: '新书榜' },
-  { Fangtx_title: '规则怪谈：我是章节本身', Fangtx_cover: '规则怪谈', Fangtx_category: '悬疑脑洞', Fangtx_heat: 7600000, Fangtx_color: '#4a2d6b', Fangtx_rank: '完本榜' },
-  { Fangtx_title: '十日终焉', Fangtx_cover: '十日终焉', Fangtx_category: '悬疑脑洞', Fangtx_heat: 9852000, Fangtx_color: '#8e1b1b', Fangtx_rank: '巅峰榜' },
-  { Fangtx_title: '我不是戏神', Fangtx_cover: '我不是戏神', Fangtx_category: '都市异能', Fangtx_heat: 8720000, Fangtx_color: '#b7332e', Fangtx_rank: '推荐榜' },
-  { Fangtx_title: '我以香火弑神', Fangtx_cover: '香火弑神', Fangtx_category: '东方玄幻', Fangtx_heat: 7610000, Fangtx_color: '#a8791f', Fangtx_rank: '新书榜' },
-  { Fangtx_title: '夜色里的旧书店', Fangtx_cover: '旧书店', Fangtx_category: '东方玄幻', Fangtx_heat: 7230000, Fangtx_color: '#4b3c6b', Fangtx_rank: '完本榜' }
+  { Fangtx_id: 6, Fangtx_title: '惊悚游戏：开局加入游戏管理群', Fangtx_cover: '惊悚游戏', Fangtx_category: '悬疑脑洞', Fangtx_heat: 8768000, Fangtx_color: '#7a1f1f', Fangtx_rank: '巅峰榜' },
+  { Fangtx_id: 7, Fangtx_title: '死去的新娘', Fangtx_cover: '死去的新娘', Fangtx_category: '悬疑推理', Fangtx_heat: 8522000, Fangtx_color: '#3b2b5c', Fangtx_rank: '推荐榜' },
+  { Fangtx_id: 8, Fangtx_title: '灵魂缓刑', Fangtx_cover: '灵魂缓刑', Fangtx_category: '悬疑脑洞', Fangtx_heat: 8477000, Fangtx_color: '#2f4858', Fangtx_rank: '完本榜' },
+  { Fangtx_id: 4, Fangtx_title: '罪名不朽', Fangtx_cover: '罪名不朽', Fangtx_category: '悬疑推理', Fangtx_heat: 6980000, Fangtx_color: '#1f4f6d', Fangtx_rank: '新书榜' },
+  { Fangtx_id: 5, Fangtx_title: '灵异复苏：永夜降临', Fangtx_cover: '灵异复苏', Fangtx_category: '灵异奇谈', Fangtx_heat: 6320000, Fangtx_color: '#24425c', Fangtx_rank: '新书榜' },
+  { Fangtx_id: 18, Fangtx_title: '请活到天明时分', Fangtx_cover: '活到天明', Fangtx_category: '悬疑脑洞', Fangtx_heat: 7000000, Fangtx_color: '#3a3f5c', Fangtx_rank: '完本榜' },
+  { Fangtx_id: 1, Fangtx_title: '十日终焉', Fangtx_cover: '十日终焉', Fangtx_category: '悬疑脑洞', Fangtx_heat: 9852000, Fangtx_color: '#8e1b1b', Fangtx_rank: '巅峰榜' },
+  { Fangtx_id: 2, Fangtx_title: '我不是戏神', Fangtx_cover: '我不是戏神', Fangtx_category: '都市异能', Fangtx_heat: 8720000, Fangtx_color: '#b7332e', Fangtx_rank: '推荐榜' },
+  { Fangtx_id: 3, Fangtx_title: '我以香火弑神', Fangtx_cover: '香火弑神', Fangtx_category: '东方玄幻', Fangtx_heat: 7610000, Fangtx_color: '#a8791f', Fangtx_rank: '新书榜' },
+  { Fangtx_id: 11, Fangtx_title: '无限：在暗黑童话里艰难求生', Fangtx_cover: '暗黑童话', Fangtx_category: '无限流', Fangtx_heat: 7700000, Fangtx_color: '#2f4a3b', Fangtx_rank: '完本榜' }
 ];
 
 const Fangtx_homePromos = [
@@ -102,6 +100,8 @@ function Fangtx_renderRank(Fangtx_books) {
       + '</div></a>';
   }
   Fangtx_grid.innerHTML = Fangtx_html;
+  /* 切换榜单/频道后回到第一屏，避免停留在上一次滑动的位置 */
+  Fangtx_grid.scrollLeft = 0;
 }
 
 function Fangtx_getBooks() {

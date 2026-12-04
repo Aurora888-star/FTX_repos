@@ -19,3 +19,5 @@
 | 2026-12-04 11:35:00 | 按指导书阶段 7 更新过程文档：追加接口文档与数据库变更 SQL，更新 README 页面清单和运行步骤，完善 AI 能力说明。产出：Fangtx_interface.md、Fangtx_database.md、readme.md、Fangtx_prompt.md。 | Tencent Hunyuan Hy |
 | 2026-12-04 11:40:00 | 个人中心改造：把头像换成 frontend/images/tx.png；未登录显示“未登录”，登录后从 /api/user/me 读取真实昵称，ID 保持 24001010733 不变；点击头像区跳转新建 profile-detail.html，展示昵称、ID、手机号、邮箱、用户名等真实注册数据；功能入口把“我的订单/我的预约”改为“我的下载/我的点赞”。产出：profile.html、profile.js、profile-detail.html、Fangtx_profileDetail.js、Fangtx_pages.css。 | Tencent Hunyuan Hy |
 | 2026-12-04 11:42:00 | 去掉首页状态栏里来源不明的“取货中 15:10”灵动岛胶囊及其专用样式；随后按指导书核查后端路径，确认为路径 A 目标（Node.js + Express + MySQL），当前处于 seed-fallback 运行态，待提供本机 MySQL 凭据后导入 Fangtx_init.sql 并切换。 | Tencent Hunyuan Hy |
+| 2026-12-04 12:35:00 | 扩充书城推荐书单：新增荒原狼、克林索尔的最后夏天、无限：在暗黑童话里艰难求生、慈航市、异兽迷城、窄门、天蓝色的彼岸、人间囚笼、百年孤独共 9 本，写入种子数据、建表 SQL、数据库文档与前端降级数据；书城推荐榜改为展示全部书籍且每条可点击进详情。 | Tencent Hunyuan Hy |
+| 2026-12-04 12:38:00 | 调整书架：新增请活到天明时分（69章/375章）、如果森林有童话（已读完，出版分类）、全球躲猫猫（105章未读）、皮嫁骨（34章未读）；把我以香火弑神改为已读完，从书架移除灵异复苏：永夜降临；书架默认展开全部，条目可点击进详情。 | Tencent Hunyuan Hy |

@@ -142,7 +142,7 @@ node app.js
 
 | 文件 | 内容 |
 | --- | --- |
-| `Fangtx_prompt.md` | 14 条 AI 开发提示词记录（时间 / 提示词全文 / 模型） |
+| `Fangtx_prompt.md` | 16 条 AI 开发提示词记录（时间 / 提示词全文 / 模型） |
 | `backend/Fangtx_interface.md` | 全部接口的路径、方法、请求参数与响应示例 |
 | `backend/Fangtx_database.md` | 建表 SQL（按执行顺序）与每表测试数据 |
 | `backend/Fangtx_init.sql` | 可独立重建数据库的一键脚本 |

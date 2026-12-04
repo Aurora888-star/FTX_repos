@@ -19,3 +19,6 @@ Thumbs.db
 
 # WorkBuddy 本地会话数据（非源码）
 .workbuddy/
+
+# 数据库运行时备份（非源码）
+_db_backup/

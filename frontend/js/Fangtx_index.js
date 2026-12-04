@@ -92,7 +92,7 @@ function Fangtx_renderRank(Fangtx_books) {
     const Fangtx_book = Fangtx_books[Fangtx_i];
     Fangtx_html += '<a class="Fangtx_rankItem" href="detail.html?id=' + Fangtx_book.Fangtx_id + '" style="animation-delay:' + (Fangtx_i * 0.03) + 's" title="' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '">'
       + '<span class="Fangtx_rankNum">' + (Fangtx_i + 1) + '</span>'
-      + '<div class="Fangtx_homeCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_color) + '">'
+      + '<div class="Fangtx_homeCover' + Fangtx_coverClass(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_color, Fangtx_book.Fangtx_cover_image) + '">'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover) + '</span></div>'
       + '<div class="Fangtx_rankInfo">'
       + '<div class="Fangtx_rankBookTitle">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</div>'

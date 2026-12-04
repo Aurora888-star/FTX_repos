@@ -52,15 +52,23 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
 .Fangtx_promoMeta { margin-top: 6px; font-size: 10px; color: var(--Fangtx-muted); }
 
 /* ============ 短剧 ============ */
+/* 短剧页首屏：播放器 + 标题信息 + 观看整剧按钮刚好一屏，相关推荐下滑查看 */
+.Fangtx_shortplayMain { padding-bottom: 4px; }
 .Fangtx_player {
   position: relative;
-  height: 320px;
+  /* 高度适中，让标题与观看整剧按钮同屏可见，不再让上方空一大片 */
+  height: min(52vh, 470px);
+  min-height: 400px;
   margin: 4px 0 0;
   border-radius: 12px;
   overflow: hidden;
   background: linear-gradient(160deg, #4a3b34, #1a1718 75%);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  padding: 74px 0 34px;
   isolation: isolate;
 }
 .Fangtx_player::before {
@@ -74,7 +82,7 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 30%, rgba(0, 0, 0, 0.55));
 }
-.Fangtx_playerPoster { text-align: center; padding: 0 70px 0 24px; }
+.Fangtx_playerPoster { text-align: center; padding: 0 80px 0 24px; }
 .Fangtx_playerPoster small { display: block; font-size: 10px; color: rgba(255, 255, 255, 0.55); margin-bottom: 10px; }
 .Fangtx_playerPoster strong { font-size: 22px; font-weight: 800; letter-spacing: 2px; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6); }
 .Fangtx_playBig {
@@ -84,14 +92,17 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
 }
 .Fangtx_playBig::after { content: ""; margin-left: 5px; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
 .Fangtx_fullscreenBtn {
-  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
   padding: 7px 14px; border-radius: 20px; font-size: 11px; color: #fff;
   background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer;
 }
 .Fangtx_actionRail {
-  position: absolute; right: 10px; bottom: 16px;
-  display: flex; flex-direction: column; gap: 14px; align-items: center;
+  position: absolute; right: 10px; top: 50%; bottom: auto;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 20px; align-items: center;
+  z-index: 2;
 }
+.Fangtx_actionRail > div { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .Fangtx_actionBtn {
   width: 44px; height: 44px; border-radius: 50%;
   background: rgba(30, 30, 34, 0.66); border: 1px solid rgba(255, 255, 255, 0.14);
@@ -102,7 +113,7 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
 .Fangtx_actionBtn:hover { transform: scale(1.08); }
 .Fangtx_actionBtn.Fangtx_liked { background: rgba(255, 90, 78, 0.85); border-color: transparent; }
 .Fangtx_actionBtn.Fangtx_faved { background: rgba(255, 159, 67, 0.85); border-color: transparent; }
-.Fangtx_actionCount { font-size: 10px; color: #fff; text-shadow: 0 1px 4px #000; margin-top: -9px; }
+.Fangtx_actionCount { font-size: 10px; line-height: 1.2; color: #fff; text-shadow: 0 1px 4px #000; margin-top: 0; white-space: nowrap; }
 
 .Fangtx_playTitle { margin: 14px 0 8px; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
 .Fangtx_playMetaRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--Fangtx-muted); }

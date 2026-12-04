@@ -31,13 +31,16 @@ async function Fangtx_queryBooks(Fangtx_options) {
   const Fangtx_keyword = String(Fangtx_opts.keyword || '').trim();
   const Fangtx_category = String(Fangtx_opts.category || '').trim();
   const Fangtx_status = String(Fangtx_opts.status || '').trim();
+  /* 后台管理按 id 排序；前台榜单仍按热度 */
+  const Fangtx_byId = String(Fangtx_opts.orderBy || '') === 'id';
+  const Fangtx_orderSql = Fangtx_byId ? 'Fangtx_id ASC' : 'Fangtx_heat DESC';
 
   let Fangtx_where = ' WHERE (? = "" OR Fangtx_title LIKE CONCAT("%", ?, "%") OR Fangtx_author LIKE CONCAT("%", ?, "%") OR Fangtx_description LIKE CONCAT("%", ?, "%") OR Fangtx_category LIKE CONCAT("%", ?, "%") OR Fangtx_tags LIKE CONCAT("%", ?, "%"))'
     + ' AND (? = "" OR Fangtx_category = ?) AND (? = "" OR Fangtx_status = ?)';
   const Fangtx_params = [Fangtx_keyword, Fangtx_keyword, Fangtx_keyword, Fangtx_keyword, Fangtx_keyword, Fangtx_keyword, Fangtx_category, Fangtx_category, Fangtx_status, Fangtx_status];
 
   const Fangtx_rows = await Fangtx_queryWithFallback(
-    'SELECT * FROM Fangtx_books' + Fangtx_where + ' ORDER BY Fangtx_heat DESC',
+    'SELECT * FROM Fangtx_books' + Fangtx_where + ' ORDER BY ' + Fangtx_orderSql,
     Fangtx_params,
     function () {
       return Fangtx_books.filter(function (item) {
@@ -45,15 +48,17 @@ async function Fangtx_queryBooks(Fangtx_options) {
         const Fangtx_categoryMatch = !Fangtx_category || Fangtx_category === '全部' || item.Fangtx_category === Fangtx_category;
         const Fangtx_statusMatch = !Fangtx_status || item.Fangtx_status === Fangtx_status;
         return Fangtx_textMatch && Fangtx_categoryMatch && Fangtx_statusMatch;
-      }).sort(function (a, b) { return b.Fangtx_heat - a.Fangtx_heat; });
+      }).sort(function (a, b) {
+        return Fangtx_byId ? (Number(a.Fangtx_id) - Number(b.Fangtx_id)) : (b.Fangtx_heat - a.Fangtx_heat);
+      });
     }
   );
   return Fangtx_paginate(Fangtx_rows, Fangtx_pageInfo.page, Fangtx_pageInfo.size);
 }
 
 async function Fangtx_createBook(Fangtx_data) {
-  const Fangtx_sqlText = 'INSERT INTO Fangtx_books (Fangtx_title, Fangtx_author, Fangtx_category, Fangtx_cover_color, Fangtx_cover_text, Fangtx_chapter_count, Fangtx_status, Fangtx_heat, Fangtx_tags, Fangtx_description) VALUES (?,?,?,?,?,?,?,?,?,?)';
-  const Fangtx_params = [Fangtx_data.Fangtx_title, Fangtx_data.Fangtx_author, Fangtx_data.Fangtx_category, Fangtx_data.Fangtx_cover_color, Fangtx_data.Fangtx_cover_text, Fangtx_data.Fangtx_chapter_count, Fangtx_data.Fangtx_status, Fangtx_data.Fangtx_heat, Fangtx_data.Fangtx_tags, Fangtx_data.Fangtx_description];
+  const Fangtx_sqlText = 'INSERT INTO Fangtx_books (Fangtx_title, Fangtx_author, Fangtx_category, Fangtx_cover_color, Fangtx_cover_text, Fangtx_cover_image, Fangtx_chapter_count, Fangtx_status, Fangtx_heat, Fangtx_tags, Fangtx_description) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+  const Fangtx_params = [Fangtx_data.Fangtx_title, Fangtx_data.Fangtx_author, Fangtx_data.Fangtx_category, Fangtx_data.Fangtx_cover_color, Fangtx_data.Fangtx_cover_text, Fangtx_data.Fangtx_cover_image || '', Fangtx_data.Fangtx_chapter_count, Fangtx_data.Fangtx_status, Fangtx_data.Fangtx_heat, Fangtx_data.Fangtx_tags, Fangtx_data.Fangtx_description];
   return await Fangtx_queryWithFallback(Fangtx_sqlText, Fangtx_params, function () {
     const Fangtx_newId = Math.max.apply(null, Fangtx_books.map(function (item) { return item.Fangtx_id; })) + 1;
     Fangtx_books.push(Object.assign({ Fangtx_id: Fangtx_newId, Fangtx_create_time: new Date().toISOString().slice(0, 19).replace('T', ' ') }, Fangtx_data));
@@ -62,8 +67,8 @@ async function Fangtx_createBook(Fangtx_data) {
 }
 
 async function Fangtx_updateBook(Fangtx_id, Fangtx_data) {
-  const Fangtx_sqlText = 'UPDATE Fangtx_books SET Fangtx_title=?, Fangtx_author=?, Fangtx_category=?, Fangtx_cover_color=?, Fangtx_cover_text=?, Fangtx_chapter_count=?, Fangtx_status=?, Fangtx_heat=?, Fangtx_tags=?, Fangtx_description=? WHERE Fangtx_id=?';
-  const Fangtx_params = [Fangtx_data.Fangtx_title, Fangtx_data.Fangtx_author, Fangtx_data.Fangtx_category, Fangtx_data.Fangtx_cover_color, Fangtx_data.Fangtx_cover_text, Fangtx_data.Fangtx_chapter_count, Fangtx_data.Fangtx_status, Fangtx_data.Fangtx_heat, Fangtx_data.Fangtx_tags, Fangtx_data.Fangtx_description, Fangtx_id];
+  const Fangtx_sqlText = 'UPDATE Fangtx_books SET Fangtx_title=?, Fangtx_author=?, Fangtx_category=?, Fangtx_cover_color=?, Fangtx_cover_text=?, Fangtx_cover_image=?, Fangtx_chapter_count=?, Fangtx_status=?, Fangtx_heat=?, Fangtx_tags=?, Fangtx_description=? WHERE Fangtx_id=?';
+  const Fangtx_params = [Fangtx_data.Fangtx_title, Fangtx_data.Fangtx_author, Fangtx_data.Fangtx_category, Fangtx_data.Fangtx_cover_color, Fangtx_data.Fangtx_cover_text, Fangtx_data.Fangtx_cover_image || '', Fangtx_data.Fangtx_chapter_count, Fangtx_data.Fangtx_status, Fangtx_data.Fangtx_heat, Fangtx_data.Fangtx_tags, Fangtx_data.Fangtx_description, Fangtx_id];
   return await Fangtx_queryWithFallback(Fangtx_sqlText, Fangtx_params, function () {
     const Fangtx_index = Fangtx_books.findIndex(function (item) { return String(item.Fangtx_id) === String(Fangtx_id); });
     if (Fangtx_index < 0) return { affectedRows: 0 };

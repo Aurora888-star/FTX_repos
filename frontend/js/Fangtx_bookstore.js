@@ -39,7 +39,7 @@ function Fangtx_renderRank(Fangtx_books) {
     const Fangtx_book = Fangtx_books[Fangtx_i];
     Fangtx_html += '<a class="Fangtx_rankItem" href="detail.html?id=' + (Fangtx_book.Fangtx_id || Fangtx_book.id || 1) + '" title="' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '">'
       + '<span class="Fangtx_rankNum">' + (Fangtx_i + 1) + '</span>'
-      + '<div class="Fangtx_cover Fangtx_rankCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover Fangtx_rankCover' + Fangtx_coverClass(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_color, Fangtx_book.Fangtx_cover_image) + '">'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_text || Fangtx_book.Fangtx_title) + '</span></div>'
       + '<div class="Fangtx_rankInfo">'
       + '<div class="Fangtx_rankBookTitle">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</div>'
@@ -58,7 +58,7 @@ function Fangtx_renderPromos(Fangtx_targetId, Fangtx_items) {
   for (const Fangtx_item of Fangtx_items) {
     const Fangtx_badgeClass = Fangtx_item.Fangtx_tag === '漫剧' || Fangtx_item.Fangtx_tag === '上新' ? ' Fangtx_green' : '';
     Fangtx_html += '<article class="Fangtx_promoCard">'
-      + '<div class="Fangtx_cover Fangtx_promoCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover Fangtx_promoCover' + Fangtx_shortCoverClass(Fangtx_item.Fangtx_cover_image) + '" style="' + Fangtx_shortCoverStyle(Fangtx_item.Fangtx_cover_color, Fangtx_item.Fangtx_cover_image) + '">'
       + '<span class="Fangtx_coverBadge' + Fangtx_badgeClass + '">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_tag) + '</span>'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_text) + '</span>'
       + '<span class="Fangtx_promoPlay"></span></div>'

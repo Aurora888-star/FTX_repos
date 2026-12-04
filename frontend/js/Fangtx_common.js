@@ -1,5 +1,49 @@
 /* 姓名：FTX | 学号：24001010733 | 时间：2026-12-04 | 大模型：Tencent Hunyuan Hy */
 
+/* 书籍封面图映射：以数据库 Fangtx_books.id 为准（图片编号→书名→id 已逐张核对）
+   id=8《灵魂缓刑》没有对应图片，故不列入，保留原来的渐变占位封面 */
+const Fangtx_bookCoverImages = {
+  18: '1.jpg', 4: '2.jpg', 3: '3.jpg', 2: '4.jpg', 1: '5.jpg',
+  11: '6.jpg', 19: '7.jpg', 20: '8.jpg', 21: '9.jpg', 17: '10.jpg',
+  15: '11.jpg', 14: '12.jpg', 13: '13.jpg', 12: '14.jpg', 10: '15.jpg',
+  9: '16.jpg', 16: '17.jpg', 7: '18.jpg', 6: '19.jpg', 5: '20.jpg'
+};
+
+/** 按书籍 id 返回封面图路径；无对应图片返回空串 */
+function Fangtx_getCoverImage(Fangtx_id, Fangtx_dbImage) {
+  /* 优先用数据库 Fangtx_cover_image 字段（后台改图后全站生效），为空再回退到 id 映射 */
+  if (Fangtx_dbImage) return String(Fangtx_dbImage);
+  const Fangtx_image = Fangtx_bookCoverImages[Number(Fangtx_id)];
+  return Fangtx_image ? 'images/' + Fangtx_image : '';
+}
+
+/** 短剧封面：只认数据库 Fangtx_cover_image，不回退书籍 id 映射（短剧 id 与书籍 id 不对应） */
+function Fangtx_shortCoverImage(Fangtx_dbImage) {
+  return Fangtx_dbImage ? String(Fangtx_dbImage) : '';
+}
+
+function Fangtx_shortCoverClass(Fangtx_dbImage) {
+  return Fangtx_shortCoverImage(Fangtx_dbImage) ? ' Fangtx_hasCoverImage' : '';
+}
+
+function Fangtx_shortCoverStyle(Fangtx_color, Fangtx_dbImage) {
+  const Fangtx_image = Fangtx_shortCoverImage(Fangtx_dbImage);
+  const Fangtx_base = '--Fangtx_coverColor:' + String(Fangtx_color || '#4a4a55') + ';';
+  return Fangtx_base + (Fangtx_image ? "background-image:url('" + Fangtx_image + "');" : '');
+}
+
+/** 封面额外 class：有真实图片则加 Fangtx_hasCoverImage，用于覆盖渐变占位 */
+function Fangtx_coverClass(Fangtx_id, Fangtx_dbImage) {
+  return Fangtx_getCoverImage(Fangtx_id, Fangtx_dbImage) ? ' Fangtx_hasCoverImage' : '';
+}
+
+/** 封面内联 style：有图则加 background-image，无图保留原来的 --Fangtx_coverColor 渐变 */
+function Fangtx_coverStyle(Fangtx_id, Fangtx_color, Fangtx_dbImage) {
+  const Fangtx_image = Fangtx_getCoverImage(Fangtx_id, Fangtx_dbImage);
+  const Fangtx_base = '--Fangtx_coverColor:' + String(Fangtx_color || '#4a4a55') + ';';
+  return Fangtx_base + (Fangtx_image ? "background-image:url('" + Fangtx_image + "');" : '');
+}
+
 const Fangtx_icons = {
   bookstore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
   shortplay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>',
@@ -289,6 +333,209 @@ function Fangtx_localShelfRemove(Fangtx_book) {
   return Fangtx_localShelfRemoveById(Fangtx_entry.Fangtx_id);
 }
 
+/** 服务未启动时的本地搜索：用真实种子数据按后端同规则匹配，按热度排序并分页 */
+function Fangtx_localSearch(Fangtx_url) {
+  const Fangtx_isShortplay = Fangtx_url.indexOf('/api/shortplays/search') >= 0;
+  const Fangtx_source = Fangtx_isShortplay
+    ? (typeof Fangtx_seedShortplays === 'undefined' ? [] : Fangtx_seedShortplays)
+    : (typeof Fangtx_seedBooks === 'undefined' ? [] : Fangtx_seedBooks);
+  const Fangtx_queryText = Fangtx_url.indexOf('?') >= 0 ? Fangtx_url.slice(Fangtx_url.indexOf('?') + 1) : '';
+  const Fangtx_params = new URLSearchParams(Fangtx_queryText);
+  const Fangtx_keyword = String(Fangtx_params.get('kw') || Fangtx_params.get('keyword') || '').trim();
+  const Fangtx_page = Math.max(1, parseInt(Fangtx_params.get('page'), 10) || 1);
+  const Fangtx_size = Math.min(50, Math.max(1, parseInt(Fangtx_params.get('size'), 10) || 10));
+  const Fangtx_matched = Fangtx_source.filter(function (Fangtx_item) {
+    if (!Fangtx_keyword) return true;
+    return [Fangtx_item.Fangtx_title, Fangtx_item.Fangtx_author, Fangtx_item.Fangtx_description,
+      Fangtx_item.Fangtx_category, Fangtx_item.Fangtx_tags, Fangtx_item.Fangtx_tag]
+      .filter(Boolean).join(' ').indexOf(Fangtx_keyword) >= 0;
+  }).sort(function (Fangtx_a, Fangtx_b) {
+    return (Number(Fangtx_b.Fangtx_heat) || 0) - (Number(Fangtx_a.Fangtx_heat) || 0);
+  });
+  const Fangtx_total = Fangtx_matched.length;
+  const Fangtx_result = {
+    list: Fangtx_matched.slice((Fangtx_page - 1) * Fangtx_size, Fangtx_page * Fangtx_size),
+    total: Fangtx_total,
+    page: Fangtx_page,
+    size: Fangtx_size,
+    totalPages: Math.max(1, Math.ceil(Fangtx_total / Fangtx_size))
+  };
+  console.log('[Fangtx] 本地搜索「' + Fangtx_keyword + '」，命中 ' + Fangtx_total + ' 条');
+  return Fangtx_result;
+}
+
+/* ============ 本地后台管理库：服务未启动时三张表仍可真实增删改查 ============ */
+const Fangtx_localAdminKey = 'Fangtx_localAdminData';
+const Fangtx_localAdminMigratedKey = 'Fangtx_localAdminMigrated';
+
+/** 深拷贝种子行，避免改动其他页面依赖的只读种子数组 */
+function Fangtx_cloneSeedRows(Fangtx_rows) {
+  return JSON.parse(JSON.stringify(Fangtx_rows || []));
+}
+
+/** 将种子用户一次性并入本地用户库（只补缺失账号，不动已有账号密码），供用户管理与登录共用同一份数据 */
+function Fangtx_mergeSeedUsers() {
+  try {
+    if (localStorage.getItem(Fangtx_localAdminMigratedKey)) return;
+    const Fangtx_users = Fangtx_readLocalUsers();
+    const Fangtx_seed = typeof Fangtx_seedUsers === 'undefined' ? [] : Fangtx_seedUsers;
+    let Fangtx_changed = false;
+    for (const Fangtx_item of Fangtx_seed) {
+      if (Fangtx_users.some(function (Fangtx_user) { return Fangtx_user.Fangtx_username === Fangtx_item.Fangtx_username; })) continue;
+      Fangtx_users.push(Object.assign({}, Fangtx_item, { Fangtx_password: Fangtx_hashLocalPassword('123456') }));
+      Fangtx_changed = true;
+    }
+    if (Fangtx_changed) Fangtx_writeLocalUsers(Fangtx_users);
+    localStorage.setItem(Fangtx_localAdminMigratedKey, '1');
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 种子用户并入本地用户库失败：', Fangtx_error);
+  }
+}
+
+/** 本地管理库：书籍/短剧来自真实种子，用户直接复用登录用户库，保证后台改账号后登录同步生效 */
+function Fangtx_defaultAdminData() {
+  Fangtx_mergeSeedUsers();
+  return {
+    books: Fangtx_cloneSeedRows(typeof Fangtx_seedBooks === 'undefined' ? [] : Fangtx_seedBooks),
+    shortplays: Fangtx_cloneSeedRows(typeof Fangtx_seedShortplays === 'undefined' ? [] : Fangtx_seedShortplays)
+  };
+}
+
+function Fangtx_readLocalAdmin() {
+  try {
+    const Fangtx_raw = localStorage.getItem(Fangtx_localAdminKey);
+    if (Fangtx_raw) {
+      const Fangtx_data = JSON.parse(Fangtx_raw);
+      if (Fangtx_data && Array.isArray(Fangtx_data.books) && Array.isArray(Fangtx_data.shortplays)) return Fangtx_data;
+    }
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 读取本地管理库失败：', Fangtx_error);
+  }
+  const Fangtx_data = Fangtx_defaultAdminData();
+  Fangtx_writeLocalAdmin(Fangtx_data);
+  return Fangtx_data;
+}
+
+function Fangtx_writeLocalAdmin(Fangtx_data) {
+  try {
+    localStorage.setItem(Fangtx_localAdminKey, JSON.stringify(Fangtx_data));
+  } catch (Fangtx_error) {
+    console.error('[Fangtx] 保存本地管理库失败：', Fangtx_error);
+  }
+}
+
+/** 从管理接口 URL 解析实体与 id：/api/admin/books/3 -> books, 3 */
+function Fangtx_adminTarget(Fangtx_url) {
+  const Fangtx_match = String(Fangtx_url).match(/\/api\/admin\/(books|shortplays|users)(?:\/(\d+))?/);
+  return Fangtx_match ? { entity: Fangtx_match[1], id: Fangtx_match[2] ? Number(Fangtx_match[2]) : null } : null;
+}
+
+/** 实体行是否命中搜索关键词 */
+function Fangtx_adminRowMatches(Fangtx_entity, Fangtx_row, Fangtx_keyword) {
+  if (!Fangtx_keyword) return true;
+  const Fangtx_fields = Fangtx_entity === 'books'
+    ? ['Fangtx_title', 'Fangtx_author', 'Fangtx_category', 'Fangtx_tags', 'Fangtx_status']
+    : Fangtx_entity === 'shortplays'
+      ? ['Fangtx_title', 'Fangtx_tag', 'Fangtx_cover_text']
+      : ['Fangtx_username', 'Fangtx_nickname', 'Fangtx_email', 'Fangtx_phone', 'Fangtx_role'];
+  return Fangtx_fields.map(function (Fangtx_key) { return String(Fangtx_row[Fangtx_key] || ''); }).join(' ').indexOf(Fangtx_keyword) >= 0;
+}
+
+/** 本地管理列表：与后端同格式的 page/size/total/totalPages，用户行去掉密码 */
+function Fangtx_localAdminList(Fangtx_url) {
+  const Fangtx_target = Fangtx_adminTarget(Fangtx_url);
+  if (!Fangtx_target) return null;
+  const Fangtx_params = new URLSearchParams(Fangtx_url.indexOf('?') >= 0 ? Fangtx_url.slice(Fangtx_url.indexOf('?') + 1) : '');
+  const Fangtx_keyword = String(Fangtx_params.get('keyword') || Fangtx_params.get('kw') || '').trim();
+  const Fangtx_page = Math.max(1, parseInt(Fangtx_params.get('page'), 10) || 1);
+  const Fangtx_size = Math.min(50, Math.max(1, parseInt(Fangtx_params.get('size'), 10) || 6));
+  const Fangtx_source = Fangtx_target.entity === 'users'
+    ? Fangtx_readLocalUsers()
+    : (Fangtx_readLocalAdmin()[Fangtx_target.entity] || []);
+  let Fangtx_rows = Fangtx_source.filter(function (Fangtx_row) {
+    return Fangtx_adminRowMatches(Fangtx_target.entity, Fangtx_row, Fangtx_keyword);
+  }).sort(function (Fangtx_a, Fangtx_b) {
+    return (Number(Fangtx_a.Fangtx_id) || 0) - (Number(Fangtx_b.Fangtx_id) || 0);
+  });
+  if (Fangtx_target.entity === 'users') Fangtx_rows = Fangtx_rows.map(Fangtx_publicLocalUser);
+  const Fangtx_total = Fangtx_rows.length;
+  const Fangtx_result = {
+    list: Fangtx_rows.slice((Fangtx_page - 1) * Fangtx_size, Fangtx_page * Fangtx_size),
+    total: Fangtx_total,
+    page: Fangtx_page,
+    size: Fangtx_size,
+    totalPages: Math.max(1, Math.ceil(Fangtx_total / Fangtx_size))
+  };
+  console.log('[Fangtx] 本地' + Fangtx_target.entity + '列表「' + Fangtx_keyword + '」，共 ' + Fangtx_total + ' 条');
+  return Fangtx_result;
+}
+
+/** 本地管理增删改：写入 localStorage，用户表同步到登录用户库，新增 id 自动顺延 */
+function Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_body) {
+  const Fangtx_target = Fangtx_adminTarget(Fangtx_url);
+  if (!Fangtx_target) return null;
+  const Fangtx_data = Fangtx_body || {};
+  Fangtx_mergeSeedUsers();
+  const Fangtx_isUser = Fangtx_target.entity === 'users';
+  const Fangtx_rows = Fangtx_isUser ? Fangtx_readLocalUsers().slice() : Fangtx_readLocalAdmin()[Fangtx_target.entity];
+  let Fangtx_result = null;
+
+  if (Fangtx_method === 'POST') {
+    if (Fangtx_isUser && Fangtx_rows.some(function (Fangtx_user) { return Fangtx_user.Fangtx_username === Fangtx_data.Fangtx_username; })) return null;
+    const Fangtx_newId = Fangtx_rows.reduce(function (Fangtx_max, Fangtx_row) { return Math.max(Fangtx_max, Number(Fangtx_row.Fangtx_id) || 0); }, 0) + 1;
+    const Fangtx_newRow = Object.assign({}, Fangtx_data, { Fangtx_id: Fangtx_newId });
+    if (Fangtx_isUser) {
+      Fangtx_newRow.Fangtx_password = Fangtx_hashLocalPassword(Fangtx_data.Fangtx_password || '123456');
+      Fangtx_newRow.Fangtx_role = Fangtx_data.Fangtx_role || 'user';
+      Fangtx_newRow.Fangtx_nickname = Fangtx_data.Fangtx_nickname || Fangtx_data.Fangtx_username;
+      Fangtx_newRow.Fangtx_avatar_color = Fangtx_data.Fangtx_avatar_color || '#4a90d9';
+    } else {
+      if (Fangtx_target.entity === 'books') {
+        Fangtx_newRow.Fangtx_category = Fangtx_data.Fangtx_category || '悬疑脑洞';
+        Fangtx_newRow.Fangtx_cover_color = Fangtx_data.Fangtx_cover_color || '#b52b25';
+        Fangtx_newRow.Fangtx_cover_text = Fangtx_data.Fangtx_cover_text || Fangtx_data.Fangtx_title;
+        Fangtx_newRow.Fangtx_status = Fangtx_data.Fangtx_status || '更新';
+      } else {
+        Fangtx_newRow.Fangtx_cover_color = Fangtx_data.Fangtx_cover_color || '#4a3b34';
+        Fangtx_newRow.Fangtx_cover_text = Fangtx_data.Fangtx_cover_text || Fangtx_data.Fangtx_title;
+      }
+      Fangtx_newRow.Fangtx_create_time = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    }
+    Fangtx_rows.push(Fangtx_newRow);
+    Fangtx_result = { id: Fangtx_newId };
+  } else if (Fangtx_method === 'PUT' && Fangtx_target.id != null) {
+    const Fangtx_index = Fangtx_rows.findIndex(function (Fangtx_row) { return Number(Fangtx_row.Fangtx_id) === Fangtx_target.id; });
+    if (Fangtx_index < 0) return null;
+    const Fangtx_merged = Object.assign({}, Fangtx_rows[Fangtx_index], Fangtx_data);
+    if (Fangtx_isUser && Fangtx_data.Fangtx_password) Fangtx_merged.Fangtx_password = Fangtx_hashLocalPassword(Fangtx_data.Fangtx_password);
+    if (Fangtx_isUser && !Fangtx_data.Fangtx_password) Fangtx_merged.Fangtx_password = Fangtx_rows[Fangtx_index].Fangtx_password;
+    Fangtx_rows[Fangtx_index] = Fangtx_merged;
+    Fangtx_result = { id: Fangtx_target.id };
+  } else if (Fangtx_method === 'DELETE' && Fangtx_target.id != null) {
+    const Fangtx_before = Fangtx_rows.length;
+    const Fangtx_remaining = Fangtx_rows.filter(function (Fangtx_row) { return Number(Fangtx_row.Fangtx_id) !== Fangtx_target.id; });
+    if (Fangtx_remaining.length === Fangtx_before) return null;
+    if (Fangtx_isUser) Fangtx_writeLocalUsers(Fangtx_remaining);
+    else {
+      const Fangtx_adminData = Fangtx_readLocalAdmin();
+      Fangtx_adminData[Fangtx_target.entity] = Fangtx_remaining;
+      Fangtx_writeLocalAdmin(Fangtx_adminData);
+    }
+    return { removed: true, id: Fangtx_target.id };
+  } else {
+    return null;
+  }
+
+  if (Fangtx_isUser) Fangtx_writeLocalUsers(Fangtx_rows);
+  else {
+    const Fangtx_adminData = Fangtx_readLocalAdmin();
+    Fangtx_adminData[Fangtx_target.entity] = Fangtx_rows;
+    Fangtx_writeLocalAdmin(Fangtx_adminData);
+  }
+  console.log('[Fangtx] 本地' + Fangtx_target.entity + ' ' + Fangtx_method + ' 成功');
+  return Fangtx_result;
+}
+
 /** 统一请求：JSON 响应 + token 自动携带 + 401 统一跳登录 */
 async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
   /* file:// 直开页面时把 /api 指向本地服务；服务未启动会自动走本地降级 */
@@ -313,6 +560,11 @@ async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
     if (Fangtx_url.indexOf('/api/user/login') >= 0) return Fangtx_localLogin(Fangtx_rawBody);
     if (Fangtx_url.indexOf('/api/user/register') >= 0) return Fangtx_localRegister(Fangtx_rawBody);
     if (Fangtx_url.indexOf('/api/user/me') >= 0) return Fangtx_localMe();
+    if (Fangtx_url.indexOf('/api/books/search') >= 0 || Fangtx_url.indexOf('/api/shortplays/search') >= 0) return Fangtx_localSearch(Fangtx_url);
+    if (Fangtx_url.indexOf('/api/admin/') >= 0) {
+      if (Fangtx_method === 'GET') return Fangtx_localAdminList(Fangtx_url);
+      return Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_rawBody);
+    }
     if (Fangtx_url.indexOf('/api/shelf') >= 0) {
       if (Fangtx_method === 'POST') return { item: Fangtx_localShelfAdd(Fangtx_rawBody) };
       if (Fangtx_method === 'DELETE') {
@@ -332,7 +584,10 @@ async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
     const Fangtx_result = await Fangtx_response.json();
     if (Fangtx_result.code === 0) {
       console.log('[Fangtx] 接口返回成功：' + Fangtx_url, Fangtx_result);
-      /* 服务正常时，写操作同步到同一份本地书架，保证详情与书架页状态一致 */
+      /* 服务正常时，写操作同步到本地库，保证详情/书架/后台页面状态一致 */
+      if (Fangtx_url.indexOf('/api/admin/') >= 0 && Fangtx_method !== 'GET') {
+        Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_rawBody);
+      }
       if (Fangtx_url.indexOf('/api/shelf') >= 0) {
         if (Fangtx_method === 'POST') Fangtx_localShelfAdd(Fangtx_rawBody);
         else if (Fangtx_method === 'DELETE') {
@@ -462,8 +717,11 @@ function Fangtx_seedBooksByCategory(Fangtx_category, Fangtx_excludeId) {
  */
 function Fangtx_localOverview() {
   if (typeof Fangtx_seedBooks === 'undefined') return null;
+  const Fangtx_adminData = Fangtx_readLocalAdmin();
+  const Fangtx_books = Fangtx_adminData.books;
+  const Fangtx_shortplays = Fangtx_adminData.shortplays;
   const Fangtx_catMap = {};
-  for (const Fangtx_book of Fangtx_seedBooks) {
+  for (const Fangtx_book of Fangtx_books) {
     Fangtx_catMap[Fangtx_book.Fangtx_category] = (Fangtx_catMap[Fangtx_book.Fangtx_category] || 0) + 1;
   }
   const Fangtx_categories = Object.keys(Fangtx_catMap).map(function (Fangtx_key) {
@@ -471,7 +729,7 @@ function Fangtx_localOverview() {
   }).sort(function (a, b) { return b.count - a.count; });
 
   const Fangtx_tagMap = {};
-  for (const Fangtx_item of Fangtx_seedShortplays) {
+  for (const Fangtx_item of Fangtx_shortplays) {
     Fangtx_tagMap[Fangtx_item.Fangtx_tag] = (Fangtx_tagMap[Fangtx_item.Fangtx_tag] || 0) + 1;
   }
   const Fangtx_tags = Object.keys(Fangtx_tagMap).map(function (Fangtx_key) {
@@ -482,10 +740,10 @@ function Fangtx_localOverview() {
     categories: Fangtx_categories,
     tags: Fangtx_tags,
     totals: {
-      books: Fangtx_seedBooks.length,
-      shortplays: Fangtx_seedShortplays.length,
-      users: Fangtx_seedUsers.length,
-      shelf: Fangtx_seedShelf.length
+      books: Fangtx_books.length,
+      shortplays: Fangtx_shortplays.length,
+      users: Fangtx_readLocalUsers().length,
+      shelf: Fangtx_readLocalShelf().length
     }
   };
 }

@@ -27,3 +27,11 @@
 | 2026-12-04 20:19:00 | 把仪表盘和书籍详情页做好，数据必须真实获取。产出：由后端种子生成前端真实数据集 Fangtx_seedData.js，仪表盘现场统计 21/9/9/18 与两张柱状图，详情页按 id 查真实书籍并渲染目录与相关推荐。 | Tencent Hunyuan Hy |
 | 2026-12-04 20:29:00 | 加入书架不能是摆设按钮：已在书架显示已加入书架，未加入才显示加入书架，点击可加入、再点可移出，要真实生效。产出：Fangtx_common.js 统一可持久化本地书架库、详情页按钮状态切换与即时生效、书架页共用同一份数据、Fangtx_pages.css 已加入状态样式。 | Tencent Hunyuan Hy |
 | 2026-12-04 20:34:48 | 现在把这个项目传到github上，项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |
+| 2026-12-04 20:52:00 | 短剧页首屏调整：一屏刚好囊括播放器、书名热评与观看完整漫剧按钮，上方不留大片空白。产出：Fangtx_pages.css 播放器高度与内部布局、shortplay.html 缓存版本。 | Tencent Hunyuan Hy |
+| 2026-12-04 20:55:00 | 搜索不好用、搜什么都没结果：服务未启动时增加本地搜索降级。产出：Fangtx_common.js 的 Fangtx_localSearch（真实种子数据同规则搜索），search.html 引入种子数据。 | Tencent Hunyuan Hy |
+| 2026-12-04 21:35:00 | 把 20 张封面图按 id 对应到书籍并应用，无图的《灵魂缓刑》保留渐变占位。产出：Fangtx_common.js 的 id→图片映射与封面 helper、各页面渲染接入、缓存版本。 | Tencent Hunyuan Hy |
+| 2026-12-04 22:05:00 | 后台书籍/短剧/用户管理都是空的：用真实种子数据做本地管理库，支持增删改查并持久化，修复编辑误走新增的 bug。产出：Fangtx_common.js 本地管理数据层、Fangtx_admin.js 交互。 | Tencent Hunyuan Hy |
+| 2026-12-04 22:35:00 | 后台增删改要真实落库，编辑表单按数据库字段、加 id 和图片选择。产出：真实 MySQL 连接（.env）、Fangtx_cover_image 字段、表单按表字段重做、端到端验证写库。 | Tencent Hunyuan Hy |
+| 2026-12-04 22:43:00 | 后台书籍管理和短剧管理按 id 排序。产出：model 查询加 orderBy 参数、后台 controller 固定按 id、前台榜单保持热度排序。 | Tencent Hunyuan Hy |
+| 2026-12-04 23:05:00 | 编辑短剧加封面图片选择，按 id 存数据库并前台同步显示。产出：短剧表加 Fangtx_cover_image、后台 21 项图片下拉、短剧专用封面 helper（不回退书籍映射）、短剧页/书城/搜索显示。 | Tencent Hunyuan Hy |
+| 2026-12-04 23:13:51 | 三级项目 GitHub 公钥位置 C:/Users/17259/.ssh，相关文件 ssh-ed25519_thpr，请把项目上传更新到 GitHub：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |

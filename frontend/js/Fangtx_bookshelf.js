@@ -32,8 +32,10 @@ function Fangtx_renderShelf(Fangtx_items) {
   let Fangtx_html = '';
   for (const Fangtx_item of Fangtx_visible) {
     const Fangtx_badgeClass = ['完结', '漫剧', '出版'].indexOf(Fangtx_item.Fangtx_status_badge) >= 0 ? ' Fangtx_green' : '';
+    /* 漫剧合集类项目 book_id 借用了书籍 id，不套书籍封面；仅阅读/出版用真实封面 */
+    const Fangtx_coverBookId = Fangtx_item.Fangtx_type === '漫剧' ? 0 : Fangtx_item.Fangtx_book_id;
     Fangtx_html += '<a class="Fangtx_shelfItem" href="detail.html?id=' + (Fangtx_item.Fangtx_book_id || 1) + '" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
-      + '<div class="Fangtx_cover Fangtx_shelfCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover Fangtx_shelfCover' + Fangtx_coverClass(Fangtx_coverBookId) + '" style="' + Fangtx_coverStyle(Fangtx_coverBookId, Fangtx_item.Fangtx_cover_color) + '">'
       + '<span class="Fangtx_coverBadge' + Fangtx_badgeClass + '">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_status_badge) + '</span>'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_text) + '</span></div>'
       + '<span class="Fangtx_shelfDots">⋮</span>'

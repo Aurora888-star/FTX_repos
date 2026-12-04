@@ -6,18 +6,45 @@ let Fangtx_keyword = '';
 let Fangtx_editingId = null;
 let Fangtx_currentRows = [];
 
-/** 三个实体的字段与接口配置：新增、编辑、列表字段一目了然 */
+/** images 目录下可选的封面图片（相对 frontend 项目路径，与数据库 Fangtx_cover_image 一致） */
+const Fangtx_coverOptions = [
+  { file: '', label: '不设封面（渐变占位）' },
+  { file: 'images/1.jpg', label: '1.jpg · 请活到天明时分' },
+  { file: 'images/2.jpg', label: '2.jpg · 罪名不朽' },
+  { file: 'images/3.jpg', label: '3.jpg · 我以香火弑神' },
+  { file: 'images/4.jpg', label: '4.jpg · 我不是戏神' },
+  { file: 'images/5.jpg', label: '5.jpg · 十日终焉' },
+  { file: 'images/6.jpg', label: '6.jpg · 无限：在暗黑童话里艰难求生' },
+  { file: 'images/7.jpg', label: '7.jpg · 如果森林有童话' },
+  { file: 'images/8.jpg', label: '8.jpg · 全球躲猫猫' },
+  { file: 'images/9.jpg', label: '9.jpg · 皮嫁骨！三世镜！' },
+  { file: 'images/10.jpg', label: '10.jpg · 百年孤独' },
+  { file: 'images/11.jpg', label: '11.jpg · 天蓝色的彼岸' },
+  { file: 'images/12.jpg', label: '12.jpg · 窄门' },
+  { file: 'images/13.jpg', label: '13.jpg · 异兽迷城' },
+  { file: 'images/14.jpg', label: '14.jpg · 慈航市' },
+  { file: 'images/15.jpg', label: '15.jpg · 克林索尔的最后夏天' },
+  { file: 'images/16.jpg', label: '16.jpg · 荒原狼' },
+  { file: 'images/17.jpg', label: '17.jpg · 人间囚笼' },
+  { file: 'images/18.jpg', label: '18.jpg · 死去的新娘' },
+  { file: 'images/19.jpg', label: '19.jpg · 惊悚游戏' },
+  { file: 'images/20.jpg', label: '20.jpg · 灵异复苏：永夜降临' }
+];
+
+/** 三个实体的字段与接口配置：严格对齐数据库表字段，id 只读、封面图片可选 */
 const Fangtx_entityConfig = {
   books: {
     label: '书籍',
     api: '/api/admin/books',
     detailApi: '/api/books/',
     fields: [
+      { key: 'Fangtx_id', label: 'ID（数据库自动分配）', type: 'number', readOnly: true },
       { key: 'Fangtx_title', label: '书名', required: true },
       { key: 'Fangtx_author', label: '作者', required: true },
       { key: 'Fangtx_category', label: '分类' },
       { key: 'Fangtx_cover_color', label: '封面色值' },
       { key: 'Fangtx_cover_text', label: '封面短标题' },
+      { key: 'Fangtx_cover_image', label: '封面图片', type: 'cover' },
       { key: 'Fangtx_chapter_count', label: '章节数', type: 'number' },
       { key: 'Fangtx_status', label: '状态（完结/更新）' },
       { key: 'Fangtx_heat', label: '热度', type: 'number' },
@@ -30,6 +57,7 @@ const Fangtx_entityConfig = {
     api: '/api/admin/shortplays',
     detailApi: '/api/shortplays/',
     fields: [
+      { key: 'Fangtx_id', label: 'ID（数据库自动分配）', type: 'number', readOnly: true },
       { key: 'Fangtx_title', label: '剧名', required: true },
       { key: 'Fangtx_episodes', label: '集数', type: 'number' },
       { key: 'Fangtx_heat', label: '热度', type: 'number' },
@@ -37,6 +65,7 @@ const Fangtx_entityConfig = {
       { key: 'Fangtx_tag', label: '标签' },
       { key: 'Fangtx_cover_color', label: '封面色值' },
       { key: 'Fangtx_cover_text', label: '封面短标题' },
+      { key: 'Fangtx_cover_image', label: '封面图片', type: 'cover' },
       { key: 'Fangtx_description', label: '简介', type: 'textarea' }
     ]
   },
@@ -45,10 +74,18 @@ const Fangtx_entityConfig = {
     api: '/api/admin/users',
     detailApi: '/api/user/profile/',
     fields: [
+      { key: 'Fangtx_id', label: 'ID（数据库自动分配）', type: 'number', readOnly: true },
       { key: 'Fangtx_username', label: '登录账号', required: true, createOnly: true },
       { key: 'Fangtx_password', label: '密码（编辑时留空则不修改）' },
-      { key: 'Fangtx_nickname', label: '昵称' },
       { key: 'Fangtx_role', label: '角色（user/admin）' },
+      { key: 'Fangtx_nickname', label: '昵称' },
+      { key: 'Fangtx_avatar_color', label: '头像底色' },
+      { key: 'Fangtx_following', label: '关注数', type: 'number' },
+      { key: 'Fangtx_fans', label: '粉丝数', type: 'number' },
+      { key: 'Fangtx_likes', label: '获赞数', type: 'number' },
+      { key: 'Fangtx_rescue', label: '拯救书荒数', type: 'number' },
+      { key: 'Fangtx_gold', label: '金币', type: 'number' },
+      { key: 'Fangtx_balance', label: '余额', type: 'number' },
       { key: 'Fangtx_email', label: '邮箱' },
       { key: 'Fangtx_phone', label: '手机号' }
     ]
@@ -159,11 +196,13 @@ async function Fangtx_loadEntity() {
   const Fangtx_config = Fangtx_entityConfig[Fangtx_entity];
   const Fangtx_url = Fangtx_config.api + '?page=' + Fangtx_page + '&size=6&keyword=' + encodeURIComponent(Fangtx_keyword);
   const Fangtx_result = await Fangtx_fetchData(Fangtx_url);
-  if (Fangtx_result) Fangtx_renderAdminRows(Fangtx_result);
+  if (Fangtx_result && Fangtx_result.list) Fangtx_renderAdminRows(Fangtx_result);
+  else document.getElementById('Fangtx_adminList').innerHTML = '<div class="Fangtx_empty">数据加载失败，请刷新页面重试</div>';
 }
 
-function Fangtx_openModal(Fangtx_editingId) {
-  Fangtx_editingId = Fangtx_editingId || null;
+function Fangtx_openModal(Fangtx_rowId) {
+  /* 参数不能与全局变量同名，否则遮蔽导致编辑保存误走新增 */
+  Fangtx_editingId = Fangtx_rowId || null;
   const Fangtx_config = Fangtx_entityConfig[Fangtx_entity];
   const Fangtx_row = Fangtx_editingId ? Fangtx_currentRows.find(function (item) { return String(item.Fangtx_id) === String(Fangtx_editingId); }) : null;
   document.getElementById('Fangtx_modalTitle').textContent = (Fangtx_editingId ? '编辑' : '新增') + Fangtx_config.label;
@@ -171,12 +210,21 @@ function Fangtx_openModal(Fangtx_editingId) {
   let Fangtx_html = '<div class="Fangtx_formError" id="Fangtx_formError"></div>';
   for (const Fangtx_field of Fangtx_config.fields) {
     if (Fangtx_row && Fangtx_field.createOnly) continue;
-    const Fangtx_value = Fangtx_row ? (Fangtx_row[Fangtx_field.key] == null ? '' : Fangtx_row[Fangtx_field.key]) : '';
+    /* 密码不回显：编辑用户时留空表示不修改 */
+    const Fangtx_value = Fangtx_row && Fangtx_field.key === 'Fangtx_password'
+      ? '' : (Fangtx_row ? (Fangtx_row[Fangtx_field.key] == null ? '' : Fangtx_row[Fangtx_field.key]) : '');
     Fangtx_html += '<div class="Fangtx_field"><label>' + Fangtx_escapeHtml(Fangtx_field.label) + '</label>';
     if (Fangtx_field.type === 'textarea') {
       Fangtx_html += '<textarea class="Fangtx_input" style="height:76px;padding:10px" data-key="' + Fangtx_field.key + '">' + Fangtx_escapeHtml(Fangtx_value) + '</textarea>';
+    } else if (Fangtx_field.type === 'cover') {
+      Fangtx_html += '<select class="Fangtx_input" data-key="' + Fangtx_field.key + '">';
+      for (const Fangtx_cover of Fangtx_coverOptions) {
+        Fangtx_html += '<option value="' + Fangtx_cover.file + '"' + (String(Fangtx_value) === Fangtx_cover.file ? ' selected' : '') + '>' + Fangtx_escapeHtml(Fangtx_cover.label) + '</option>';
+      }
+      Fangtx_html += '</select>';
     } else {
-      Fangtx_html += '<input class="Fangtx_input" data-key="' + Fangtx_field.key + '" type="' + (Fangtx_field.type || 'text') + '" value="' + Fangtx_escapeHtml(Fangtx_value) + '" placeholder="' + Fangtx_escapeHtml(Fangtx_field.label) + '">';
+      const Fangtx_readOnly = Fangtx_field.readOnly ? ' readonly style="opacity:.6"' : '';
+      Fangtx_html += '<input class="Fangtx_input" data-key="' + Fangtx_field.key + '" type="' + (Fangtx_field.type === 'number' ? 'number' : 'text') + '" value="' + Fangtx_escapeHtml(Fangtx_value) + '" placeholder="' + Fangtx_escapeHtml(Fangtx_field.label) + '"' + Fangtx_readOnly + '>';
     }
     Fangtx_html += '</div>';
   }
@@ -196,11 +244,14 @@ async function Fangtx_saveModal() {
   const Fangtx_inputs = document.querySelectorAll('#Fangtx_modalFields [data-key]');
   for (const Fangtx_input of Fangtx_inputs) {
     const Fangtx_field = Fangtx_config.fields.find(function (item) { return item.key === Fangtx_input.dataset.key; });
+    if (Fangtx_field.readOnly) continue; /* id 只读展示，不提交，由数据库自动分配/URL 指定 */
     const Fangtx_value = Fangtx_input.value.trim();
     if (Fangtx_field.required && !Fangtx_value) Fangtx_error = Fangtx_field.label + '不能为空';
     Fangtx_body[Fangtx_input.dataset.key] = Fangtx_field.type === 'number' ? (Number(Fangtx_value) || 0) : Fangtx_value;
   }
   if (Fangtx_error) { document.getElementById('Fangtx_formError').textContent = Fangtx_error; return; }
+  /* 编辑用户时密码留空则不提交该字段，避免覆盖原密码 */
+  if (Fangtx_entity === 'users' && Fangtx_editingId && !Fangtx_body.Fangtx_password) delete Fangtx_body.Fangtx_password;
 
   const Fangtx_url = Fangtx_editingId ? Fangtx_config.api + '/' + Fangtx_editingId : Fangtx_config.api;
   const Fangtx_result = await Fangtx_fetchData(Fangtx_url, {
@@ -210,7 +261,11 @@ async function Fangtx_saveModal() {
   if (Fangtx_result) {
     Fangtx_showToast(Fangtx_editingId ? '修改成功' : '新增成功');
     Fangtx_closeModal();
+    Fangtx_page = 1;
     Fangtx_loadEntity();
+    if (Fangtx_entity !== 'overview') Fangtx_loadOverview();
+  } else {
+    document.getElementById('Fangtx_formError').textContent = '保存失败：账号可能已存在或数据不合法';
   }
 }
 
@@ -221,6 +276,9 @@ async function Fangtx_deleteRow(Fangtx_id) {
   if (Fangtx_result) {
     Fangtx_showToast('删除成功');
     Fangtx_loadEntity();
+    Fangtx_loadOverview();
+  } else {
+    Fangtx_showToast('删除失败，请重试');
   }
 }
 

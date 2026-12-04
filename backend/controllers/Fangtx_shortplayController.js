@@ -115,7 +115,17 @@ module.exports = {
   Fangtx_pageShortplays,
   Fangtx_searchShortplays,
   Fangtx_getShortplay,
-  Fangtx_adminListShortplays: Fangtx_pageShortplays,
+  Fangtx_adminListShortplays: async function (Fangtx_req, Fangtx_res) {
+    try {
+      const Fangtx_options = Object.assign({}, Fangtx_req.query, { orderBy: 'id' });
+      const Fangtx_result = await Fangtx_queryShortplays(Fangtx_options);
+      console.log('[Fangtx_adminListShortplays] 按 id 排序，total=' + Fangtx_result.total);
+      Fangtx_ok(Fangtx_res, Fangtx_result, '获取短剧列表成功');
+    } catch (Fangtx_error) {
+      console.error('[Fangtx_adminListShortplays] 分页查询失败：', Fangtx_error);
+      Fangtx_fail(Fangtx_res, 500, '获取短剧列表失败', 500);
+    }
+  },
   Fangtx_adminCreateShortplay,
   Fangtx_adminUpdateShortplay,
   Fangtx_adminDeleteShortplay

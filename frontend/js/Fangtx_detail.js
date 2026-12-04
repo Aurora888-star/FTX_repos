@@ -14,7 +14,7 @@ function Fangtx_renderDetail(Fangtx_book) {
   for (const Fangtx_tag of Fangtx_tags) Fangtx_tagHtml += '<span class="Fangtx_pill">' + Fangtx_escapeHtml(Fangtx_tag) + '</span>';
 
   Fangtx_container.innerHTML = '<div class="Fangtx_detailHero">'
-    + '<div class="Fangtx_cover Fangtx_detailCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_color) + '">'
+    + '<div class="Fangtx_cover Fangtx_detailCover' + Fangtx_coverClass(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_color, Fangtx_book.Fangtx_cover_image) + '">'
     + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_text) + '</span></div>'
     + '<div class="Fangtx_detailInfo">'
     + '<h2>' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</h2>'
@@ -96,7 +96,7 @@ function Fangtx_renderRelated(Fangtx_list) {
   let Fangtx_html = '';
   for (const Fangtx_book of Fangtx_list) {
     Fangtx_html += '<a class="Fangtx_promoCard" href="detail.html?id=' + Fangtx_book.Fangtx_id + '">'
-      + '<div class="Fangtx_cover Fangtx_promoCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover Fangtx_promoCover' + Fangtx_coverClass(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_color, Fangtx_book.Fangtx_cover_image) + '">'
       + '<span class="Fangtx_coverBadge">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_status) + '</span>'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_text) + '</span></div>'
       + '<div class="Fangtx_promoBody"><div class="Fangtx_promoTitle">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</div>'

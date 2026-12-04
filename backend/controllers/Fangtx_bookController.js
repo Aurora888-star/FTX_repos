@@ -76,6 +76,7 @@ async function Fangtx_adminCreateBook(Fangtx_req, Fangtx_res) {
       Fangtx_category: Fangtx_body.Fangtx_category || '悬疑脑洞',
       Fangtx_cover_color: Fangtx_body.Fangtx_cover_color || '#b52b25',
       Fangtx_cover_text: Fangtx_body.Fangtx_cover_text || Fangtx_body.Fangtx_title,
+      Fangtx_cover_image: Fangtx_body.Fangtx_cover_image || '',
       Fangtx_chapter_count: Number(Fangtx_body.Fangtx_chapter_count) || 0,
       Fangtx_status: Fangtx_body.Fangtx_status || '更新',
       Fangtx_heat: Number(Fangtx_body.Fangtx_heat) || 0,
@@ -125,7 +126,17 @@ module.exports = {
   Fangtx_pageBooks,
   Fangtx_searchBooks,
   Fangtx_getBook,
-  Fangtx_adminListBooks: Fangtx_pageBooks,
+  Fangtx_adminListBooks: async function (Fangtx_req, Fangtx_res) {
+    try {
+      const Fangtx_options = Object.assign({}, Fangtx_req.query, { orderBy: 'id' });
+      const Fangtx_result = await Fangtx_queryBooks(Fangtx_options);
+      console.log('[Fangtx_adminListBooks] 按 id 排序，total=' + Fangtx_result.total);
+      Fangtx_ok(Fangtx_res, Fangtx_result, '获取书籍列表成功');
+    } catch (Fangtx_error) {
+      console.error('[Fangtx_adminListBooks] 分页查询失败：', Fangtx_error);
+      Fangtx_fail(Fangtx_res, 500, '获取书籍列表失败', 500);
+    }
+  },
   Fangtx_adminCreateBook,
   Fangtx_adminUpdateBook,
   Fangtx_adminDeleteBook

@@ -58,7 +58,7 @@ function Fangtx_renderList(Fangtx_result) {
   let Fangtx_html = '';
   for (const Fangtx_book of Fangtx_result.list) {
     Fangtx_html += '<a class="Fangtx_listCard Fangtx_animateIn" href="detail.html?id=' + Fangtx_book.Fangtx_id + '">'
-      + '<div class="Fangtx_cover Fangtx_listThumb" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover Fangtx_listThumb' + Fangtx_coverClass(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_color, Fangtx_book.Fangtx_cover_image) + '">'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_text) + '</span></div>'
       + '<div class="Fangtx_listInfo">'
       + '<h3>' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</h3>'

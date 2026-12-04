@@ -214,6 +214,11 @@ body.Fangtx_appBody {
     linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.6));
   z-index: -1;
 }
+/* 有真实封面图的书：背景图铺满，隐藏文字渐变层与占位文字；角标保留 */
+.Fangtx_cover.Fangtx_hasCoverImage { background: #1b1b20 center/cover no-repeat; border: 1px solid rgba(255, 255, 255, 0.08); }
+.Fangtx_cover.Fangtx_hasCoverImage::before { display: none; }
+.Fangtx_cover.Fangtx_hasCoverImage .Fangtx_coverText { display: none; }
+.Fangtx_cover.Fangtx_hasCoverImage .Fangtx_coverBadge { background: rgba(0, 0, 0, 0.7); }
 .Fangtx_coverText {
   color: #fff;
   font-weight: 800;

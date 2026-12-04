@@ -7,7 +7,7 @@ function Fangtx_renderAiResult(Fangtx_data) {
     + Fangtx_escapeHtml(Fangtx_data.reason) + '</div>';
   for (const Fangtx_book of Fangtx_data.books) {
     Fangtx_html += '<a class="Fangtx_aiCard" href="detail.html?id=' + Fangtx_book.Fangtx_id + '">'
-      + '<div class="Fangtx_cover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover' + Fangtx_coverClass(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_book.Fangtx_id, Fangtx_book.Fangtx_cover_color, Fangtx_book.Fangtx_cover_image) + '">'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover_text) + '</span></div>'
       + '<div><h4>' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</h4>'
       + '<p>' + Fangtx_escapeHtml(Fangtx_book.Fangtx_author) + ' · ' + Fangtx_escapeHtml(Fangtx_book.Fangtx_category) + '</p>'

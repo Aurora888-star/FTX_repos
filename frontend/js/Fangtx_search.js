@@ -55,7 +55,7 @@ function Fangtx_renderResults(Fangtx_result) {
     const Fangtx_meta = Fangtx_isBook ? Fangtx_item.Fangtx_author : Fangtx_item.Fangtx_tag;
     const Fangtx_desc = Fangtx_item.Fangtx_description;
     Fangtx_html += '<a class="Fangtx_listCard Fangtx_animateIn" href="' + Fangtx_href + '">'
-      + '<div class="Fangtx_cover Fangtx_listThumb" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_color) + '">'
+      + '<div class="Fangtx_cover Fangtx_listThumb' + (Fangtx_isBook ? Fangtx_coverClass(Fangtx_item.Fangtx_id, Fangtx_item.Fangtx_cover_image) : Fangtx_shortCoverClass(Fangtx_item.Fangtx_cover_image)) + '" style="' + (Fangtx_isBook ? Fangtx_coverStyle(Fangtx_item.Fangtx_id, Fangtx_item.Fangtx_cover_color, Fangtx_item.Fangtx_cover_image) : Fangtx_shortCoverStyle(Fangtx_item.Fangtx_cover_color, Fangtx_item.Fangtx_cover_image)) + '">'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_text) + '</span></div>'
       + '<div class="Fangtx_listInfo"><h3>' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '</h3>'
       + '<p>' + Fangtx_escapeHtml(Fangtx_desc) + '</p>'

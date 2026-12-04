@@ -162,6 +162,10 @@ a.Fangtx_rankEntry {
   background: linear-gradient(155deg, var(--Fangtx_coverColor, #6b2d8f), #17171d 88%);
   box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35);
 }
+.Fangtx_homeCover.Fangtx_hasCoverImage { background: #1b1b20 center/cover no-repeat; }
+.Fangtx_homeCover.Fangtx_hasCoverImage::before,
+.Fangtx_homeCover.Fangtx_hasCoverImage::after { display: none; }
+.Fangtx_homeCover.Fangtx_hasCoverImage .Fangtx_coverText { display: none; }
 .Fangtx_homeCover::before {
   content: "";
   position: absolute;

@@ -56,7 +56,14 @@ const Fangtx_shelf = [
   { Fangtx_id: 10, Fangtx_book_id: 20, Fangtx_title: '请活到天明时分', Fangtx_type: '阅读', Fangtx_progress: '69章/375章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#3a3f5c', Fangtx_cover_text: '活到天明', Fangtx_update_time: '2026-11-20 10:00:00' },
   { Fangtx_id: 11, Fangtx_book_id: 21, Fangtx_title: '如果森林有童话', Fangtx_type: '出版', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#3f5c46', Fangtx_cover_text: '森林童话', Fangtx_update_time: '2026-11-21 10:00:00' },
   { Fangtx_id: 12, Fangtx_book_id: 22, Fangtx_title: '全球躲猫猫，到底谁才是诡异啊', Fangtx_type: '阅读', Fangtx_progress: '105章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#4a3a5c', Fangtx_cover_text: '躲猫猫', Fangtx_update_time: '2026-11-22 10:00:00' },
-  { Fangtx_id: 13, Fangtx_book_id: 23, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨', Fangtx_update_time: '2026-11-23 10:00:00' }
+  { Fangtx_id: 13, Fangtx_book_id: 23, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨', Fangtx_update_time: '2026-11-23 10:00:00' },
+  { Fangtx_id: 14, Fangtx_book_id: 11, Fangtx_title: '荒原狼', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4b3c6b', Fangtx_cover_text: '荒原狼', Fangtx_update_time: '2026-11-24 10:00:00' },
+  { Fangtx_id: 15, Fangtx_book_id: 12, Fangtx_title: '克林索尔的最后夏天', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b4a2f', Fangtx_cover_text: '最后夏天', Fangtx_update_time: '2026-11-25 10:00:00' },
+  { Fangtx_id: 16, Fangtx_book_id: 16, Fangtx_title: '窄门', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#3b4a6b', Fangtx_cover_text: '窄门', Fangtx_update_time: '2026-11-26 10:00:00' },
+  { Fangtx_id: 17, Fangtx_book_id: 17, Fangtx_title: '天蓝色的彼岸', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4a6b7a', Fangtx_cover_text: '天蓝色的彼岸', Fangtx_update_time: '2026-11-27 10:00:00' },
+  { Fangtx_id: 18, Fangtx_book_id: 19, Fangtx_title: '百年孤独', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b5a2f', Fangtx_cover_text: '百年孤独', Fangtx_update_time: '2026-11-28 10:00:00' },
+  { Fangtx_id: 19, Fangtx_book_id: 1, Fangtx_title: '根本没有这种副本', Fangtx_type: '漫剧', Fangtx_progress: '更新至166集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#4a3b34', Fangtx_cover_text: '根本没有这种副本', Fangtx_update_time: '2026-12-01 10:00:00' },
+  { Fangtx_id: 20, Fangtx_book_id: 2, Fangtx_title: '阴差上岸：鬼公交带我学成KPI', Fangtx_type: '漫剧', Fangtx_progress: '更新至120集', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#1f3d35', Fangtx_cover_text: '阴差上岸', Fangtx_update_time: '2026-12-02 10:00:00' }
 ];
 
 const Fangtx_defaultPassword = 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1';

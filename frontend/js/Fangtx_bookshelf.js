@@ -12,7 +12,14 @@ const Fangtx_fallbackShelf = [
   { Fangtx_id: 10, Fangtx_book_id: 20, Fangtx_title: '请活到天明时分', Fangtx_type: '阅读', Fangtx_progress: '69章/375章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#3a3f5c', Fangtx_cover_text: '活到天明' },
   { Fangtx_id: 11, Fangtx_book_id: 21, Fangtx_title: '如果森林有童话', Fangtx_type: '出版', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#3f5c46', Fangtx_cover_text: '森林童话' },
   { Fangtx_id: 12, Fangtx_book_id: 22, Fangtx_title: '全球躲猫猫，到底谁才是诡异啊', Fangtx_type: '阅读', Fangtx_progress: '105章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#4a3a5c', Fangtx_cover_text: '躲猫猫' },
-  { Fangtx_id: 13, Fangtx_book_id: 23, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨' }
+  { Fangtx_id: 13, Fangtx_book_id: 23, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨' },
+  { Fangtx_id: 14, Fangtx_book_id: 11, Fangtx_title: '荒原狼', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4b3c6b', Fangtx_cover_text: '荒原狼' },
+  { Fangtx_id: 15, Fangtx_book_id: 12, Fangtx_title: '克林索尔的最后夏天', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b4a2f', Fangtx_cover_text: '最后夏天' },
+  { Fangtx_id: 16, Fangtx_book_id: 16, Fangtx_title: '窄门', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#3b4a6b', Fangtx_cover_text: '窄门' },
+  { Fangtx_id: 17, Fangtx_book_id: 17, Fangtx_title: '天蓝色的彼岸', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4a6b7a', Fangtx_cover_text: '天蓝色的彼岸' },
+  { Fangtx_id: 18, Fangtx_book_id: 19, Fangtx_title: '百年孤独', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b5a2f', Fangtx_cover_text: '百年孤独' },
+  { Fangtx_id: 19, Fangtx_book_id: 1, Fangtx_title: '根本没有这种副本', Fangtx_type: '漫剧', Fangtx_progress: '更新至166集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#4a3b34', Fangtx_cover_text: '根本没有这种副本' },
+  { Fangtx_id: 20, Fangtx_book_id: 2, Fangtx_title: '阴差上岸：鬼公交带我学成KPI', Fangtx_type: '漫剧', Fangtx_progress: '更新至120集', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#1f3d35', Fangtx_cover_text: '阴差上岸' }
 ];
 
 let Fangtx_allShelfItems = Fangtx_fallbackShelf;
@@ -25,7 +32,7 @@ function Fangtx_renderShelf(Fangtx_items) {
   const Fangtx_visible = Fangtx_showAllShelf ? Fangtx_items : Fangtx_items.slice(0, 6);
   let Fangtx_html = '';
   for (const Fangtx_item of Fangtx_visible) {
-    const Fangtx_badgeClass = Fangtx_item.Fangtx_status_badge === '完结' || Fangtx_item.Fangtx_status_badge === '漫剧' ? ' Fangtx_green' : '';
+    const Fangtx_badgeClass = ['完结', '漫剧', '出版'].indexOf(Fangtx_item.Fangtx_status_badge) >= 0 ? ' Fangtx_green' : '';
     Fangtx_html += '<a class="Fangtx_shelfItem" href="detail.html?id=' + (Fangtx_item.Fangtx_book_id || 1) + '" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
       + '<div class="Fangtx_cover Fangtx_shelfCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_color) + '">'
       + '<span class="Fangtx_coverBadge' + Fangtx_badgeClass + '">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_status_badge) + '</span>'

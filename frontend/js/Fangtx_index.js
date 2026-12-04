@@ -130,7 +130,7 @@ function Fangtx_getBooks() {
         || item.Fangtx_category.indexOf(Fangtx_keyword) >= 0;
     });
   }
-  return Fangtx_list.slice(0, 8);
+  return Fangtx_list.slice(0, 12);
 }
 
 async function Fangtx_loadBooks() {

@@ -11,3 +11,9 @@
 | 2026-12-03 14:34:34 | 创建技能 skill：提交到 GitHub，将本项目提交 commit 并 push 到 https://github.com/Aurora888-star/FTX_repos，使用已设置公钥ssh-ed25519_thpr。 | Tencent Hunyuan Hy |
 | 2026-12-03 14:43:04 | 创建技能 skill：提交到 GitHub，将本项目提交 commit 并 push 到 https://github.com/Aurora888-star/FTX_repos.git，使用已设置公钥ssh-ed25519_thpr。 | Tencent Hunyuan Hy |
 | 2026-12-03 14:44:29 | 推吧，用这个技能把 D:/Gw_thrpr 推到 GitHub | Tencent Hunyuan Hy |
+| 2026-12-04 10:35:00 | @"D:/汇报作业/高级网页设计/三级项目/高级网页设计I 三级项目实验指导书.docx" 按照这个指导书，把代码在原有基础上做改进，使我的项目贴合指导书要求。产出：逐条对比评分标准，列出页面不足 8 页、无登录注册、无后台管理、无搜索/统计接口、无 LLM 调用、无 canvas 动画等差距，形成改造清单。 | Tencent Hunyuan Hy |
+| 2026-12-04 10:50:00 | 根据指导书第 6 条与第 11 条要求，扩展 Fangtx_users 表增加登录账号、scrypt 加密密码与角色字段；新增统一响应工具、token 签发校验中间件与 401 拦截；无数据库配置时自动降级到内置种子数据。产出：Fangtx_response.js、Fangtx_auth.js、Fangtx_authMiddleware.js、Fangtx_seed.js、.env.example，并修改 Fangtx_db.js 与 Fangtx_init.sql。 | Tencent Hunyuan Hy |
+| 2026-12-04 11:00:00 | 按指导书第 4、6、7、8、14 条实现完整接口：书籍/短剧列表、详情、搜索与分页，注册、登录、当前用户，书架更新，AI 智能推荐，后台三实体 CRUD 与统计接口。产出：各 model/controller/routes 扩充，新增 Fangtx_adminRoutes.js、Fangtx_aiRoutes.js、Fangtx_statController.js、Fangtx_aiController.js；接口自测发现搜索漏匹配分类字段并修复。 | Tencent Hunyuan Hy |
+| 2026-12-04 11:15:00 | 补齐前台页面到不少于 8 页：新增 list.html、detail.html、search.html、login.html、register.html、ai.html、about.html，详情页通过 URLSearchParams 解析 id；新增 admin.html 后台管理（鉴权拦截、SVG 图表、三实体 CRUD）。产出：7 个前台页面 + 1 个后台页面及对应 JS。 | Tencent Hunyuan Hy |
+| 2026-12-04 11:25:00 | 按指导书第 5、9 条补齐动画与交互：首页增加 canvas 粒子背景、榜单可跳转详情；公共 JS 增加 token 保持与 401 拦截、分页组件、表单校验、搜索历史与返回顶部。产出：Fangtx_common.js、Fangtx_index.js、Fangtx_list.css 等样式与脚本更新。 | Tencent Hunyuan Hy |
+| 2026-12-04 11:35:00 | 按指导书阶段 7 更新过程文档：追加接口文档与数据库变更 SQL，更新 README 页面清单和运行步骤，完善 AI 能力说明。产出：Fangtx_interface.md、Fangtx_database.md、readme.md、Fangtx_prompt.md。 | Tencent Hunyuan Hy |

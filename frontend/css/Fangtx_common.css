@@ -258,3 +258,10 @@ body.Fangtx_appBody {
 @media (min-width: 520px) {
   .Fangtx_phone { border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.1); }
 }
+
+/* 统一页脚：所有页面共用，保证页头/主体/页脚结构完整 */
+.Fangtx_footer {
+  flex: 0 0 auto; padding: 8px 16px; text-align: center;
+  font-size: 10px; color: #6f6f79; border-top: 1px solid var(--Fangtx-line); background: #131316;
+}
+.Fangtx_footer a { color: #8f8f99; text-decoration: none; margin: 0 6px; }

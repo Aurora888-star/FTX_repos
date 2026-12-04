@@ -58,7 +58,6 @@ let Fangtx_currentRank = '推荐榜';
 let Fangtx_keyword = '';
 let Fangtx_forceCategory = '';
 let Fangtx_promoOffset = 0;
-let Fangtx_toastTimer = null;
 
 function Fangtx_showToast(Fangtx_message) {
   const Fangtx_toast = document.getElementById('Fangtx_toast');
@@ -73,6 +72,7 @@ function Fangtx_showToast(Fangtx_message) {
 
 function Fangtx_normalizeBook(Fangtx_book) {
   return {
+    Fangtx_id: Fangtx_book.Fangtx_id || Fangtx_book.id || 1,
     Fangtx_title: Fangtx_book.Fangtx_title || Fangtx_book.title || '未命名',
     Fangtx_cover: Fangtx_book.Fangtx_cover_text || Fangtx_book.Fangtx_cover || Fangtx_book.title || '番茄阅读',
     Fangtx_category: Fangtx_book.Fangtx_category || Fangtx_book.category || '推荐',
@@ -92,14 +92,14 @@ function Fangtx_renderRank(Fangtx_books) {
   let Fangtx_html = '';
   for (let Fangtx_i = 0; Fangtx_i < Fangtx_books.length; Fangtx_i++) {
     const Fangtx_book = Fangtx_books[Fangtx_i];
-    Fangtx_html += '<div class="Fangtx_rankItem" style="animation-delay:' + (Fangtx_i * 0.03) + 's" title="' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '">'
+    Fangtx_html += '<a class="Fangtx_rankItem" href="detail.html?id=' + Fangtx_book.Fangtx_id + '" style="animation-delay:' + (Fangtx_i * 0.03) + 's" title="' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '">'
       + '<span class="Fangtx_rankNum">' + (Fangtx_i + 1) + '</span>'
       + '<div class="Fangtx_homeCover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_book.Fangtx_color) + '">'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_cover) + '</span></div>'
       + '<div class="Fangtx_rankInfo">'
       + '<div class="Fangtx_rankBookTitle">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_title) + '</div>'
       + '<div class="Fangtx_rankMeta">' + Fangtx_escapeHtml(Fangtx_book.Fangtx_category) + ' · ' + Fangtx_formatCount(Fangtx_book.Fangtx_heat) + '</div>'
-      + '</div></div>';
+      + '</div></a>';
   }
   Fangtx_grid.innerHTML = Fangtx_html;
 }
@@ -200,8 +200,57 @@ function Fangtx_closeCategory() {
   if (Fangtx_mask) Fangtx_mask.classList.remove('Fangtx_open');
 }
 
+/* 动画：canvas 粒子背景，requestAnimationFrame 持续驱动 */
+function Fangtx_initCanvas() {
+  const Fangtx_canvas = document.getElementById('Fangtx_canvas');
+  if (!Fangtx_canvas) return;
+  const Fangtx_ctx = Fangtx_canvas.getContext('2d');
+  if (!Fangtx_ctx) return;
+  let Fangtx_width = 0;
+  let Fangtx_height = 0;
+
+  function Fangtx_resizeCanvas() {
+    Fangtx_width = Fangtx_canvas.clientWidth;
+    Fangtx_height = Fangtx_canvas.clientHeight;
+    Fangtx_canvas.width = Fangtx_width;
+    Fangtx_canvas.height = Fangtx_height;
+  }
+  Fangtx_resizeCanvas();
+  window.addEventListener('resize', Fangtx_resizeCanvas);
+
+  const Fangtx_particles = [];
+  for (let Fangtx_i = 0; Fangtx_i < 36; Fangtx_i++) {
+    Fangtx_particles.push({
+      x: Math.random() * Fangtx_width,
+      y: Math.random() * Fangtx_height,
+      r: Math.random() * 1.6 + 0.6,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      alpha: Math.random() * 0.3 + 0.12
+    });
+  }
+
+  function Fangtx_drawFrame() {
+    Fangtx_ctx.clearRect(0, 0, Fangtx_width, Fangtx_height);
+    for (const Fangtx_particle of Fangtx_particles) {
+      Fangtx_particle.x += Fangtx_particle.vx;
+      Fangtx_particle.y += Fangtx_particle.vy;
+      if (Fangtx_particle.x < 0 || Fangtx_particle.x > Fangtx_width) Fangtx_particle.vx *= -1;
+      if (Fangtx_particle.y < 0 || Fangtx_particle.y > Fangtx_height) Fangtx_particle.vy *= -1;
+      Fangtx_ctx.beginPath();
+      Fangtx_ctx.arc(Fangtx_particle.x, Fangtx_particle.y, Fangtx_particle.r, 0, Math.PI * 2);
+      Fangtx_ctx.fillStyle = 'rgba(255, 110, 86, ' + Fangtx_particle.alpha + ')';
+      Fangtx_ctx.fill();
+    }
+    requestAnimationFrame(Fangtx_drawFrame);
+  }
+  Fangtx_drawFrame();
+  console.log('[Fangtx_index] canvas 粒子动画已启动，粒子数：' + Fangtx_particles.length);
+}
+
 async function Fangtx_initHome() {
   Fangtx_renderNav('bookstore');
+  Fangtx_initCanvas();
   Fangtx_renderPromoGroups();
 
   try {

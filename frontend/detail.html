@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- 姓名：FTX | 学号：24001010733 | 时间：2026-12-04 | 大模型：Tencent Hunyuan Hy -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书籍详情 - 番茄读书</title>
+  <link rel="stylesheet" href="css/Fangtx_common.css">
+  <link rel="stylesheet" href="css/Fangtx_pages.css">
+</head>
+<body class="Fangtx_appBody">
+  <div class="Fangtx_phone">
+    <div class="Fangtx_statusBar">
+      <span>14:28</span>
+      <span class="Fangtx_statusRight"><span>5G</span><span class="Fangtx_battery"></span></span>
+    </div>
+
+    <header class="Fangtx_subHeader">
+      <button class="Fangtx_iconBtn" type="button" id="Fangtx_backBtn" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <h1>书籍详情</h1>
+      <div class="Fangtx_headerRight">
+        <a class="Fangtx_iconBtn" href="ai.html" aria-label="AI 推荐">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="Fangtx_main" id="Fangtx_main">
+      <div id="Fangtx_detailBody"><div class="Fangtx_empty">正在加载书籍详情…</div></div>
+
+      <section class="Fangtx_detailSection">
+        <h3>目录精选</h3>
+        <div class="Fangtx_chapterList" id="Fangtx_chapterList"></div>
+      </section>
+
+      <div class="Fangtx_sectionTitle"><h3>相关推荐</h3><span>同题材热门作品</span></div>
+      <div class="Fangtx_promoGrid" id="Fangtx_relatedGrid"></div>
+    </main>
+
+    <button class="Fangtx_backTop" id="Fangtx_backTop" type="button" aria-label="返回顶部">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg>
+    </button>
+    <footer class="Fangtx_footer">番茄读书 · URL 传参详情示例 · <a href="list.html">返回书单</a></footer>
+    <nav class="Fangtx_bottomNav" id="Fangtx_nav" aria-label="底部导航"></nav>
+    <div class="Fangtx_toast" id="Fangtx_toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/Fangtx_common.js"></script>
+  <script src="js/Fangtx_detail.js"></script>
+</body>
+</html>

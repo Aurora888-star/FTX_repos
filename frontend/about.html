@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- 姓名：FTX | 学号：24001010733 | 时间：2026-12-04 | 大模型：Tencent Hunyuan Hy -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于项目 - 番茄读书</title>
+  <link rel="stylesheet" href="css/Fangtx_common.css">
+  <link rel="stylesheet" href="css/Fangtx_pages.css">
+</head>
+<body class="Fangtx_appBody">
+  <div class="Fangtx_phone">
+    <div class="Fangtx_statusBar">
+      <span>14:28</span>
+      <span class="Fangtx_statusRight"><span>5G</span><span class="Fangtx_battery"></span></span>
+    </div>
+
+    <header class="Fangtx_subHeader">
+      <button class="Fangtx_iconBtn" type="button" id="Fangtx_backBtn" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <h1>关于项目</h1>
+    </header>
+
+    <main class="Fangtx_main" id="Fangtx_main">
+      <section class="Fangtx_aboutBlock">
+        <h3>项目说明</h3>
+        <p>番茄读书是参照番茄小说移动端界面实现的阅读类产品项目，采用移动端单端设计。前台共 12 个页面，包含首页、书城、短剧、书架、我的、列表页、详情页、搜索页、登录页、注册页、AI 推荐页与本页。项目走「模仿 + 自有扩展」路线，参考截图见实验报告。</p>
+      </section>
+
+      <section class="Fangtx_aboutBlock">
+        <h3>技术架构</h3>
+        <ul>
+          <li>前端：原生 HTML5 + CSS3 + ES6+，无框架、无 CDN，Flex/Grid 布局</li>
+          <li>后端：Node.js + Express，RESTful 接口，统一 JSON 响应</li>
+          <li>数据库：MySQL，四张业务表，每表不少于 8 条真实业务测试数据</li>
+          <li>鉴权：服务端签发 token，前端 localStorage 保持登录态，401 统一拦截</li>
+          <li>图表：后台仪表盘由统计接口真实数据驱动，使用原生 SVG 绘制</li>
+        </ul>
+      </section>
+
+      <section class="Fangtx_aboutBlock">
+        <h3>AI 能力说明</h3>
+        <p>「AI 智能推荐」页面调用 /api/ai/recommend。服务端在配置大模型密钥后通过 OpenAI 兼容接口进行阅读意图识别与推荐理由生成；未配置密钥时自动降级为本地关键词意图识别，推荐结果始终来自真实书籍接口。密钥仅保存在服务端 .env，不会下发到浏览器。</p>
+      </section>
+
+      <section class="Fangtx_aboutBlock">
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="index.html">首页</a> · <a href="list.html">全部书籍</a> · <a href="detail.html?id=1">书籍详情</a></li>
+          <li><a href="search.html">搜索</a> · <a href="login.html">登录</a> · <a href="register.html">注册</a></li>
+          <li><a href="ai.html">AI 推荐</a> · <a href="admin.html">后台管理</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="Fangtx_footer">姓名：FTX · 学号：24001010733 · 高级网页设计 I 三级项目</footer>
+    <nav class="Fangtx_bottomNav" id="Fangtx_nav" aria-label="底部导航"></nav>
+    <div class="Fangtx_toast" id="Fangtx_toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/Fangtx_common.js"></script>
+  <script>
+    /* 姓名：FTX | 学号：24001010733 | 时间：2026-12-04 | 大模型：Tencent Hunyuan Hy */
+    document.getElementById('Fangtx_backBtn').addEventListener('click', function () { history.back(); });
+    Fangtx_renderNav('');
+    Fangtx_initBackTop();
+  </script>
+</body>
+</html>

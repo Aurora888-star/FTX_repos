@@ -11,6 +11,9 @@
 </head>
 <body class="Fangtx_appBody">
   <div class="Fangtx_phone">
+    <!-- 动画：canvas 粒子背景（requestAnimationFrame 驱动） -->
+    <canvas class="Fangtx_canvas" id="Fangtx_canvas" aria-hidden="true"></canvas>
+
     <!-- 状态栏：仿手机系统栏与灵动岛 -->
     <div class="Fangtx_statusBar Fangtx_homeStatus">
       <div class="Fangtx_statusLeft">
@@ -83,6 +86,19 @@
       </section>
 
       <div class="Fangtx_homeFoot">— 已经到底啦 · 番茄阅读 —</div>
+
+      <!-- 开发入口：项目全部页面导航（按实验指导书要求，新建页面须在首页追加入口） -->
+      <div class="Fangtx_devLinks">
+        <span>项目页面</span>
+        <a href="list.html">全部书籍</a>
+        <a href="detail.html?id=1">书籍详情</a>
+        <a href="search.html">搜索</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+        <a href="ai.html">AI 推荐</a>
+        <a href="admin.html">后台管理</a>
+        <a href="about.html">关于</a>
+      </div>
     </main>
 
     <!-- 右下角悬浮按钮 -->
@@ -115,6 +131,7 @@
     <div class="Fangtx_toast" id="Fangtx_toast" role="status" aria-live="polite"></div>
 
     <!-- 四栏底部导航：书城 / 短剧 / 书架 / 我的（无“赚钱”） -->
+    <footer class="Fangtx_footer">番茄读书 · 高级网页设计 I 三级项目 · <a href="about.html">关于项目</a> · <a href="admin.html">后台管理</a></footer>
     <nav class="Fangtx_bottomNav" id="Fangtx_nav" aria-label="底部导航"></nav>
   </div>
 

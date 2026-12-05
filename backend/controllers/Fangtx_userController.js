@@ -167,8 +167,33 @@ async function Fangtx_adminCreateUser(Fangtx_req, Fangtx_res) {
 async function Fangtx_adminUpdateUser(Fangtx_req, Fangtx_res) {
   try {
     const Fangtx_body = Object.assign({}, Fangtx_req.body || {});
-    if (Fangtx_body.Fangtx_password) Fangtx_body.Fangtx_password = Fangtx_hashPassword(Fangtx_body.Fangtx_password);
-    const Fangtx_result = await Fangtx_updateUser(Fangtx_req.params.id, Fangtx_body);
+    const Fangtx_id = Fangtx_req.params.id;
+    /* 后台可以修改登录账号，修改前校验格式与唯一性 */
+    if (Fangtx_body.Fangtx_username !== undefined) {
+      const Fangtx_username = String(Fangtx_body.Fangtx_username).trim();
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(Fangtx_username)) {
+        Fangtx_fail(Fangtx_res, 400, '账号需为3-20位字母、数字或下划线', 400);
+        return;
+      }
+      const Fangtx_exists = await Fangtx_findUserByUsername(Fangtx_username);
+      if (Fangtx_exists && Number(Fangtx_exists.Fangtx_id) !== Number(Fangtx_id)) {
+        Fangtx_fail(Fangtx_res, 409, '该账号已存在', 409);
+        return;
+      }
+      Fangtx_body.Fangtx_username = Fangtx_username;
+    }
+    /* 密码只在提交新密码时重新加密，留空保持原密码 */
+    if (Fangtx_body.Fangtx_password !== undefined && Fangtx_body.Fangtx_password !== '') {
+      const Fangtx_password = String(Fangtx_body.Fangtx_password);
+      if (!/^.{6,20}$/.test(Fangtx_password)) {
+        Fangtx_fail(Fangtx_res, 400, '密码长度需为6-20位', 400);
+        return;
+      }
+      Fangtx_body.Fangtx_password = Fangtx_hashPassword(Fangtx_password);
+    } else {
+      delete Fangtx_body.Fangtx_password;
+    }
+    const Fangtx_result = await Fangtx_updateUser(Fangtx_id, Fangtx_body);
     if (!Fangtx_result.affectedRows) {
       Fangtx_fail(Fangtx_res, 404, '未找到待修改的用户', 404);
       return;

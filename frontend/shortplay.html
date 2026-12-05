@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>短剧 - 番茄读书</title>
-  <link rel="stylesheet" href="css/Fangtx_common.css?v=202612043005">
-  <link rel="stylesheet" href="css/Fangtx_pages.css?v=202612043005">
+  <link rel="stylesheet" href="css/Fangtx_common.css?v=202612051720">
+  <link rel="stylesheet" href="css/Fangtx_pages.css?v=202612051720">
 </head>
 <body class="Fangtx_appBody">
   <div class="Fangtx_phone">
@@ -35,12 +35,8 @@
 
     <main class="Fangtx_main Fangtx_shortplayMain">
       <section class="Fangtx_player" id="Fangtx_player">
-        <div class="Fangtx_playerPoster">
-          <small id="Fangtx_playerHint">© 番茄自制漫剧</small>
-          <strong id="Fangtx_playerTitle">根本没有这种副本</strong>
-        </div>
         <button class="Fangtx_playBig" id="Fangtx_playBig" type="button" aria-label="播放"></button>
-        <button class="Fangtx_fullscreenBtn" id="Fangtx_fullscreenBtn" type="button">⛶ 全屏观看</button>
+        <div class="Fangtx_playToast" id="Fangtx_playToast" role="status" aria-live="polite"></div>
         <div class="Fangtx_actionRail">
           <div style="text-align:center">
             <button class="Fangtx_actionBtn" id="Fangtx_favBtn" type="button" aria-label="收藏">
@@ -86,7 +82,8 @@
     <nav class="Fangtx_bottomNav" id="Fangtx_nav"></nav>
   </div>
 
-  <script src="js/Fangtx_common.js?v=202612043005"></script>
-  <script src="js/Fangtx_shortplay.js?v=202612043005"></script>
+  <script src="js/Fangtx_seedData.js?v=202612051720"></script>
+  <script src="js/Fangtx_common.js?v=202612051720"></script>
+  <script src="js/Fangtx_shortplay.js?v=202612051720"></script>
 </body>
 </html>

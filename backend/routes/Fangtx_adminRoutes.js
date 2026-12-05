@@ -21,6 +21,7 @@ const {
   Fangtx_adminDeleteUser
 } = require('../controllers/Fangtx_userController');
 const { Fangtx_overview } = require('../controllers/Fangtx_statController');
+const { Fangtx_listCoverImages } = require('../controllers/Fangtx_imageController');
 
 /** 后台全部接口统一要求 token，未登录返回 401 */
 Fangtx_router.use(Fangtx_requireAuth);
@@ -42,6 +43,9 @@ Fangtx_router.get('/admin/users', Fangtx_adminListUsers);
 Fangtx_router.post('/admin/users', Fangtx_adminCreateUser);
 Fangtx_router.put('/admin/users/:id', Fangtx_adminUpdateUser);
 Fangtx_router.delete('/admin/users/:id', Fangtx_adminDeleteUser);
+
+/** 封面图片库：实时读取 frontend/images，新增图片后无需改代码 */
+Fangtx_router.get('/admin/images', Fangtx_listCoverImages);
 
 /** 仪表盘统计 */
 Fangtx_router.get('/admin/stat/overview', Fangtx_overview);

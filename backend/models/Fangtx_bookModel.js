@@ -1,5 +1,5 @@
 /* 姓名：FTX | 学号：24001010733 | 时间：2026-12-04 | 大模型：Tencent Hunyuan Hy */
-const { Fangtx_query, Fangtx_queryWithFallback } = require('../config/Fangtx_db');
+const { Fangtx_query, Fangtx_queryWithFallback, Fangtx_insertWithAvailableId } = require('../config/Fangtx_db');
 const { Fangtx_books } = require('../config/Fangtx_seed');
 const { Fangtx_getPage, Fangtx_paginate } = require('../utils/Fangtx_pagination');
 
@@ -29,7 +29,9 @@ async function Fangtx_queryBooks(Fangtx_options) {
   const Fangtx_opts = Fangtx_options || {};
   const Fangtx_pageInfo = Fangtx_getPage(Fangtx_opts);
   const Fangtx_keyword = String(Fangtx_opts.keyword || '').trim();
-  const Fangtx_category = String(Fangtx_opts.category || '').trim();
+  /* 前端“全部/全部书籍”是“不筛选”的意思，不能当成真实分类去查库 */
+  const Fangtx_categoryParam = String(Fangtx_opts.category || '').trim();
+  const Fangtx_category = (Fangtx_categoryParam === '全部' || Fangtx_categoryParam === '全部书籍') ? '' : Fangtx_categoryParam;
   const Fangtx_status = String(Fangtx_opts.status || '').trim();
   /* 后台管理按 id 排序；前台榜单仍按热度 */
   const Fangtx_byId = String(Fangtx_opts.orderBy || '') === 'id';
@@ -45,7 +47,7 @@ async function Fangtx_queryBooks(Fangtx_options) {
     function () {
       return Fangtx_books.filter(function (item) {
         const Fangtx_textMatch = !Fangtx_keyword || [item.Fangtx_title, item.Fangtx_author, item.Fangtx_description, item.Fangtx_category, item.Fangtx_tags].join(' ').indexOf(Fangtx_keyword) >= 0;
-        const Fangtx_categoryMatch = !Fangtx_category || Fangtx_category === '全部' || item.Fangtx_category === Fangtx_category;
+        const Fangtx_categoryMatch = !Fangtx_category || item.Fangtx_category === Fangtx_category;
         const Fangtx_statusMatch = !Fangtx_status || item.Fangtx_status === Fangtx_status;
         return Fangtx_textMatch && Fangtx_categoryMatch && Fangtx_statusMatch;
       }).sort(function (a, b) {
@@ -57,12 +59,11 @@ async function Fangtx_queryBooks(Fangtx_options) {
 }
 
 async function Fangtx_createBook(Fangtx_data) {
-  const Fangtx_sqlText = 'INSERT INTO Fangtx_books (Fangtx_title, Fangtx_author, Fangtx_category, Fangtx_cover_color, Fangtx_cover_text, Fangtx_cover_image, Fangtx_chapter_count, Fangtx_status, Fangtx_heat, Fangtx_tags, Fangtx_description) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
-  const Fangtx_params = [Fangtx_data.Fangtx_title, Fangtx_data.Fangtx_author, Fangtx_data.Fangtx_category, Fangtx_data.Fangtx_cover_color, Fangtx_data.Fangtx_cover_text, Fangtx_data.Fangtx_cover_image || '', Fangtx_data.Fangtx_chapter_count, Fangtx_data.Fangtx_status, Fangtx_data.Fangtx_heat, Fangtx_data.Fangtx_tags, Fangtx_data.Fangtx_description];
-  return await Fangtx_queryWithFallback(Fangtx_sqlText, Fangtx_params, function () {
-    const Fangtx_newId = Math.max.apply(null, Fangtx_books.map(function (item) { return item.Fangtx_id; })) + 1;
-    Fangtx_books.push(Object.assign({ Fangtx_id: Fangtx_newId, Fangtx_create_time: new Date().toISOString().slice(0, 19).replace('T', ' ') }, Fangtx_data));
-    return { affectedRows: 1, insertId: Fangtx_newId };
+  /* 新增前先查真实库：从 1 开始找第一个空缺 id，没有空缺才顺延到最大 id + 1 */
+  const Fangtx_sqlText = 'INSERT INTO Fangtx_books (Fangtx_id, Fangtx_title, Fangtx_author, Fangtx_category, Fangtx_cover_color, Fangtx_cover_text, Fangtx_cover_image, Fangtx_chapter_count, Fangtx_status, Fangtx_heat, Fangtx_tags, Fangtx_description) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
+  const Fangtx_values = [Fangtx_data.Fangtx_title, Fangtx_data.Fangtx_author, Fangtx_data.Fangtx_category, Fangtx_data.Fangtx_cover_color, Fangtx_data.Fangtx_cover_text, Fangtx_data.Fangtx_cover_image || '', Fangtx_data.Fangtx_chapter_count, Fangtx_data.Fangtx_status, Fangtx_data.Fangtx_heat, Fangtx_data.Fangtx_tags, Fangtx_data.Fangtx_description];
+  return await Fangtx_insertWithAvailableId('Fangtx_books', Fangtx_sqlText, Fangtx_values, Fangtx_books, function (Fangtx_newId) {
+    return Object.assign({}, Fangtx_data, { Fangtx_id: Fangtx_newId, Fangtx_create_time: new Date().toISOString().slice(0, 19).replace('T', ' ') });
   });
 }
 

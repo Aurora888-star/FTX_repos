@@ -38,6 +38,8 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
 
 .Fangtx_promoGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .Fangtx_promoCard { background: #1b1b20; border: 1px solid var(--Fangtx-line); border-radius: 14px; overflow: hidden; cursor: pointer; }
+a.Fangtx_promoCard { display: block; color: inherit; text-decoration: none; }
+a.Fangtx_promoCard:hover .Fangtx_promoTitle { color: #ff9d92; }
 .Fangtx_promoCover { position: relative; height: 148px; }
 .Fangtx_promoCover .Fangtx_coverText { font-size: 18px; letter-spacing: 2px; padding: 10px; }
 .Fangtx_promoPlay {
@@ -63,13 +65,8 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
   border-radius: 12px;
   overflow: hidden;
   background: linear-gradient(160deg, #4a3b34, #1a1718 75%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
-  padding: 74px 0 34px;
   isolation: isolate;
+  user-select: none;
 }
 .Fangtx_player::before {
   content: "";
@@ -82,20 +79,22 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 30%, rgba(0, 0, 0, 0.55));
 }
-.Fangtx_playerPoster { text-align: center; padding: 0 80px 0 24px; }
-.Fangtx_playerPoster small { display: block; font-size: 10px; color: rgba(255, 255, 255, 0.55); margin-bottom: 10px; }
-.Fangtx_playerPoster strong { font-size: 22px; font-weight: 800; letter-spacing: 2px; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6); }
+/* 封面只保留一个居中的播放键，不叠加标题/提示文字 */
 .Fangtx_playBig {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 3;
   width: 60px; height: 60px; border-radius: 50%;
   background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.6);
   display: grid; place-items: center; color: #fff; cursor: pointer; backdrop-filter: blur(4px);
 }
 .Fangtx_playBig::after { content: ""; margin-left: 5px; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
-.Fangtx_fullscreenBtn {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
-  padding: 7px 14px; border-radius: 20px; font-size: 11px; color: #fff;
-  background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer;
+.Fangtx_playToast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 4; padding: 6px 14px; border-radius: 18px;
+  background: rgba(0, 0, 0, 0.66); color: #fff; font-size: 12px;
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s;
 }
+.Fangtx_playToast.Fangtx_show { opacity: 1; }
 .Fangtx_actionRail {
   position: absolute; right: 10px; top: 50%; bottom: auto;
   transform: translateY(-50%);
@@ -126,7 +125,7 @@ a.Fangtx_rankItem:hover .Fangtx_rankBookTitle { color: #ff9d92; }
 .Fangtx_episodeBar span:last-child { color: var(--Fangtx-muted); font-size: 16px; }
 .Fangtx_playList { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
 .Fangtx_playList::-webkit-scrollbar { display: none; }
-.Fangtx_playListItem { flex: 0 0 120px; cursor: pointer; }
+a.Fangtx_playListItem { flex: 0 0 120px; cursor: pointer; color: inherit; text-decoration: none; display: block; }
 .Fangtx_playListItem .Fangtx_cover { height: 150px; }
 .Fangtx_playListItem .Fangtx_coverText { font-size: 12px; }
 .Fangtx_playListTitle { margin-top: 7px; font-size: 11px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -154,6 +153,7 @@ a.Fangtx_shelfItem:hover .Fangtx_shelfTitle { color: #ff9d92; }
   background: transparent; border: 1px solid var(--Fangtx-line); color: #a5a5af; font-size: 12px; cursor: pointer; font-family: inherit;
 }
 .Fangtx_recoGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+a.Fangtx_recoCard { display: block; color: inherit; text-decoration: none; }
 .Fangtx_recoCard .Fangtx_cover { height: 170px; }
 .Fangtx_recoTitle { margin-top: 8px; font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .Fangtx_recoBadge { position: absolute; top: 8px; left: 8px; z-index: 2; background: #d9342a; color: #fff; font-size: 10px; padding: 3px 7px; border-radius: 5px; }
@@ -291,6 +291,9 @@ a.Fangtx_shelfItem:hover .Fangtx_shelfTitle { color: #ff9d92; }
 .Fangtx_detailSection p { margin: 0; font-size: 12px; line-height: 1.8; color: #c3c3cb; }
 .Fangtx_chapterList { display: grid; gap: 8px; }
 .Fangtx_chapterItem { display: flex; justify-content: space-between; padding: 9px 10px; border-radius: 8px; background: #25252b; font-size: 11px; color: #c8c8d0; }
+/* 漫剧选集：整行可点，交互与书籍目录一致 */
+button.Fangtx_episodeItem { width: 100%; border: 0; font-family: inherit; text-align: left; cursor: pointer; }
+button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 
 /* ============ 登录 / 注册 ============ */
 .Fangtx_authPage { padding: 26px 4px 10px; animation: Fangtx_fadeUp 0.45s ease both; }
@@ -364,6 +367,10 @@ a.Fangtx_shelfItem:hover .Fangtx_shelfTitle { color: #ff9d92; }
   padding: 11px; margin-bottom: 9px; border-radius: 12px;
   background: var(--Fangtx-surface); border: 1px solid var(--Fangtx-line);
 }
+.Fangtx_adminRowMain { display: flex; gap: 10px; align-items: flex-start; }
+.Fangtx_adminRowInfo { min-width: 0; flex: 1; }
+.Fangtx_adminThumb { width: 44px; height: 60px; flex: 0 0 auto; border-radius: 5px; }
+.Fangtx_adminThumb .Fangtx_coverText { font-size: 8px; padding: 3px; letter-spacing: 0; }
 .Fangtx_adminRow strong { display: block; font-size: 13px; margin-bottom: 5px; line-height: 1.4; }
 .Fangtx_adminRow p { margin: 3px 0; font-size: 10px; color: var(--Fangtx-muted); line-height: 1.5; }
 .Fangtx_adminActions { display: flex; gap: 8px; margin-top: 9px; }

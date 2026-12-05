@@ -6,30 +6,34 @@ let Fangtx_keyword = '';
 let Fangtx_editingId = null;
 let Fangtx_currentRows = [];
 
-/** images 目录下可选的封面图片（相对 frontend 项目路径，与数据库 Fangtx_cover_image 一致） */
-const Fangtx_coverOptions = [
-  { file: '', label: '不设封面（渐变占位）' },
-  { file: 'images/1.jpg', label: '1.jpg · 请活到天明时分' },
-  { file: 'images/2.jpg', label: '2.jpg · 罪名不朽' },
-  { file: 'images/3.jpg', label: '3.jpg · 我以香火弑神' },
-  { file: 'images/4.jpg', label: '4.jpg · 我不是戏神' },
-  { file: 'images/5.jpg', label: '5.jpg · 十日终焉' },
-  { file: 'images/6.jpg', label: '6.jpg · 无限：在暗黑童话里艰难求生' },
-  { file: 'images/7.jpg', label: '7.jpg · 如果森林有童话' },
-  { file: 'images/8.jpg', label: '8.jpg · 全球躲猫猫' },
-  { file: 'images/9.jpg', label: '9.jpg · 皮嫁骨！三世镜！' },
-  { file: 'images/10.jpg', label: '10.jpg · 百年孤独' },
-  { file: 'images/11.jpg', label: '11.jpg · 天蓝色的彼岸' },
-  { file: 'images/12.jpg', label: '12.jpg · 窄门' },
-  { file: 'images/13.jpg', label: '13.jpg · 异兽迷城' },
-  { file: 'images/14.jpg', label: '14.jpg · 慈航市' },
-  { file: 'images/15.jpg', label: '15.jpg · 克林索尔的最后夏天' },
-  { file: 'images/16.jpg', label: '16.jpg · 荒原狼' },
-  { file: 'images/17.jpg', label: '17.jpg · 人间囚笼' },
-  { file: 'images/18.jpg', label: '18.jpg · 死去的新娘' },
-  { file: 'images/19.jpg', label: '19.jpg · 惊悚游戏' },
-  { file: 'images/20.jpg', label: '20.jpg · 灵异复苏：永夜降临' }
-];
+/** 封面图片实时从后端读取 frontend/images 目录；服务不可用时用本地缓存 */
+let Fangtx_coverOptions = [{ file: '', label: '不设封面（渐变占位）' }];
+
+/** 每次打开编辑/新增弹窗前刷新封面列表，新放进 images 目录的图片会自动出现 */
+async function Fangtx_refreshCoverOptions(Fangtx_currentValue) {
+  const Fangtx_data = await Fangtx_fetchData('/api/admin/images?t=' + Date.now());
+  const Fangtx_images = Fangtx_data && Array.isArray(Fangtx_data.images)
+    ? Fangtx_data.images
+    : Fangtx_localCoverImages();
+  Fangtx_coverOptions = [{ file: '', label: '不设封面（渐变占位）' }].concat(Fangtx_images);
+  /* 若数据库里已有封面文件后来被移走，仍保留该项，避免编辑时静默丢掉已选封面 */
+  if (Fangtx_currentValue && !Fangtx_coverOptions.some(function (Fangtx_item) { return Fangtx_item.file === Fangtx_currentValue; })) {
+    Fangtx_coverOptions.push({ file: Fangtx_currentValue, label: Fangtx_currentValue.replace(/^images\//, '') + '（文件已移出 images 目录）' });
+  }
+  return Fangtx_coverOptions;
+}
+
+/** 短剧标签：漫剧为公共标签，其余可多选；Fangtx_tag 只选其中一个用于展示 */
+const Fangtx_shortplayTagOptions = ['漫剧', '爆款', '上新', 'AI', '热播', '完结'];
+function Fangtx_splitShortplayTags(Fangtx_tags) {
+  return String(Fangtx_tags || '').split('|').map(function (item) { return String(item).trim(); }).filter(Boolean);
+}
+function Fangtx_tagOptionsForDisplay(Fangtx_tags, Fangtx_displayTag) {
+  const Fangtx_options = Fangtx_splitShortplayTags(Fangtx_tags);
+  if (Fangtx_options.indexOf('漫剧') < 0) Fangtx_options.unshift('漫剧');
+  if (Fangtx_displayTag && Fangtx_options.indexOf(Fangtx_displayTag) < 0) Fangtx_options.push(Fangtx_displayTag);
+  return Fangtx_options;
+}
 
 /** 三个实体的字段与接口配置：严格对齐数据库表字段，id 只读、封面图片可选 */
 const Fangtx_entityConfig = {
@@ -46,7 +50,7 @@ const Fangtx_entityConfig = {
       { key: 'Fangtx_cover_text', label: '封面短标题' },
       { key: 'Fangtx_cover_image', label: '封面图片', type: 'cover' },
       { key: 'Fangtx_chapter_count', label: '章节数', type: 'number' },
-      { key: 'Fangtx_status', label: '状态（完结/更新）' },
+      { key: 'Fangtx_status', label: '状态（完结/更新/出版）', type: 'select', options: ['完结', '更新', '出版'] },
       { key: 'Fangtx_heat', label: '热度', type: 'number' },
       { key: 'Fangtx_tags', label: '标签（用 | 分隔）' },
       { key: 'Fangtx_description', label: '简介', type: 'textarea' }
@@ -62,7 +66,8 @@ const Fangtx_entityConfig = {
       { key: 'Fangtx_episodes', label: '集数', type: 'number' },
       { key: 'Fangtx_heat', label: '热度', type: 'number' },
       { key: 'Fangtx_viewers', label: '在看人数', type: 'number' },
-      { key: 'Fangtx_tag', label: '标签' },
+      { key: 'Fangtx_tag', label: '展示标签（只选一个）', type: 'displayTag' },
+      { key: 'Fangtx_tags', label: '全部标签（漫剧为公共标签）', type: 'multiTag' },
       { key: 'Fangtx_cover_color', label: '封面色值' },
       { key: 'Fangtx_cover_text', label: '封面短标题' },
       { key: 'Fangtx_cover_image', label: '封面图片', type: 'cover' },
@@ -75,8 +80,8 @@ const Fangtx_entityConfig = {
     detailApi: '/api/user/profile/',
     fields: [
       { key: 'Fangtx_id', label: 'ID（数据库自动分配）', type: 'number', readOnly: true },
-      { key: 'Fangtx_username', label: '登录账号', required: true, createOnly: true },
-      { key: 'Fangtx_password', label: '密码（编辑时留空则不修改）' },
+      { key: 'Fangtx_username', label: '登录账号', required: true },
+      { key: 'Fangtx_password', label: '新密码（编辑时留空则不修改）', placeholder: '当前密码已加密；输入新密码即可修改' },
       { key: 'Fangtx_role', label: '角色（user/admin）' },
       { key: 'Fangtx_nickname', label: '昵称' },
       { key: 'Fangtx_avatar_color', label: '头像底色' },
@@ -103,7 +108,8 @@ function Fangtx_checkAuth() {
     }, 1000);
     return false;
   }
-  document.getElementById('Fangtx_adminUser').textContent = Fangtx_getUser().Fangtx_nickname || Fangtx_getUser().username || '';
+  /* 后台顶栏统一显示角色，不展示个人昵称，避免暴露登录账号 */
+  document.getElementById('Fangtx_adminUser').textContent = '管理员';
   return true;
 }
 
@@ -158,7 +164,7 @@ async function Fangtx_loadOverview() {
 function Fangtx_entitySummary(Fangtx_row) {
   if (Fangtx_entity === 'books') return [Fangtx_row.Fangtx_author, Fangtx_row.Fangtx_category, Fangtx_row.Fangtx_status + ' · ' + Fangtx_formatCount(Fangtx_row.Fangtx_heat) + '热度'];
   if (Fangtx_entity === 'shortplays') return [Fangtx_row.Fangtx_tag, Fangtx_row.Fangtx_episodes + '集', Fangtx_formatCount(Fangtx_row.Fangtx_heat) + '热度'];
-  return [Fangtx_row.Fangtx_role, Fangtx_row.Fangtx_email, Fangtx_row.Fangtx_phone];
+  return ['账号 ' + (Fangtx_row.Fangtx_username || ''), '密码已加密（编辑可重设）', Fangtx_row.Fangtx_role, Fangtx_row.Fangtx_email, Fangtx_row.Fangtx_phone];
 }
 
 function Fangtx_renderAdminRows(Fangtx_result) {
@@ -171,8 +177,22 @@ function Fangtx_renderAdminRows(Fangtx_result) {
     for (const Fangtx_row of Fangtx_result.list) {
       const Fangtx_title = Fangtx_row.Fangtx_title || Fangtx_row.Fangtx_nickname || Fangtx_row.Fangtx_username;
       const Fangtx_summary = Fangtx_entitySummary(Fangtx_row);
-      Fangtx_html += '<div class="Fangtx_adminRow"><strong>#' + Fangtx_row.Fangtx_id + ' ' + Fangtx_escapeHtml(Fangtx_title) + '</strong>'
+      /* 封面缩略图直接取接口返回的数据库字段：id、剧名、封面三者一一对应 */
+      let Fangtx_thumbHtml = '';
+      if (Fangtx_entity === 'shortplays') {
+        Fangtx_thumbHtml = '<div class="Fangtx_cover Fangtx_adminThumb' + Fangtx_shortCoverClass(Fangtx_row.Fangtx_cover_image) + '" style="' + Fangtx_shortCoverStyle(Fangtx_row.Fangtx_cover_color, Fangtx_row.Fangtx_cover_image) + '">'
+          + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_row.Fangtx_cover_text || Fangtx_title) + '</span></div>';
+      } else if (Fangtx_entity === 'books') {
+        Fangtx_thumbHtml = '<div class="Fangtx_cover Fangtx_adminThumb' + Fangtx_coverClass(Fangtx_row.Fangtx_id, Fangtx_row.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_row.Fangtx_id, Fangtx_row.Fangtx_cover_color, Fangtx_row.Fangtx_cover_image) + '">'
+          + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_row.Fangtx_cover_text || Fangtx_title) + '</span></div>';
+      }
+      const Fangtx_coverLabel = Fangtx_row.Fangtx_cover_image ? Fangtx_row.Fangtx_cover_image : '渐变占位';
+      Fangtx_html += '<div class="Fangtx_adminRow">'
+        + '<div class="Fangtx_adminRowMain">' + Fangtx_thumbHtml
+        + '<div class="Fangtx_adminRowInfo"><strong>#' + Fangtx_row.Fangtx_id + ' ' + Fangtx_escapeHtml(Fangtx_title) + '</strong>'
+        + '<p>封面：' + Fangtx_escapeHtml(Fangtx_coverLabel) + '</p>'
         + '<p>' + Fangtx_summary.map(function (item) { return Fangtx_escapeHtml(item); }).join(' · ') + '</p>'
+        + '</div></div>'
         + '<div class="Fangtx_adminActions">'
         + '<button type="button" data-action="edit" data-id="' + Fangtx_row.Fangtx_id + '">' + Fangtx_icons.edit + '编辑</button>'
         + '<button type="button" class="Fangtx_danger" data-action="delete" data-id="' + Fangtx_row.Fangtx_id + '">' + Fangtx_icons.trash + '删除</button>'
@@ -200,11 +220,16 @@ async function Fangtx_loadEntity() {
   else document.getElementById('Fangtx_adminList').innerHTML = '<div class="Fangtx_empty">数据加载失败，请刷新页面重试</div>';
 }
 
-function Fangtx_openModal(Fangtx_rowId) {
+async function Fangtx_openModal(Fangtx_rowId) {
   /* 参数不能与全局变量同名，否则遮蔽导致编辑保存误走新增 */
   Fangtx_editingId = Fangtx_rowId || null;
   const Fangtx_config = Fangtx_entityConfig[Fangtx_entity];
   const Fangtx_row = Fangtx_editingId ? Fangtx_currentRows.find(function (item) { return String(item.Fangtx_id) === String(Fangtx_editingId); }) : null;
+  const Fangtx_currentCover = Fangtx_row ? (Fangtx_row.Fangtx_cover_image || '') : '';
+  const Fangtx_tagPool = Fangtx_row
+    ? Fangtx_tagOptionsForDisplay(Fangtx_row.Fangtx_tags, Fangtx_row.Fangtx_tag)
+    : Fangtx_shortplayTagOptions.slice();
+  await Fangtx_refreshCoverOptions(Fangtx_currentCover);
   document.getElementById('Fangtx_modalTitle').textContent = (Fangtx_editingId ? '编辑' : '新增') + Fangtx_config.label;
 
   let Fangtx_html = '<div class="Fangtx_formError" id="Fangtx_formError"></div>';
@@ -216,6 +241,33 @@ function Fangtx_openModal(Fangtx_rowId) {
     Fangtx_html += '<div class="Fangtx_field"><label>' + Fangtx_escapeHtml(Fangtx_field.label) + '</label>';
     if (Fangtx_field.type === 'textarea') {
       Fangtx_html += '<textarea class="Fangtx_input" style="height:76px;padding:10px" data-key="' + Fangtx_field.key + '">' + Fangtx_escapeHtml(Fangtx_value) + '</textarea>';
+    } else if (Fangtx_field.type === 'select') {
+      const Fangtx_options = Fangtx_field.options.slice();
+      if (Fangtx_value && Fangtx_options.indexOf(Fangtx_value) < 0) Fangtx_options.push(Fangtx_value);
+      Fangtx_html += '<select class="Fangtx_input" data-key="' + Fangtx_field.key + '">';
+      for (const Fangtx_option of Fangtx_options) {
+        Fangtx_html += '<option value="' + Fangtx_escapeHtml(Fangtx_option) + '"' + (String(Fangtx_value) === String(Fangtx_option) ? ' selected' : '') + '>' + Fangtx_escapeHtml(Fangtx_option) + '</option>';
+      }
+      Fangtx_html += '</select>';
+    } else if (Fangtx_field.type === 'displayTag') {
+      const Fangtx_displayTag = String(Fangtx_value || '漫剧');
+      Fangtx_html += '<select class="Fangtx_input" data-key="' + Fangtx_field.key + '">';
+      for (const Fangtx_option of Fangtx_tagPool) {
+        Fangtx_html += '<option value="' + Fangtx_escapeHtml(Fangtx_option) + '"' + (Fangtx_displayTag === Fangtx_option ? ' selected' : '') + '>' + Fangtx_escapeHtml(Fangtx_option) + '</option>';
+      }
+      Fangtx_html += '</select>';
+    } else if (Fangtx_field.type === 'multiTag') {
+      const Fangtx_tagsValue = String(Fangtx_value || '漫剧');
+      const Fangtx_checkedTags = Fangtx_splitShortplayTags(Fangtx_tagsValue);
+      Fangtx_html += '<div style="display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:4px">';
+      for (const Fangtx_option of Fangtx_shortplayTagOptions) {
+        const Fangtx_checked = Fangtx_checkedTags.indexOf(Fangtx_option) >= 0 ? ' checked' : '';
+        const Fangtx_disabled = Fangtx_option === '漫剧' ? ' disabled' : '';
+        Fangtx_html += '<label style="font-weight:400;font-size:12px;color:#d8d8de;display:inline-flex;align-items:center;gap:4px">'
+          + '<input type="checkbox" data-tag-checkbox value="' + Fangtx_escapeHtml(Fangtx_option) + '"' + Fangtx_checked + Fangtx_disabled + '>'
+          + Fangtx_escapeHtml(Fangtx_option) + '</label>';
+      }
+      Fangtx_html += '</div><input type="hidden" data-key="' + Fangtx_field.key + '" value="' + Fangtx_escapeHtml(Fangtx_tagsValue) + '">';
     } else if (Fangtx_field.type === 'cover') {
       Fangtx_html += '<select class="Fangtx_input" data-key="' + Fangtx_field.key + '">';
       for (const Fangtx_cover of Fangtx_coverOptions) {
@@ -224,11 +276,31 @@ function Fangtx_openModal(Fangtx_rowId) {
       Fangtx_html += '</select>';
     } else {
       const Fangtx_readOnly = Fangtx_field.readOnly ? ' readonly style="opacity:.6"' : '';
-      Fangtx_html += '<input class="Fangtx_input" data-key="' + Fangtx_field.key + '" type="' + (Fangtx_field.type === 'number' ? 'number' : 'text') + '" value="' + Fangtx_escapeHtml(Fangtx_value) + '" placeholder="' + Fangtx_escapeHtml(Fangtx_field.label) + '"' + Fangtx_readOnly + '>';
+      Fangtx_html += '<input class="Fangtx_input" data-key="' + Fangtx_field.key + '" type="' + (Fangtx_field.type === 'number' ? 'number' : 'text') + '" value="' + Fangtx_escapeHtml(Fangtx_value) + '" placeholder="' + Fangtx_escapeHtml(Fangtx_field.placeholder || Fangtx_field.label) + '"' + Fangtx_readOnly + '>';
     }
     Fangtx_html += '</div>';
   }
   document.getElementById('Fangtx_modalFields').innerHTML = Fangtx_html;
+  if (Fangtx_entity === 'shortplays') {
+    const Fangtx_checks = document.querySelectorAll('#Fangtx_modalFields [data-tag-checkbox]');
+    const Fangtx_hidden = document.querySelector('#Fangtx_modalFields [data-key="Fangtx_tags"]');
+    const Fangtx_display = document.querySelector('#Fangtx_modalFields [data-key="Fangtx_tag"]');
+    if (Fangtx_hidden && Fangtx_display) {
+      Fangtx_checks.forEach(function (Fangtx_check) {
+        Fangtx_check.addEventListener('change', function () {
+          const Fangtx_tags = ['漫剧'].concat(Array.prototype.filter.call(Fangtx_checks, function (item) {
+            return item.checked && item.value !== '漫剧';
+          }).map(function (item) { return item.value; }));
+          const Fangtx_previous = Fangtx_display.value;
+          Fangtx_hidden.value = Fangtx_tags.join('|');
+          Fangtx_display.innerHTML = Fangtx_tags.map(function (Fangtx_option) {
+            return '<option value="' + Fangtx_escapeHtml(Fangtx_option) + '">' + Fangtx_escapeHtml(Fangtx_option) + '</option>';
+          }).join('');
+          Fangtx_display.value = Fangtx_tags.indexOf(Fangtx_previous) >= 0 ? Fangtx_previous : '漫剧';
+        });
+      });
+    }
+  }
   document.getElementById('Fangtx_modalMask').classList.add('Fangtx_open');
 }
 
@@ -297,6 +369,15 @@ function Fangtx_switchEntity(Fangtx_value) {
   else Fangtx_loadEntity();
 }
 
+/** 后台数据实时性：定时/切回页面时重新请求接口，数据库被外部改动也能同步；编辑弹窗打开时不打断 */
+function Fangtx_refreshAdminData() {
+  if (document.hidden) return;
+  const Fangtx_mask = document.getElementById('Fangtx_modalMask');
+  if (Fangtx_mask && Fangtx_mask.classList.contains('Fangtx_open')) return;
+  if (Fangtx_entity === 'overview') Fangtx_loadOverview();
+  else Fangtx_loadEntity();
+}
+
 function Fangtx_initAdmin() {
   Fangtx_renderNav('');
   Fangtx_initBackTop();
@@ -331,6 +412,11 @@ function Fangtx_initAdmin() {
   });
 
   Fangtx_loadOverview();
+  setInterval(Fangtx_refreshAdminData, 10000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) Fangtx_refreshAdminData();
+  });
+  window.addEventListener('focus', Fangtx_refreshAdminData);
 }
 
 Fangtx_initAdmin();

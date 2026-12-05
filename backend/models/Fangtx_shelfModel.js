@@ -2,6 +2,16 @@
 const { Fangtx_queryWithFallback } = require('../config/Fangtx_db');
 const { Fangtx_shelf } = require('../config/Fangtx_seed');
 
+/** 加入书架时按书籍状态/分类决定栏目：出版归出版，其余沿用传入类型 */
+function Fangtx_shelfTypeForBook(Fangtx_item) {
+  const Fangtx_source = Fangtx_item || {};
+  const Fangtx_explicitType = String(Fangtx_source.type || '');
+  const Fangtx_status = String(Fangtx_source.badge || Fangtx_source.Fangtx_status || Fangtx_source.status || '');
+  const Fangtx_category = String(Fangtx_source.category || Fangtx_source.Fangtx_category || '');
+  if (Fangtx_status === '出版' || Fangtx_category === '出版') return '出版';
+  return Fangtx_explicitType || '阅读';
+}
+
 async function Fangtx_findShelfItems(Fangtx_type) {
   return await Fangtx_queryWithFallback(
     'SELECT * FROM Fangtx_shelf_items WHERE (? IS NULL OR ? = "" OR Fangtx_type = ?) ORDER BY Fangtx_id ASC',
@@ -26,7 +36,7 @@ async function Fangtx_addShelfItem(Fangtx_item) {
   const Fangtx_params = [
     Fangtx_item.bookId || 0,
     Fangtx_item.title,
-    Fangtx_item.type || '阅读',
+    Fangtx_shelfTypeForBook(Fangtx_item),
     Fangtx_item.progress || '0章',
     Fangtx_item.badge || '更新',
     Fangtx_item.color || '#b52b25',
@@ -38,7 +48,7 @@ async function Fangtx_addShelfItem(Fangtx_item) {
       Fangtx_id: Fangtx_newId,
       Fangtx_book_id: Fangtx_item.bookId || 0,
       Fangtx_title: Fangtx_item.title,
-      Fangtx_type: Fangtx_item.type || '阅读',
+      Fangtx_type: Fangtx_shelfTypeForBook(Fangtx_item),
       Fangtx_progress: Fangtx_item.progress || '0章',
       Fangtx_status_badge: Fangtx_item.badge || '更新',
       Fangtx_cover_color: Fangtx_item.color || '#b52b25',

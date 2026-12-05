@@ -11,10 +11,7 @@ const Fangtx_funcIcons = {
   help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>'
 };
 
-const Fangtx_fallbackDramas = [
-  { Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话', Fangtx_title: '我说不出口的，都是假话' },
-  { Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本', Fangtx_title: '规则怪谈：这七本神作不服来辩' }
-];
+/* 推荐位兜底直接用与真实 MySQL 对齐的短剧目录，不再用写死的渐变占位数据 */
 
 function Fangtx_renderFuncGrid() {
   const Fangtx_grid = document.getElementById('Fangtx_funcGrid');
@@ -47,15 +44,38 @@ function Fangtx_renderFuncGrid() {
 }
 
 function Fangtx_renderRecommendations(Fangtx_dramas) {
+  const Fangtx_list = Fangtx_dramas || [];
+  /* 最近阅读卡片同样取真实漫剧 id/剧名/封面，不再用写死的渐变占位 */
+  const Fangtx_recent = Fangtx_list.find(function (item) { return Number(item.Fangtx_id) === 1; }) || Fangtx_list[0];
+  if (Fangtx_recent) {
+    const Fangtx_recentThumb = document.getElementById('Fangtx_recentThumb');
+    const Fangtx_recentImage = Fangtx_shortCoverImage(Fangtx_recent.Fangtx_cover_image);
+    if (Fangtx_recentThumb) {
+      Fangtx_recentThumb.className = 'Fangtx_cover Fangtx_recentThumb' + Fangtx_shortCoverClass(Fangtx_recentImage);
+      Fangtx_recentThumb.setAttribute('style', Fangtx_shortCoverStyle(Fangtx_recent.Fangtx_cover_color, Fangtx_recentImage));
+    }
+    const Fangtx_recentText = document.getElementById('Fangtx_recentCoverText');
+    if (Fangtx_recentText) Fangtx_recentText.textContent = Fangtx_recent.Fangtx_cover_text || Fangtx_recent.Fangtx_title;
+    const Fangtx_recentTitle = document.getElementById('Fangtx_recentTitle');
+    if (Fangtx_recentTitle) Fangtx_recentTitle.textContent = Fangtx_recent.Fangtx_title;
+    const Fangtx_recentBtn = document.getElementById('Fangtx_recentBtn');
+    if (Fangtx_recentBtn) Fangtx_recentBtn.href = 'shortdetail.html?id=' + Number(Fangtx_recent.Fangtx_id);
+  }
+
   const Fangtx_grid = document.getElementById('Fangtx_recoGrid');
   if (!Fangtx_grid) return;
+  /* 热门漫剧按热度取前两部，封面/剧名/id 均来自接口（服务在即为真实 MySQL） */
+  const Fangtx_hot = Fangtx_list.slice().sort(function (a, b) {
+    return (Number(b.Fangtx_heat) || 0) - (Number(a.Fangtx_heat) || 0) || (Number(a.Fangtx_id) || 0) - (Number(b.Fangtx_id) || 0);
+  }).slice(0, 2);
   let Fangtx_html = '';
-  for (const Fangtx_drama of Fangtx_dramas.slice(0, 2)) {
-    Fangtx_html += '<article class="Fangtx_recoCard">'
-      + '<div class="Fangtx_cover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_color) + '">'
-      + '<span class="Fangtx_recoBadge">爆款</span>'
-      + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_text) + '</span></div>'
-      + '<div class="Fangtx_recoTitle">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_title) + '</div></article>';
+  for (const Fangtx_drama of Fangtx_hot) {
+    const Fangtx_image = Fangtx_shortCoverImage(Fangtx_drama.Fangtx_cover_image);
+    Fangtx_html += '<a class="Fangtx_recoCard" href="shortdetail.html?id=' + Number(Fangtx_drama.Fangtx_id) + '" title="' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_title) + '">'
+      + '<div class="Fangtx_cover' + Fangtx_shortCoverClass(Fangtx_image) + '" style="' + Fangtx_shortCoverStyle(Fangtx_drama.Fangtx_cover_color, Fangtx_image) + '">'
+      + '<span class="Fangtx_recoBadge">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_tag || '漫剧') + '</span>'
+      + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_text || Fangtx_drama.Fangtx_title) + '</span></div>'
+      + '<div class="Fangtx_recoTitle">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_title) + '</div></a>';
   }
   Fangtx_grid.innerHTML = Fangtx_html;
 }
@@ -109,7 +129,9 @@ async function Fangtx_initProfile() {
   }
 
   const Fangtx_data = await Fangtx_fetchData('/api/shortplays');
-  Fangtx_renderRecommendations(Fangtx_data && Fangtx_data.shortplays ? Fangtx_data.shortplays : Fangtx_fallbackDramas);
+  const Fangtx_dramas = Fangtx_data && Fangtx_data.shortplays && Fangtx_data.shortplays.length
+    ? Fangtx_data.shortplays : Fangtx_catalogShortplays();
+  Fangtx_renderRecommendations(Fangtx_dramas);
 
   const Fangtx_scanBtn = document.getElementById('Fangtx_scanBtn');
   const Fangtx_menuBtn = document.getElementById('Fangtx_menuBtn');

@@ -55,7 +55,7 @@ async function Fangtx_createUser(Fangtx_data) {
 async function Fangtx_updateUser(Fangtx_id, Fangtx_data) {
   const Fangtx_fields = [];
   const Fangtx_params = [];
-  const Fangtx_allowed = ['Fangtx_nickname', 'Fangtx_role', 'Fangtx_avatar_color', 'Fangtx_email', 'Fangtx_phone', 'Fangtx_password'];
+  const Fangtx_allowed = ['Fangtx_username', 'Fangtx_nickname', 'Fangtx_role', 'Fangtx_avatar_color', 'Fangtx_email', 'Fangtx_phone', 'Fangtx_password'];
   for (const Fangtx_key of Fangtx_allowed) {
     if (Fangtx_data[Fangtx_key] !== undefined && Fangtx_data[Fangtx_key] !== '') {
       Fangtx_fields.push(Fangtx_key + ' = ?');

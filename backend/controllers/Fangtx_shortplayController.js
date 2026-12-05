@@ -71,8 +71,10 @@ async function Fangtx_adminCreateShortplay(Fangtx_req, Fangtx_res) {
       Fangtx_heat: Number(Fangtx_body.Fangtx_heat) || 0,
       Fangtx_viewers: Number(Fangtx_body.Fangtx_viewers) || 0,
       Fangtx_tag: Fangtx_body.Fangtx_tag || '漫剧',
+      Fangtx_tags: Fangtx_body.Fangtx_tags,
       Fangtx_cover_color: Fangtx_body.Fangtx_cover_color || '#3d4a5c',
       Fangtx_cover_text: Fangtx_body.Fangtx_cover_text || Fangtx_body.Fangtx_title,
+      Fangtx_cover_image: Fangtx_body.Fangtx_cover_image || '',
       Fangtx_description: Fangtx_body.Fangtx_description || ''
     });
     Fangtx_ok(Fangtx_res, { id: Fangtx_result.insertId }, '新增短剧成功');
@@ -84,7 +86,11 @@ async function Fangtx_adminCreateShortplay(Fangtx_req, Fangtx_res) {
 
 async function Fangtx_adminUpdateShortplay(Fangtx_req, Fangtx_res) {
   try {
-    const Fangtx_result = await Fangtx_updateShortplay(Fangtx_req.params.id, Fangtx_req.body || {});
+    /* 封面图是数据库字段：编辑时必须原样写入，避免选择封面后被清空 */
+    const Fangtx_body = Object.assign({}, Fangtx_req.body || {}, {
+      Fangtx_cover_image: (Fangtx_req.body || {}).Fangtx_cover_image || ''
+    });
+    const Fangtx_result = await Fangtx_updateShortplay(Fangtx_req.params.id, Fangtx_body);
     if (!Fangtx_result.affectedRows) {
       Fangtx_fail(Fangtx_res, 404, '未找到待修改的短剧', 404);
       return;

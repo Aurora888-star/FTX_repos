@@ -1,29 +1,35 @@
-/* 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy */
+/* 姓名：FTX | 学号：24001010733 | 时间：2026-12-05 | 大模型：Tencent Hunyuan Hy */
 
-const Fangtx_fallbackShelf = [
-  { Fangtx_id: 1, Fangtx_book_id: 1, Fangtx_title: '十日终焉', Fangtx_type: '阅读', Fangtx_progress: '1章/1496章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#8e1b1b', Fangtx_cover_text: '十日终焉' },
-  { Fangtx_id: 2, Fangtx_book_id: 2, Fangtx_title: '我不是戏神', Fangtx_type: '阅读', Fangtx_progress: '1章/1928章', Fangtx_status_badge: '完结', Fangtx_cover_color: '#b7332e', Fangtx_cover_text: '我不是戏神' },
-  { Fangtx_id: 3, Fangtx_book_id: 3, Fangtx_title: '漫剧合集', Fangtx_type: '漫剧', Fangtx_progress: '共6部', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#2f3a4a', Fangtx_cover_text: '漫剧合集' },
-  { Fangtx_id: 4, Fangtx_book_id: 3, Fangtx_title: '我以香火弑神', Fangtx_type: '阅读', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#a8791f', Fangtx_cover_text: '香火弑神' },
-  { Fangtx_id: 5, Fangtx_book_id: 4, Fangtx_title: '罪名不朽', Fangtx_type: '阅读', Fangtx_progress: '88章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#1f4f6d', Fangtx_cover_text: '罪名不朽' },
-  { Fangtx_id: 7, Fangtx_book_id: 7, Fangtx_title: '我说不出口的，都是假话', Fangtx_type: '漫剧', Fangtx_progress: '更新至32集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话' },
-  { Fangtx_id: 8, Fangtx_book_id: 8, Fangtx_title: '规则怪谈除这七本神作', Fangtx_type: '漫剧', Fangtx_progress: '更新至18集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本' },
-  { Fangtx_id: 10, Fangtx_book_id: 18, Fangtx_title: '请活到天明时分', Fangtx_type: '阅读', Fangtx_progress: '69章/375章', Fangtx_status_badge: '更新', Fangtx_cover_color: '#3a3f5c', Fangtx_cover_text: '活到天明' },
-  { Fangtx_id: 11, Fangtx_book_id: 19, Fangtx_title: '如果森林有童话', Fangtx_type: '出版', Fangtx_progress: '已读完', Fangtx_status_badge: '完结', Fangtx_cover_color: '#3f5c46', Fangtx_cover_text: '森林童话' },
-  { Fangtx_id: 12, Fangtx_book_id: 20, Fangtx_title: '全球躲猫猫，到底谁才是诡异啊', Fangtx_type: '阅读', Fangtx_progress: '105章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#4a3a5c', Fangtx_cover_text: '躲猫猫' },
-  { Fangtx_id: 13, Fangtx_book_id: 21, Fangtx_title: '皮嫁骨！三世镜！天拜我！烂肉佛', Fangtx_type: '阅读', Fangtx_progress: '34章未读', Fangtx_status_badge: '更新', Fangtx_cover_color: '#5c2f3b', Fangtx_cover_text: '皮嫁骨' },
-  { Fangtx_id: 14, Fangtx_book_id: 9, Fangtx_title: '荒原狼', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4b3c6b', Fangtx_cover_text: '荒原狼' },
-  { Fangtx_id: 15, Fangtx_book_id: 10, Fangtx_title: '克林索尔的最后夏天', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b4a2f', Fangtx_cover_text: '最后夏天' },
-  { Fangtx_id: 16, Fangtx_book_id: 14, Fangtx_title: '窄门', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#3b4a6b', Fangtx_cover_text: '窄门' },
-  { Fangtx_id: 17, Fangtx_book_id: 15, Fangtx_title: '天蓝色的彼岸', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#4a6b7a', Fangtx_cover_text: '天蓝色的彼岸' },
-  { Fangtx_id: 18, Fangtx_book_id: 17, Fangtx_title: '百年孤独', Fangtx_type: '出版', Fangtx_progress: '未读', Fangtx_status_badge: '出版', Fangtx_cover_color: '#6b5a2f', Fangtx_cover_text: '百年孤独' },
-  { Fangtx_id: 19, Fangtx_book_id: 1, Fangtx_title: '根本没有这种副本', Fangtx_type: '漫剧', Fangtx_progress: '更新至166集', Fangtx_status_badge: '爆款', Fangtx_cover_color: '#4a3b34', Fangtx_cover_text: '根本没有这种副本' },
-  { Fangtx_id: 20, Fangtx_book_id: 2, Fangtx_title: '阴差上岸：鬼公交带我学成KPI', Fangtx_type: '漫剧', Fangtx_progress: '更新至120集', Fangtx_status_badge: '漫剧', Fangtx_cover_color: '#1f3d35', Fangtx_cover_text: '阴差上岸' }
-];
-
-let Fangtx_allShelfItems = Fangtx_fallbackShelf;
-/* 默认展开全部，新增书籍无需再点“展开全部”即可看到 */
+/* 书架条目以真实数据库 /api/shelf 为准，并合并尚未同步的本地加入记录；“漫剧合集”只在“全部”分类作为入口 */
+let Fangtx_allShelfItems = [];
+let Fangtx_currentShelfType = '全部';
 let Fangtx_showAllShelf = true;
+
+const Fangtx_collectionTitle = '漫剧合集';
+
+/** 按剧名对齐真实短剧 id：兼容旧书架里不准确的 book_id */
+function Fangtx_findShortplayByTitle(Fangtx_title) {
+  const Fangtx_text = String(Fangtx_title || '').trim();
+  if (!Fangtx_text || Fangtx_text === Fangtx_collectionTitle) return null;
+  return Fangtx_catalogShortplays().find(function (Fangtx_item) {
+    const Fangtx_name = String(Fangtx_item.Fangtx_title || '');
+    return Fangtx_name === Fangtx_text || Fangtx_name.indexOf(Fangtx_text) >= 0 || Fangtx_text.indexOf(Fangtx_name) >= 0;
+  }) || null;
+}
+
+/** 合集卡片：数量 = 用户实际加入漫集的漫剧部数，不显示数据库总数 */
+function Fangtx_makeCollectionItem(Fangtx_count) {
+  return {
+    Fangtx_id: 'collection',
+    Fangtx_isCollection: true,
+    Fangtx_type: '漫剧',
+    Fangtx_title: Fangtx_collectionTitle,
+    Fangtx_progress: '共' + Fangtx_count + '部',
+    Fangtx_status_badge: '漫剧',
+    Fangtx_cover_color: '#2f3a4a',
+    Fangtx_cover_text: Fangtx_collectionTitle
+  };
+}
 
 function Fangtx_renderShelf(Fangtx_items) {
   const Fangtx_grid = document.getElementById('Fangtx_shelfGrid');
@@ -32,10 +38,30 @@ function Fangtx_renderShelf(Fangtx_items) {
   let Fangtx_html = '';
   for (const Fangtx_item of Fangtx_visible) {
     const Fangtx_badgeClass = ['完结', '漫剧', '出版'].indexOf(Fangtx_item.Fangtx_status_badge) >= 0 ? ' Fangtx_green' : '';
-    /* 漫剧合集类项目 book_id 借用了书籍 id，不套书籍封面；仅阅读/出版用真实封面 */
-    const Fangtx_coverBookId = Fangtx_item.Fangtx_type === '漫剧' ? 0 : Fangtx_item.Fangtx_book_id;
-    Fangtx_html += '<a class="Fangtx_shelfItem" href="detail.html?id=' + (Fangtx_item.Fangtx_book_id || 1) + '" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
-      + '<div class="Fangtx_cover Fangtx_shelfCover' + Fangtx_coverClass(Fangtx_coverBookId) + '" style="' + Fangtx_coverStyle(Fangtx_coverBookId, Fangtx_item.Fangtx_cover_color) + '">'
+    const Fangtx_isCollection = !!Fangtx_item.Fangtx_isCollection;
+    const Fangtx_isDrama = Fangtx_isCollection || String(Fangtx_item.Fangtx_type || '') === '漫剧';
+    const Fangtx_shortplay = Fangtx_isDrama && !Fangtx_isCollection ? Fangtx_findShortplayByTitle(Fangtx_item.Fangtx_title) : null;
+    const Fangtx_shortId = Fangtx_shortplay ? Number(Fangtx_shortplay.Fangtx_id) : (Number(Fangtx_item.Fangtx_shortplay_id) || 0);
+    let Fangtx_href;
+    let Fangtx_coverClassAttr;
+    let Fangtx_coverStyleText;
+    if (Fangtx_isCollection) {
+      /* 全部页点合集 -> 书架漫剧分类；漫剧分类再点 -> 短剧频道 */
+      Fangtx_href = Fangtx_currentShelfType === '漫剧' ? 'shortplay.html' : 'bookshelf.html?tab=' + encodeURIComponent('漫剧');
+      Fangtx_coverClassAttr = '';
+      Fangtx_coverStyleText = Fangtx_coverStyle(0, Fangtx_item.Fangtx_cover_color);
+    } else if (Fangtx_isDrama) {
+      Fangtx_href = 'shortdetail.html?id=' + (Fangtx_shortId || 1);
+      const Fangtx_image = Fangtx_shortplay ? Fangtx_shortplay.Fangtx_cover_image : Fangtx_item.Fangtx_cover_image;
+      Fangtx_coverClassAttr = Fangtx_shortCoverClass(Fangtx_image);
+      Fangtx_coverStyleText = Fangtx_shortCoverStyle(Fangtx_item.Fangtx_cover_color, Fangtx_image);
+    } else {
+      Fangtx_href = 'detail.html?id=' + (Fangtx_item.Fangtx_book_id || 1);
+      Fangtx_coverClassAttr = Fangtx_coverClass(Fangtx_item.Fangtx_book_id, Fangtx_item.Fangtx_cover_image);
+      Fangtx_coverStyleText = Fangtx_coverStyle(Fangtx_item.Fangtx_book_id, Fangtx_item.Fangtx_cover_color, Fangtx_item.Fangtx_cover_image);
+    }
+    Fangtx_html += '<a class="Fangtx_shelfItem" href="' + Fangtx_href + '" title="' + Fangtx_escapeHtml(Fangtx_item.Fangtx_title) + '">'
+      + '<div class="Fangtx_cover Fangtx_shelfCover' + Fangtx_coverClassAttr + '" style="' + Fangtx_coverStyleText + '">'
       + '<span class="Fangtx_coverBadge' + Fangtx_badgeClass + '">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_status_badge) + '</span>'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_item.Fangtx_cover_text) + '</span></div>'
       + '<span class="Fangtx_shelfDots">⋮</span>'
@@ -50,17 +76,81 @@ function Fangtx_renderShelf(Fangtx_items) {
   }
 }
 
-async function Fangtx_loadShelf(Fangtx_type) {
-  const Fangtx_url = '/api/shelf' + (Fangtx_type && Fangtx_type !== '全部' ? '?type=' + encodeURIComponent(Fangtx_type) : '');
-  /* 先尝试接口（服务可用时同步后端）；展示始终以同一份可持久化本地书架为准，
-     这样详情页的加入/移出会真实反映到这里，全部移出后也不会被旧数据回填 */
-  await Fangtx_fetchData(Fangtx_url);
-  let Fangtx_items = Fangtx_readLocalShelf().slice();
-  /* 关键：无论接口是否按 type 过滤，前端都再过滤一次，保证阅读/漫剧/出版各放各的 */
-  if (Fangtx_type && Fangtx_type !== '全部') {
-    Fangtx_items = Fangtx_items.filter(function (Fangtx_item) {
-      return String(Fangtx_item.Fangtx_type || '') === Fangtx_type;
+/** 书架来源：本地记录决定“用户加入了哪些”，真实数据库决定“当前条目内容与进度” */
+async function Fangtx_readShelfSource() {
+  const Fangtx_local = Fangtx_readLocalShelf().filter(function (Fangtx_item) {
+    return String(Fangtx_item.Fangtx_title || '').trim() !== Fangtx_collectionTitle;
+  });
+  /* 用户没有加入任何条目时，数据库里再多种子条目也不展示 */
+  if (!Fangtx_local.length) return [];
+  let Fangtx_db = [];
+  try {
+    const Fangtx_data = await Fangtx_fetchData('/api/shelf');
+    if (Fangtx_data && Array.isArray(Fangtx_data.shelf)) Fangtx_db = Fangtx_data.shelf;
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx_bookshelf] 读取数据库书架失败，改用本地加入记录：', Fangtx_error);
+  }
+  /* 服务不可用时才完全用本地记录；服务在时只展示数据库里真实存在的条目 */
+  if (!Fangtx_db.length) return Fangtx_local;
+  const Fangtx_merged = [];
+  const Fangtx_seen = new Set();
+  for (const Fangtx_localItem of Fangtx_local) {
+    const Fangtx_localTitle = String(Fangtx_localItem.Fangtx_title || '').trim();
+    if (!Fangtx_localTitle || Fangtx_seen.has(Fangtx_localTitle)) continue;
+    const Fangtx_dbRow = Fangtx_db.find(function (Fangtx_row) {
+      return String(Fangtx_row.Fangtx_title || '').trim() !== Fangtx_collectionTitle
+        && Fangtx_shelfMatch(Fangtx_row, Fangtx_localItem);
     });
+    /* 数据库里没有 = 用户没加入或已从数据库移出，不再放进书架 */
+    if (!Fangtx_dbRow) continue;
+    Fangtx_seen.add(Fangtx_localTitle);
+    const Fangtx_title = String(Fangtx_dbRow.Fangtx_title || Fangtx_localTitle);
+    Fangtx_merged.push({
+      Fangtx_id: Fangtx_dbRow.Fangtx_id,
+      Fangtx_book_id: Fangtx_dbRow.Fangtx_book_id || Fangtx_localItem.Fangtx_book_id || 0,
+      Fangtx_title: Fangtx_title,
+      Fangtx_type: Fangtx_dbRow.Fangtx_type || Fangtx_localItem.Fangtx_type || '阅读',
+      Fangtx_progress: Fangtx_dbRow.Fangtx_progress || Fangtx_localItem.Fangtx_progress || '',
+      Fangtx_status_badge: Fangtx_dbRow.Fangtx_status_badge || Fangtx_localItem.Fangtx_status_badge || '更新',
+      Fangtx_cover_color: Fangtx_dbRow.Fangtx_cover_color || Fangtx_localItem.Fangtx_cover_color || '#4a4a55',
+      Fangtx_cover_text: Fangtx_dbRow.Fangtx_cover_text || Fangtx_localItem.Fangtx_cover_text || Fangtx_title,
+      Fangtx_cover_image: Fangtx_localItem.Fangtx_cover_image || '',
+      Fangtx_shortplay_id: Fangtx_localItem.Fangtx_shortplay_id || 0
+    });
+  }
+  return Fangtx_merged;
+}
+
+async function Fangtx_loadShelf(Fangtx_type) {
+  const Fangtx_tab = Fangtx_type || '全部';
+  Fangtx_currentShelfType = Fangtx_tab;
+  Fangtx_showAllShelf = true;
+  /* 只显示用户已加入且真实数据库仍存在的条目；旧缓存里的“漫剧合集”伪条目直接过滤 */
+  const Fangtx_own = await Fangtx_readShelfSource();
+  /* 按剧名去重，避免旧缓存重复条目导致部数虚高 */
+  const Fangtx_joinedDramas = [];
+  const Fangtx_joinedTitles = new Set();
+  for (const Fangtx_item of Fangtx_own) {
+    if (String(Fangtx_item.Fangtx_type || '') !== '漫剧') continue;
+    const Fangtx_title = String(Fangtx_item.Fangtx_title || '').trim();
+    if (!Fangtx_title || Fangtx_joinedTitles.has(Fangtx_title)) continue;
+    Fangtx_joinedTitles.add(Fangtx_title);
+    Fangtx_joinedDramas.push(Fangtx_item);
+  }
+  let Fangtx_items;
+  if (Fangtx_tab === '漫剧') {
+    /* 漫剧分类：只显示用户已加入漫集的漫剧，不再插入合集卡片 */
+    Fangtx_items = Fangtx_joinedDramas.slice();
+  } else if (Fangtx_tab !== '全部') {
+    Fangtx_items = Fangtx_own.filter(function (Fangtx_item) {
+      return String(Fangtx_item.Fangtx_type || '') === Fangtx_tab;
+    });
+  } else {
+    /* 全部：保留一个漫剧合集入口，数量按用户已加入漫集的部数显示 */
+    Fangtx_items = Fangtx_own.filter(function (Fangtx_item) {
+      return String(Fangtx_item.Fangtx_type || '') !== '漫剧';
+    });
+    Fangtx_items.splice(Math.min(2, Fangtx_items.length), 0, Fangtx_makeCollectionItem(Fangtx_joinedDramas.length));
   }
   Fangtx_allShelfItems = Fangtx_items;
   Fangtx_renderShelf(Fangtx_items);
@@ -69,13 +159,14 @@ async function Fangtx_loadShelf(Fangtx_type) {
 function Fangtx_renderRecommendations(Fangtx_dramas) {
   const Fangtx_grid = document.getElementById('Fangtx_recoGrid');
   if (!Fangtx_grid) return;
+  const Fangtx_limit = Fangtx_currentShelfType === '漫剧' ? 4 : 2;
   let Fangtx_html = '';
-  for (const Fangtx_drama of Fangtx_dramas.slice(0, 2)) {
-    Fangtx_html += '<article class="Fangtx_recoCard">'
-      + '<div class="Fangtx_cover" style="--Fangtx_coverColor:' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_color) + '">'
-      + '<span class="Fangtx_recoBadge">爆款</span>'
+  for (const Fangtx_drama of (Fangtx_dramas || []).slice(0, Fangtx_limit)) {
+    Fangtx_html += '<a class="Fangtx_recoCard" href="shortdetail.html?id=' + Number(Fangtx_drama.Fangtx_id) + '">'
+      + '<div class="Fangtx_cover' + Fangtx_shortCoverClass(Fangtx_drama.Fangtx_cover_image) + '" style="' + Fangtx_shortCoverStyle(Fangtx_drama.Fangtx_cover_color, Fangtx_drama.Fangtx_cover_image) + '">'
+      + '<span class="Fangtx_recoBadge">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_tag || '漫剧') + '</span>'
       + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_cover_text) + '</span></div>'
-      + '<div class="Fangtx_recoTitle">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_title) + '</div></article>';
+      + '<div class="Fangtx_recoTitle">' + Fangtx_escapeHtml(Fangtx_drama.Fangtx_title) + '</div></a>';
   }
   Fangtx_grid.innerHTML = Fangtx_html;
 }
@@ -94,27 +185,30 @@ async function Fangtx_initBookshelf() {
     Fangtx_moreBtn.addEventListener('click', function () { console.log('[Fangtx_bookshelf] 打开更多菜单'); });
   }
 
-  await Fangtx_loadShelf('全部');
+  /* 支持从“漫剧合集”卡片带 tab 参数跳回书架并直接切换分类 */
+  const Fangtx_initialTab = new URLSearchParams(location.search).get('tab') || '全部';
+  document.querySelectorAll('#Fangtx_filterRow .Fangtx_filterChip').forEach(function (Fangtx_chip) {
+    Fangtx_chip.classList.toggle('Fangtx_active', Fangtx_chip.dataset.value === Fangtx_initialTab);
+  });
+  await Fangtx_loadShelf(Fangtx_initialTab);
 
   Fangtx_setupTabs('Fangtx_filterRow', async function (Fangtx_value) {
-    Fangtx_showAllShelf = false;
     await Fangtx_loadShelf(Fangtx_value);
+    history.replaceState(null, '', location.pathname + (Fangtx_value === '全部' ? '' : '?tab=' + encodeURIComponent(Fangtx_value)));
   });
 
   const Fangtx_expandBtn = document.getElementById('Fangtx_expandBtn');
   if (Fangtx_expandBtn) {
     Fangtx_expandBtn.addEventListener('click', function () {
       Fangtx_showAllShelf = !Fangtx_showAllShelf;
-      console.log('[Fangtx_bookshelf] 展开全部：' + Fangtx_showAllShelf);
       Fangtx_renderShelf(Fangtx_allShelfItems);
     });
   }
 
   const Fangtx_data = await Fangtx_fetchData('/api/shortplays');
-  Fangtx_renderRecommendations(Fangtx_data && Fangtx_data.shortplays ? Fangtx_data.shortplays : [
-    { Fangtx_cover_color: '#3d4a5c', Fangtx_cover_text: '都是假话', Fangtx_title: '我说不出口的，都是假话' },
-    { Fangtx_cover_color: '#6b1f1f', Fangtx_cover_text: '怪谈七本', Fangtx_title: '规则怪谈：这七本神作不服来辩' }
-  ]);
+  const Fangtx_dramas = Fangtx_data && Fangtx_data.shortplays && Fangtx_data.shortplays.length
+    ? Fangtx_data.shortplays : Fangtx_catalogShortplays();
+  Fangtx_renderRecommendations(Fangtx_dramas);
 }
 
 Fangtx_initBookshelf();

@@ -54,4 +54,52 @@ function Fangtx_isDbReady() {
   return Fangtx_dbReady;
 }
 
-module.exports = { Fangtx_pool, Fangtx_query, Fangtx_queryWithFallback, Fangtx_checkDatabase, Fangtx_isDbReady };
+/** 从已占用 id 列表里找第一个空缺：1、2、3…依次检查，没有空缺则返回最大 id + 1 */
+function Fangtx_pickAvailableId(Fangtx_rows) {
+  const Fangtx_usedIds = new Set();
+  (Fangtx_rows || []).forEach(function (Fangtx_row) {
+    const Fangtx_id = Number(Fangtx_row && Fangtx_row.Fangtx_id);
+    if (Number.isInteger(Fangtx_id) && Fangtx_id > 0) Fangtx_usedIds.add(Fangtx_id);
+  });
+  let Fangtx_candidate = 1;
+  while (Fangtx_usedIds.has(Fangtx_candidate)) Fangtx_candidate += 1;
+  return Fangtx_candidate;
+}
+
+/**
+ * 新增记录时分配最小空缺 id 并立即写入。
+ * 数据库可用：只查 MySQL + 写 MySQL；若并发抢到同一 id 则重试，绝不静默写内存。
+ * 数据库不可用：才按种子数据分配 id 并交给调用方写入内存降级库。
+ */
+async function Fangtx_insertWithAvailableId(Fangtx_tableName, Fangtx_sqlText, Fangtx_valuesWithoutId, Fangtx_fallbackRows, Fangtx_makeFallbackRow) {
+  if (!Fangtx_dbReady) {
+    const Fangtx_fallbackId = Fangtx_pickAvailableId(Fangtx_fallbackRows);
+    Fangtx_fallbackRows.push(Fangtx_makeFallbackRow(Fangtx_fallbackId));
+    return { affectedRows: 1, insertId: Fangtx_fallbackId };
+  }
+  let Fangtx_lastError = null;
+  for (let Fangtx_attempt = 0; Fangtx_attempt < 5; Fangtx_attempt += 1) {
+    const Fangtx_rows = await Fangtx_query('SELECT Fangtx_id FROM ' + Fangtx_tableName);
+    const Fangtx_newId = Fangtx_pickAvailableId(Fangtx_rows);
+    try {
+      const Fangtx_result = await Fangtx_query(Fangtx_sqlText, [Fangtx_newId].concat(Fangtx_valuesWithoutId));
+      return Object.assign({}, Fangtx_result, { insertId: Fangtx_newId });
+    } catch (Fangtx_error) {
+      Fangtx_lastError = Fangtx_error;
+      /* 并发下两个请求可能同时算出同一个空缺 id，冲突后重新查询再试 */
+      if (Fangtx_error && Fangtx_error.code === 'ER_DUP_ENTRY') continue;
+      throw Fangtx_error;
+    }
+  }
+  throw Fangtx_lastError || new Error('分配 id 失败');
+}
+
+module.exports = {
+  Fangtx_pool,
+  Fangtx_query,
+  Fangtx_queryWithFallback,
+  Fangtx_checkDatabase,
+  Fangtx_isDbReady,
+  Fangtx_pickAvailableId,
+  Fangtx_insertWithAvailableId
+};

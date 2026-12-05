@@ -35,3 +35,4 @@
 | 2026-12-04 22:43:00 | 后台书籍管理和短剧管理按 id 排序。产出：model 查询加 orderBy 参数、后台 controller 固定按 id、前台榜单保持热度排序。 | Tencent Hunyuan Hy |
 | 2026-12-04 23:05:00 | 编辑短剧加封面图片选择，按 id 存数据库并前台同步显示。产出：短剧表加 Fangtx_cover_image、后台 21 项图片下拉、短剧专用封面 helper（不回退书籍映射）、短剧页/书城/搜索显示。 | Tencent Hunyuan Hy |
 | 2026-12-04 23:13:51 | 三级项目 GitHub 公钥位置 C:/Users/17259/.ssh，相关文件 ssh-ed25519_thpr，请把项目上传更新到 GitHub：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |
+| 2026-12-05 17:23:35 | 三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git 请帮我把项目传到GitHub上 | Tencent Hunyuan Hy |

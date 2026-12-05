@@ -65,15 +65,17 @@ function Fangtx_renderDetail(Fangtx_book) {
         Fangtx_title: Fangtx_book.Fangtx_title,
         Fangtx_cover_color: Fangtx_book.Fangtx_cover_color,
         Fangtx_cover_text: Fangtx_book.Fangtx_cover_text,
+        Fangtx_cover_image: Fangtx_book.Fangtx_cover_image,
         Fangtx_chapter_count: Fangtx_book.Fangtx_chapter_count,
         Fangtx_status: Fangtx_book.Fangtx_status,
         bookId: Fangtx_book.Fangtx_id,
         title: Fangtx_book.Fangtx_title,
-        type: '阅读',
+        type: Fangtx_shelfTypeForBook(Fangtx_book),
         progress: '1章/' + Fangtx_book.Fangtx_chapter_count + '章',
         badge: Fangtx_book.Fangtx_status,
         color: Fangtx_book.Fangtx_cover_color,
-        coverText: Fangtx_book.Fangtx_cover_text
+        coverText: Fangtx_book.Fangtx_cover_text,
+        coverImage: Fangtx_book.Fangtx_cover_image
       };
       /* 本地先加入，保证立即生效；随后同步后端（失败不影响本地结果） */
       Fangtx_localShelfAdd(Fangtx_payload);

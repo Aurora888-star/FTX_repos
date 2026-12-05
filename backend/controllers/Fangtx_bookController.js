@@ -9,6 +9,13 @@ const {
 } = require('../models/Fangtx_bookModel');
 const { Fangtx_ok, Fangtx_fail } = require('../utils/Fangtx_response');
 
+/** 书籍状态：完结 / 更新 / 出版 */
+const Fangtx_bookStatuses = ['完结', '更新', '出版'];
+function Fangtx_normalizeBookStatus(Fangtx_status, Fangtx_fallback) {
+  const Fangtx_value = String(Fangtx_status == null ? '' : Fangtx_status).trim();
+  return Fangtx_bookStatuses.indexOf(Fangtx_value) >= 0 ? Fangtx_value : Fangtx_fallback;
+}
+
 /** 前台书籍列表（兼容原有 /api/books） */
 async function Fangtx_listBooks(Fangtx_req, Fangtx_res) {
   try {
@@ -78,7 +85,7 @@ async function Fangtx_adminCreateBook(Fangtx_req, Fangtx_res) {
       Fangtx_cover_text: Fangtx_body.Fangtx_cover_text || Fangtx_body.Fangtx_title,
       Fangtx_cover_image: Fangtx_body.Fangtx_cover_image || '',
       Fangtx_chapter_count: Number(Fangtx_body.Fangtx_chapter_count) || 0,
-      Fangtx_status: Fangtx_body.Fangtx_status || '更新',
+      Fangtx_status: Fangtx_normalizeBookStatus(Fangtx_body.Fangtx_status, '更新'),
       Fangtx_heat: Number(Fangtx_body.Fangtx_heat) || 0,
       Fangtx_tags: Fangtx_body.Fangtx_tags || '',
       Fangtx_description: Fangtx_body.Fangtx_description || ''
@@ -93,7 +100,16 @@ async function Fangtx_adminCreateBook(Fangtx_req, Fangtx_res) {
 
 async function Fangtx_adminUpdateBook(Fangtx_req, Fangtx_res) {
   try {
-    const Fangtx_result = await Fangtx_updateBook(Fangtx_req.params.id, Fangtx_req.body || {});
+    const Fangtx_body = Object.assign({}, Fangtx_req.body || {});
+    if (Fangtx_body.Fangtx_status !== undefined) {
+      const Fangtx_status = String(Fangtx_body.Fangtx_status).trim();
+      if (Fangtx_bookStatuses.indexOf(Fangtx_status) < 0) {
+        Fangtx_fail(Fangtx_res, 400, '书籍状态只能是完结、更新或出版', 400);
+        return;
+      }
+      Fangtx_body.Fangtx_status = Fangtx_status;
+    }
+    const Fangtx_result = await Fangtx_updateBook(Fangtx_req.params.id, Fangtx_body);
     if (!Fangtx_result.affectedRows) {
       Fangtx_fail(Fangtx_res, 404, '未找到待修改的书籍', 404);
       return;

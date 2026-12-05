@@ -1,12 +1,12 @@
 /* 姓名：FTX | 学号：24001010733 | 时间：2026-12-04 | 大模型：Tencent Hunyuan Hy */
 
-/* 书籍封面图映射：以数据库 Fangtx_books.id 为准（图片编号→书名→id 已逐张核对）
-   id=8《灵魂缓刑》没有对应图片，故不列入，保留原来的渐变占位封面 */
+/* 书籍封面图映射：严格以数据库 Fangtx_books.id / Fangtx_cover_image 为准 */
 const Fangtx_bookCoverImages = {
   18: '1.jpg', 4: '2.jpg', 3: '3.jpg', 2: '4.jpg', 1: '5.jpg',
   11: '6.jpg', 19: '7.jpg', 20: '8.jpg', 21: '9.jpg', 17: '10.jpg',
   15: '11.jpg', 14: '12.jpg', 13: '13.jpg', 12: '14.jpg', 10: '15.jpg',
-  9: '16.jpg', 16: '17.jpg', 7: '18.jpg', 6: '19.jpg', 5: '20.jpg'
+  9: '16.jpg', 16: '17.jpg', 7: '18.jpg', 6: '19.jpg', 5: '20.jpg',
+  24: '21.jpg', 8: '22.jpg'
 };
 
 /** 按书籍 id 返回封面图路径；无对应图片返回空串 */
@@ -225,6 +225,16 @@ function Fangtx_localMe() {
 /* ============ 本地书架库：服务未启动时加入/移出同样真实持久化 ============ */
 const Fangtx_localShelfKey = 'Fangtx_localShelf';
 
+/** 加入书架时的栏目：仅按书籍状态/分类识别出版，其余沿用调用方传入的类型 */
+function Fangtx_shelfTypeForBook(Fangtx_book) {
+  const Fangtx_source = Fangtx_book || {};
+  const Fangtx_explicitType = String(Fangtx_source.Fangtx_type || Fangtx_source.type || '');
+  const Fangtx_status = String(Fangtx_source.Fangtx_status || Fangtx_source.badge || '');
+  const Fangtx_category = String(Fangtx_source.Fangtx_category || Fangtx_source.category || '');
+  if (Fangtx_status === '出版' || Fangtx_category === '出版') return '出版';
+  return Fangtx_explicitType || '阅读';
+}
+
 /** 归一化书籍/书架条目字段，兼容详情书籍对象与接口 POST 参数 */
 function Fangtx_shelfBookInfo(Fangtx_book) {
   const Fangtx_source = Fangtx_book || {};
@@ -233,9 +243,12 @@ function Fangtx_shelfBookInfo(Fangtx_book) {
     Fangtx_title: String(Fangtx_source.Fangtx_title || Fangtx_source.title || ''),
     Fangtx_coverText: String(Fangtx_source.Fangtx_cover_text || Fangtx_source.coverText || ''),
     Fangtx_color: String(Fangtx_source.Fangtx_cover_color || Fangtx_source.color || '#4a4a55'),
+    Fangtx_coverImage: String(Fangtx_source.Fangtx_cover_image || Fangtx_source.coverImage || ''),
     Fangtx_progress: String(Fangtx_source.Fangtx_progress || Fangtx_source.progress || ''),
     Fangtx_badge: String(Fangtx_source.Fangtx_status_badge || Fangtx_source.badge || Fangtx_source.Fangtx_status || '更新'),
-    Fangtx_chapterCount: Number(Fangtx_source.Fangtx_chapter_count || 0)
+    Fangtx_chapterCount: Number(Fangtx_source.Fangtx_chapter_count || 0),
+    Fangtx_episodes: Number(Fangtx_source.Fangtx_episodes || 0),
+    Fangtx_shortplayId: Number(Fangtx_source.Fangtx_shortplay_id || Fangtx_source.shortId || 0)
   };
 }
 
@@ -260,7 +273,7 @@ function Fangtx_writeLocalShelf(Fangtx_list) {
   }
 }
 
-/** 首次读取时用真实种子初始化；允许空数组，全部移出后不再回填 */
+/** 只读用户自己加入的书：不再用种子书架自动填充 */
 function Fangtx_readLocalShelf() {
   try {
     const Fangtx_raw = localStorage.getItem(Fangtx_localShelfKey);
@@ -271,11 +284,7 @@ function Fangtx_readLocalShelf() {
   } catch (Fangtx_error) {
     console.warn('[Fangtx] 读取本地书架失败：', Fangtx_error);
   }
-  const Fangtx_defaults = typeof Fangtx_seedShelf === 'undefined'
-    ? []
-    : Fangtx_seedShelf.map(function (Fangtx_item) { return Object.assign({}, Fangtx_item); });
-  Fangtx_writeLocalShelf(Fangtx_defaults);
-  return Fangtx_defaults;
+  return [];
 }
 
 /** 查某本书在本地书架中的条目（按书名/封面文字） */
@@ -296,15 +305,20 @@ function Fangtx_localShelfAdd(Fangtx_book) {
   const Fangtx_nextId = Fangtx_list.reduce(function (Fangtx_max, Fangtx_item) {
     return Math.max(Fangtx_max, Number(Fangtx_item.Fangtx_id) || 0);
   }, 0) + 1;
+  /* 先算出栏目，避免在对象字面量里引用尚未初始化的 Fangtx_item */
+  const Fangtx_type = Fangtx_shelfTypeForBook(Fangtx_book);
   const Fangtx_item = {
     Fangtx_id: Fangtx_nextId,
     Fangtx_book_id: Fangtx_info.Fangtx_bookId,
     Fangtx_title: Fangtx_info.Fangtx_title || ('书籍' + Fangtx_info.Fangtx_bookId),
-    Fangtx_type: '阅读',
+    Fangtx_type: Fangtx_type,
     Fangtx_progress: Fangtx_info.Fangtx_progress || ('1章/' + (Fangtx_info.Fangtx_chapterCount || '?') + '章'),
     Fangtx_status_badge: Fangtx_info.Fangtx_badge,
     Fangtx_cover_color: Fangtx_info.Fangtx_color,
     Fangtx_cover_text: Fangtx_info.Fangtx_coverText || Fangtx_info.Fangtx_title,
+    /* 真实封面与短剧 id 一并落本地书架，避免书架卡片跳错详情或丢失封面 */
+    Fangtx_cover_image: Fangtx_info.Fangtx_coverImage,
+    Fangtx_shortplay_id: Fangtx_info.Fangtx_shortplayId || (Fangtx_type === '漫剧' ? Fangtx_info.Fangtx_bookId : 0),
     Fangtx_update_time: new Date().toISOString().slice(0, 19).replace('T', ' ')
   };
   Fangtx_list.push(Fangtx_item);
@@ -333,12 +347,89 @@ function Fangtx_localShelfRemove(Fangtx_book) {
   return Fangtx_localShelfRemoveById(Fangtx_entry.Fangtx_id);
 }
 
-/** 服务未启动时的本地搜索：用真实种子数据按后端同规则匹配，按热度排序并分页 */
+/** 本地书籍/短剧分页列表：与后端 queryBooks/queryShortplays 同规则（筛选+热度排序+分页） */
+function Fangtx_localBookList(Fangtx_url, Fangtx_isShortplay) {
+  const Fangtx_params = new URLSearchParams(Fangtx_url.indexOf('?') >= 0 ? Fangtx_url.slice(Fangtx_url.indexOf('?') + 1) : '');
+  const Fangtx_keyword = String(Fangtx_params.get('keyword') || Fangtx_params.get('kw') || '').trim();
+  const Fangtx_category = String(Fangtx_params.get('category') || '').trim();
+  const Fangtx_page = Math.max(1, parseInt(Fangtx_params.get('page'), 10) || 1);
+  const Fangtx_size = Math.min(50, Math.max(1, parseInt(Fangtx_params.get('size'), 10) || 10));
+  let Fangtx_rows = (Fangtx_isShortplay ? Fangtx_catalogShortplays() : Fangtx_catalogBooks()).filter(function (Fangtx_item) {
+    const Fangtx_textMatch = !Fangtx_keyword || [Fangtx_item.Fangtx_title, Fangtx_item.Fangtx_author, Fangtx_item.Fangtx_description, Fangtx_item.Fangtx_category, Fangtx_item.Fangtx_tags]
+      .filter(Boolean).join(' ').indexOf(Fangtx_keyword) >= 0;
+    const Fangtx_categoryMatch = !Fangtx_category || Fangtx_category === '全部' || Fangtx_item.Fangtx_category === Fangtx_category
+      || (Fangtx_item.Fangtx_category || '').indexOf(Fangtx_category) >= 0;
+    return Fangtx_textMatch && Fangtx_categoryMatch;
+  }).sort(function (Fangtx_a, Fangtx_b) {
+    return (Number(Fangtx_b.Fangtx_heat) || 0) - (Number(Fangtx_a.Fangtx_heat) || 0);
+  });
+  const Fangtx_total = Fangtx_rows.length;
+  const Fangtx_result = {
+    list: Fangtx_rows.slice((Fangtx_page - 1) * Fangtx_size, Fangtx_page * Fangtx_size),
+    total: Fangtx_total,
+    page: Fangtx_page,
+    size: Fangtx_size,
+    totalPages: Math.max(1, Math.ceil(Fangtx_total / Fangtx_size))
+  };
+  console.log('[Fangtx] 本地' + (Fangtx_isShortplay ? '短剧' : '书籍') + '列表，共 ' + Fangtx_total + ' 条');
+  return Fangtx_result;
+}
+
+/** 本地书籍/短剧详情：从真实数据源按 id 查 */
+function Fangtx_localBookDetail(Fangtx_url, Fangtx_isShortplay) {
+  const Fangtx_params = new URLSearchParams(Fangtx_url.indexOf('?') >= 0 ? Fangtx_url.slice(Fangtx_url.indexOf('?') + 1) : '');
+  const Fangtx_id = Number(Fangtx_params.get('id'));
+  const Fangtx_rows = Fangtx_isShortplay ? Fangtx_catalogShortplays() : Fangtx_catalogBooks();
+  const Fangtx_item = Fangtx_rows.find(function (Fangtx_row) { return Number(Fangtx_row.Fangtx_id) === Fangtx_id; });
+  if (!Fangtx_item) return null;
+  console.log('[Fangtx] 本地详情 id=' + Fangtx_id + '：' + Fangtx_item.Fangtx_title);
+  return Fangtx_isShortplay ? { shortplay: Fangtx_item } : { book: Fangtx_item };
+}
+
+/** 前台降级取真实书籍/短剧数据源：优先本地管理库（后台删改后同步），否则回退种子 */
+function Fangtx_catalogBooks() {
+  try {
+    const Fangtx_admin = Fangtx_readLocalAdmin();
+    if (Fangtx_admin && Array.isArray(Fangtx_admin.books) && Fangtx_admin.books.length) return Fangtx_admin.books;
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 读取本地管理库书籍失败：', Fangtx_error);
+  }
+  return typeof Fangtx_seedBooks === 'undefined' ? [] : Fangtx_seedBooks;
+}
+
+/** 短剧统一公共标签：漫剧；Fangtx_tag 只决定展示哪一个标签 */
+function Fangtx_normalizeShortplayTags(Fangtx_tags, Fangtx_displayTag) {
+  const Fangtx_result = [];
+  String(Fangtx_tags || '').split('|').map(function (Fangtx_item) { return String(Fangtx_item).trim(); }).forEach(function (Fangtx_item) {
+    if (Fangtx_item && Fangtx_result.indexOf(Fangtx_item) < 0) Fangtx_result.push(Fangtx_item);
+  });
+  if (Fangtx_result.indexOf('漫剧') < 0) Fangtx_result.unshift('漫剧');
+  const Fangtx_display = String(Fangtx_displayTag || '').trim();
+  if (Fangtx_display && Fangtx_result.indexOf(Fangtx_display) < 0) Fangtx_result.push(Fangtx_display);
+  return Fangtx_result.join('|');
+}
+function Fangtx_withShortplayTags(Fangtx_rows) {
+  return (Fangtx_rows || []).map(function (Fangtx_item) {
+    return Object.assign({}, Fangtx_item, {
+      Fangtx_tag: Fangtx_item.Fangtx_tag || '漫剧',
+      Fangtx_tags: Fangtx_normalizeShortplayTags(Fangtx_item.Fangtx_tags, Fangtx_item.Fangtx_tag)
+    });
+  });
+}
+function Fangtx_catalogShortplays() {
+  try {
+    const Fangtx_admin = Fangtx_readLocalAdmin();
+    if (Fangtx_admin && Array.isArray(Fangtx_admin.shortplays) && Fangtx_admin.shortplays.length) return Fangtx_withShortplayTags(Fangtx_admin.shortplays);
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 读取本地管理库短剧失败：', Fangtx_error);
+  }
+  return typeof Fangtx_seedShortplays === 'undefined' ? [] : Fangtx_withShortplayTags(Fangtx_seedShortplays);
+}
+
+/** 服务未启动时的本地搜索：用真实数据（本地管理库优先）按后端同规则匹配，按热度排序并分页 */
 function Fangtx_localSearch(Fangtx_url) {
   const Fangtx_isShortplay = Fangtx_url.indexOf('/api/shortplays/search') >= 0;
-  const Fangtx_source = Fangtx_isShortplay
-    ? (typeof Fangtx_seedShortplays === 'undefined' ? [] : Fangtx_seedShortplays)
-    : (typeof Fangtx_seedBooks === 'undefined' ? [] : Fangtx_seedBooks);
+  const Fangtx_source = Fangtx_isShortplay ? Fangtx_catalogShortplays() : Fangtx_catalogBooks();
   const Fangtx_queryText = Fangtx_url.indexOf('?') >= 0 ? Fangtx_url.slice(Fangtx_url.indexOf('?') + 1) : '';
   const Fangtx_params = new URLSearchParams(Fangtx_queryText);
   const Fangtx_keyword = String(Fangtx_params.get('kw') || Fangtx_params.get('keyword') || '').trim();
@@ -406,7 +497,46 @@ function Fangtx_readLocalAdmin() {
     const Fangtx_raw = localStorage.getItem(Fangtx_localAdminKey);
     if (Fangtx_raw) {
       const Fangtx_data = JSON.parse(Fangtx_raw);
-      if (Fangtx_data && Array.isArray(Fangtx_data.books) && Array.isArray(Fangtx_data.shortplays)) return Fangtx_data;
+      if (Fangtx_data && Array.isArray(Fangtx_data.books) && Array.isArray(Fangtx_data.shortplays)) {
+        /* 与真实书单一次性对齐：按书名剔除历史已删的《灵魂缓刑》，并补入《玩家无响应》；之后 id=8 可以正常给新书复用 */
+        const Fangtx_reconcileKey = 'Fangtx_localBooksReconciled20261205';
+        if (!localStorage.getItem(Fangtx_reconcileKey)) {
+          const Fangtx_removedTitles = ['灵魂缓刑'];
+          const Fangtx_before = Fangtx_data.books.length;
+          Fangtx_data.books = Fangtx_data.books.filter(function (item) {
+            return Fangtx_removedTitles.indexOf(String(item.Fangtx_title || '').trim()) < 0;
+          });
+          if (typeof Fangtx_seedBooks !== 'undefined') {
+            Fangtx_seedBooks.forEach(function (Fangtx_seedBook) {
+              if (Fangtx_seedBook.Fangtx_id !== 24) return;
+              const Fangtx_exists = Fangtx_data.books.some(function (item) { return Number(item.Fangtx_id) === 24; });
+              if (!Fangtx_exists) Fangtx_data.books.push(Fangtx_cloneSeedRows([Fangtx_seedBook])[0]);
+            });
+          }
+          if (Fangtx_data.books.length !== Fangtx_before) Fangtx_writeLocalAdmin(Fangtx_data);
+          localStorage.setItem(Fangtx_reconcileKey, '1');
+        }
+        /* 短剧同样按真实库对齐一次 id→剧名/封面：只修正旧缓存字段，不恢复已删除条目 */
+        const Fangtx_shortReconcileKey = 'Fangtx_localShortplaysReconciled20261205';
+        if (!localStorage.getItem(Fangtx_shortReconcileKey) && typeof Fangtx_seedShortplays !== 'undefined') {
+          let Fangtx_shortChanged = false;
+          Fangtx_seedShortplays.forEach(function (Fangtx_seedShortplay) {
+            const Fangtx_row = Fangtx_data.shortplays.find(function (Fangtx_item) {
+              return Number(Fangtx_item.Fangtx_id) === Number(Fangtx_seedShortplay.Fangtx_id);
+            });
+            if (!Fangtx_row) return;
+            ['Fangtx_title', 'Fangtx_cover_image', 'Fangtx_cover_text'].forEach(function (Fangtx_key) {
+              if (String(Fangtx_row[Fangtx_key] || '') !== String(Fangtx_seedShortplay[Fangtx_key] || '')) {
+                Fangtx_row[Fangtx_key] = Fangtx_seedShortplay[Fangtx_key];
+                Fangtx_shortChanged = true;
+              }
+            });
+          });
+          if (Fangtx_shortChanged) Fangtx_writeLocalAdmin(Fangtx_data);
+          localStorage.setItem(Fangtx_shortReconcileKey, '1');
+        }
+        return Fangtx_data;
+      }
     }
   } catch (Fangtx_error) {
     console.warn('[Fangtx] 读取本地管理库失败：', Fangtx_error);
@@ -470,7 +600,56 @@ function Fangtx_localAdminList(Fangtx_url) {
   return Fangtx_result;
 }
 
-/** 本地管理增删改：写入 localStorage，用户表同步到登录用户库，新增 id 自动顺延 */
+/** 从 1 开始找第一个空缺 id；没有空缺才顺延到最大 id + 1 */
+function Fangtx_nextAvailableId(Fangtx_rows) {
+  const Fangtx_used = new Set();
+  (Fangtx_rows || []).forEach(function (Fangtx_row) {
+    const Fangtx_id = Number(Fangtx_row && Fangtx_row.Fangtx_id);
+    if (Number.isInteger(Fangtx_id) && Fangtx_id > 0) Fangtx_used.add(Fangtx_id);
+  });
+  let Fangtx_candidate = 1;
+  while (Fangtx_used.has(Fangtx_candidate)) Fangtx_candidate += 1;
+  return Fangtx_candidate;
+}
+
+/** 封面图片本地缓存：服务可用时由接口刷新；服务不可用时至少保留上次看到的真实文件列表 */
+const Fangtx_coverImagesKey = 'Fangtx_coverImages';
+
+function Fangtx_writeCoverImages(Fangtx_images) {
+  try {
+    localStorage.setItem(Fangtx_coverImagesKey, JSON.stringify(Fangtx_images || []));
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 缓存封面图片列表失败：', Fangtx_error);
+  }
+}
+
+/** 降级封面列表：优先用上次接口缓存，其次用种子书籍/短剧已经引用的真实图片 */
+function Fangtx_localCoverImages() {
+  try {
+    const Fangtx_raw = localStorage.getItem(Fangtx_coverImagesKey);
+    if (Fangtx_raw) {
+      const Fangtx_images = JSON.parse(Fangtx_raw);
+      if (Array.isArray(Fangtx_images) && Fangtx_images.length) return Fangtx_images;
+    }
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 读取封面图片缓存失败：', Fangtx_error);
+  }
+  const Fangtx_titleMap = {};
+  const Fangtx_rows = [].concat(
+    typeof Fangtx_seedBooks === 'undefined' ? [] : Fangtx_seedBooks,
+    typeof Fangtx_seedShortplays === 'undefined' ? [] : Fangtx_seedShortplays
+  );
+  Fangtx_rows.forEach(function (Fangtx_row) {
+    if (Fangtx_row.Fangtx_cover_image) Fangtx_titleMap[Fangtx_row.Fangtx_cover_image.replace(/^images\//, '')] = Fangtx_row.Fangtx_title;
+  });
+  return Object.keys(Fangtx_titleMap).sort(function (Fangtx_a, Fangtx_b) {
+    return Fangtx_a.localeCompare(Fangtx_b, 'zh-CN', { numeric: true });
+  }).map(function (Fangtx_name) {
+    return { file: 'images/' + Fangtx_name, label: Fangtx_name + ' · ' + Fangtx_titleMap[Fangtx_name] };
+  });
+}
+
+/** 本地管理增删改：写入 localStorage，用户表同步到登录用户库，新增 id 先补空缺再顺延 */
 function Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_body) {
   const Fangtx_target = Fangtx_adminTarget(Fangtx_url);
   if (!Fangtx_target) return null;
@@ -482,7 +661,7 @@ function Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_body) {
 
   if (Fangtx_method === 'POST') {
     if (Fangtx_isUser && Fangtx_rows.some(function (Fangtx_user) { return Fangtx_user.Fangtx_username === Fangtx_data.Fangtx_username; })) return null;
-    const Fangtx_newId = Fangtx_rows.reduce(function (Fangtx_max, Fangtx_row) { return Math.max(Fangtx_max, Number(Fangtx_row.Fangtx_id) || 0); }, 0) + 1;
+    const Fangtx_newId = Fangtx_nextAvailableId(Fangtx_rows);
     const Fangtx_newRow = Object.assign({}, Fangtx_data, { Fangtx_id: Fangtx_newId });
     if (Fangtx_isUser) {
       Fangtx_newRow.Fangtx_password = Fangtx_hashLocalPassword(Fangtx_data.Fangtx_password || '123456');
@@ -496,6 +675,8 @@ function Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_body) {
         Fangtx_newRow.Fangtx_cover_text = Fangtx_data.Fangtx_cover_text || Fangtx_data.Fangtx_title;
         Fangtx_newRow.Fangtx_status = Fangtx_data.Fangtx_status || '更新';
       } else {
+        Fangtx_newRow.Fangtx_tag = Fangtx_data.Fangtx_tag || '漫剧';
+        Fangtx_newRow.Fangtx_tags = Fangtx_normalizeShortplayTags(Fangtx_data.Fangtx_tags, Fangtx_newRow.Fangtx_tag);
         Fangtx_newRow.Fangtx_cover_color = Fangtx_data.Fangtx_cover_color || '#4a3b34';
         Fangtx_newRow.Fangtx_cover_text = Fangtx_data.Fangtx_cover_text || Fangtx_data.Fangtx_title;
       }
@@ -506,7 +687,17 @@ function Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_body) {
   } else if (Fangtx_method === 'PUT' && Fangtx_target.id != null) {
     const Fangtx_index = Fangtx_rows.findIndex(function (Fangtx_row) { return Number(Fangtx_row.Fangtx_id) === Fangtx_target.id; });
     if (Fangtx_index < 0) return null;
+    if (Fangtx_isUser && Fangtx_data.Fangtx_username !== undefined) {
+      const Fangtx_username = String(Fangtx_data.Fangtx_username).trim();
+      if (Fangtx_rows.some(function (Fangtx_row) {
+        return Fangtx_row.Fangtx_username === Fangtx_username && Number(Fangtx_row.Fangtx_id) !== Fangtx_target.id;
+      })) return null;
+    }
     const Fangtx_merged = Object.assign({}, Fangtx_rows[Fangtx_index], Fangtx_data);
+    if (Fangtx_target.entity === 'shortplays') {
+      Fangtx_merged.Fangtx_tag = Fangtx_data.Fangtx_tag || '漫剧';
+      Fangtx_merged.Fangtx_tags = Fangtx_normalizeShortplayTags(Fangtx_data.Fangtx_tags, Fangtx_merged.Fangtx_tag);
+    }
     if (Fangtx_isUser && Fangtx_data.Fangtx_password) Fangtx_merged.Fangtx_password = Fangtx_hashLocalPassword(Fangtx_data.Fangtx_password);
     if (Fangtx_isUser && !Fangtx_data.Fangtx_password) Fangtx_merged.Fangtx_password = Fangtx_rows[Fangtx_index].Fangtx_password;
     Fangtx_rows[Fangtx_index] = Fangtx_merged;
@@ -561,6 +752,20 @@ async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
     if (Fangtx_url.indexOf('/api/user/register') >= 0) return Fangtx_localRegister(Fangtx_rawBody);
     if (Fangtx_url.indexOf('/api/user/me') >= 0) return Fangtx_localMe();
     if (Fangtx_url.indexOf('/api/books/search') >= 0 || Fangtx_url.indexOf('/api/shortplays/search') >= 0) return Fangtx_localSearch(Fangtx_url);
+    /* 前台书籍/短剧读取：统一走本地管理库（后台删改后前台同步），按后端同格式返回 */
+    if (Fangtx_url.indexOf('/api/books/list') >= 0) return Fangtx_localBookList(Fangtx_url, false);
+    if (Fangtx_url.indexOf('/api/shortplays/list') >= 0) return Fangtx_localBookList(Fangtx_url, true);
+    if (Fangtx_url.indexOf('/api/books/detail') >= 0) return Fangtx_localBookDetail(Fangtx_url, false);
+    if (Fangtx_url.indexOf('/api/shortplays/detail') >= 0) return Fangtx_localBookDetail(Fangtx_url, true);
+    /* 真实后端详情接口为 /api/shortplays/:id；服务未启动时按同一 id 从真实短剧数据源取 */
+    const Fangtx_shortDetail = Fangtx_url.match(/\/api\/shortplays\/(\d+)(?:\?|$)/);
+    if (Fangtx_shortDetail) {
+      const Fangtx_row = Fangtx_catalogShortplays().find(function (Fangtx_item) { return Number(Fangtx_item.Fangtx_id) === Number(Fangtx_shortDetail[1]); });
+      return Fangtx_row ? { shortplay: Fangtx_row } : null;
+    }
+    if (/\/api\/books(?:\?|$)/.test(Fangtx_url)) return { books: Fangtx_catalogBooks() };
+    if (/\/api\/shortplays(?:\?|$)/.test(Fangtx_url)) return { shortplays: Fangtx_catalogShortplays() };
+    if (Fangtx_url.indexOf('/api/admin/images') >= 0) return { images: Fangtx_localCoverImages() };
     if (Fangtx_url.indexOf('/api/admin/') >= 0) {
       if (Fangtx_method === 'GET') return Fangtx_localAdminList(Fangtx_url);
       return Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_rawBody);
@@ -584,6 +789,9 @@ async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
     const Fangtx_result = await Fangtx_response.json();
     if (Fangtx_result.code === 0) {
       console.log('[Fangtx] 接口返回成功：' + Fangtx_url, Fangtx_result);
+      if (Fangtx_url.indexOf('/api/admin/images') >= 0 && Array.isArray(Fangtx_result.data && Fangtx_result.data.images)) {
+        Fangtx_writeCoverImages(Fangtx_result.data.images);
+      }
       /* 服务正常时，写操作同步到本地库，保证详情/书架/后台页面状态一致 */
       if (Fangtx_url.indexOf('/api/admin/') >= 0 && Fangtx_method !== 'GET') {
         Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_rawBody);

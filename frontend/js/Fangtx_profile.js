@@ -82,6 +82,7 @@ function Fangtx_renderRecommendations(Fangtx_dramas) {
 
 /** 未登录显示“未登录”；登录后昵称、统计全部来自真实用户接口 */
 function Fangtx_renderProfileUser(Fangtx_user) {
+  Fangtx_applyAvatar('Fangtx_avatarImg', Fangtx_user);
   const Fangtx_nickname = document.getElementById('Fangtx_nickname');
   if (Fangtx_nickname) Fangtx_nickname.textContent = Fangtx_user ? Fangtx_user.Fangtx_nickname : '未登录';
 

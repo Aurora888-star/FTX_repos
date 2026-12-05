@@ -4,6 +4,12 @@
 const Fangtx_shortParams = new URLSearchParams(location.search);
 const Fangtx_shortId = Fangtx_shortParams.get('id') || '1';
 let Fangtx_currentDrama = null;
+let Fangtx_dbShelfRows = [];
+
+/** 是否已在真实数据库书架中：按漫剧身份（书名/id + 漫剧栏目）匹配数据库行 */
+function Fangtx_dramaInDbShelf(Fangtx_drama) {
+  return Fangtx_matchShelfRows(Fangtx_dbShelfRows, Fangtx_dramaShelfPayload(Fangtx_drama)).length > 0;
+}
 
 /** 真实短剧按 id 找（本地降级与接口同源） */
 function Fangtx_findDramaById(Fangtx_id) {
@@ -12,8 +18,9 @@ function Fangtx_findDramaById(Fangtx_id) {
   }) || null;
 }
 
-/** 加入漫集时写入本地书架的完整字段，保证书架卡片 id/封面/剧名不漂移 */
+/** 加入漫集：字段同时兼容后端真实入库（小写）与本地镜像（带 Fangtx_ 前缀） */
 function Fangtx_dramaShelfPayload(Fangtx_drama) {
+  const Fangtx_progress = '更新至' + Fangtx_drama.Fangtx_episodes + '集';
   return {
     Fangtx_id: Fangtx_drama.Fangtx_id,
     Fangtx_title: Fangtx_drama.Fangtx_title,
@@ -23,19 +30,24 @@ function Fangtx_dramaShelfPayload(Fangtx_drama) {
     Fangtx_episodes: Fangtx_drama.Fangtx_episodes,
     Fangtx_shortplay_id: Fangtx_drama.Fangtx_id,
     Fangtx_status_badge: '漫剧',
-    Fangtx_progress: '更新至' + Fangtx_drama.Fangtx_episodes + '集',
+    Fangtx_progress: Fangtx_progress,
     type: '漫剧',
     badge: '漫剧',
     color: Fangtx_drama.Fangtx_cover_color,
     coverText: Fangtx_drama.Fangtx_cover_text,
     coverImage: Fangtx_drama.Fangtx_cover_image || '',
-    shortId: Fangtx_drama.Fangtx_id
+    shortId: Fangtx_drama.Fangtx_id,
+    /* 后端 Fangtx_addShelfItem 实际读取的小写字段：缺一项就会写入空标题/0 id */
+    bookId: Fangtx_drama.Fangtx_id,
+    title: Fangtx_drama.Fangtx_title,
+    progress: Fangtx_progress,
+    shortplayId: Fangtx_drama.Fangtx_id
   };
 }
 
 function Fangtx_renderShortDetail(Fangtx_drama) {
   Fangtx_currentDrama = Fangtx_drama;
-  const Fangtx_inShelf = !!Fangtx_findShelfEntry(Fangtx_drama);
+  const Fangtx_inShelf = Fangtx_dramaInDbShelf(Fangtx_drama);
   const Fangtx_container = document.getElementById('Fangtx_shortDetailBody');
   const Fangtx_tags = String(Fangtx_drama.Fangtx_tags || Fangtx_drama.Fangtx_tag || '漫剧')
     .split('|').map(function (Fangtx_item) { return Fangtx_item.trim(); }).filter(Boolean);
@@ -81,33 +93,31 @@ function Fangtx_renderShortDetail(Fangtx_drama) {
     Fangtx_showToast('正在播放「' + Fangtx_drama.Fangtx_title + '」第 1 集');
   });
 
-  /* 加入/移出漫集：本地先生效，随后尽力同步后端 */
+  /* 加入/移出漫集：写真实数据库，操作后重新读取数据库决定按钮状态 */
   const Fangtx_shelfBtn = document.getElementById('Fangtx_shelfBtn');
   Fangtx_shelfBtn.addEventListener('click', async function () {
     Fangtx_shelfBtn.disabled = true;
     const Fangtx_payload = Fangtx_dramaShelfPayload(Fangtx_drama);
-    const Fangtx_before = !!Fangtx_findShelfEntry(Fangtx_drama);
-    if (Fangtx_before) {
-      const Fangtx_entry = Fangtx_findShelfEntry(Fangtx_drama);
-      Fangtx_localShelfRemoveById(Fangtx_entry.Fangtx_id);
-      try {
-        await Fangtx_fetchData('/api/shelf/' + Fangtx_entry.Fangtx_id, { method: 'DELETE' });
-      } catch (Fangtx_error) {
-        console.warn('[Fangtx_shortdetail] 后端同步移出失败，本地已生效：', Fangtx_error);
-      }
-    } else {
-      Fangtx_localShelfAdd(Fangtx_payload);
-      try {
+    const Fangtx_existing = Fangtx_matchShelfRows(Fangtx_dbShelfRows, Fangtx_payload);
+    try {
+      if (Fangtx_existing.length) {
+        /* 按剧名/短剧 id 删除数据库里的全部匹配行，不依赖本地缓存 id */
+        await Fangtx_fetchData('/api/shelf/by-book', { method: 'DELETE', body: Fangtx_payload });
+      } else {
         await Fangtx_fetchData('/api/shelf', { method: 'POST', body: Fangtx_payload });
-      } catch (Fangtx_error) {
-        console.warn('[Fangtx_shortdetail] 后端同步加入失败，本地已生效：', Fangtx_error);
       }
+    } catch (Fangtx_error) {
+      console.warn('[Fangtx_shortdetail] 数据库书架操作失败：', Fangtx_error);
     }
-    const Fangtx_after = !!Fangtx_findShelfEntry(Fangtx_drama);
+    /* 真值只认操作后的 /api/shelf，不靠本地乐观状态决定显示 */
+    Fangtx_dbShelfRows = await Fangtx_fetchDbShelfRows() || Fangtx_dbShelfRows;
+    const Fangtx_after = Fangtx_dramaInDbShelf(Fangtx_drama);
     Fangtx_shelfBtn.textContent = Fangtx_after ? '✓ 已加入漫集' : '+ 加入漫集';
     Fangtx_shelfBtn.classList.toggle('Fangtx_inShelf', Fangtx_after);
     Fangtx_shelfBtn.disabled = false;
-    Fangtx_showToast(Fangtx_before ? '已移出漫集' : '已加入漫集');
+    Fangtx_showToast(Fangtx_existing.length
+      ? (Fangtx_after ? '移出失败，请重试' : '已移出漫集')
+      : (Fangtx_after ? '已加入漫集' : '加入失败，请重试'));
   });
 }
 
@@ -159,6 +169,8 @@ async function Fangtx_initShortDetail() {
     document.getElementById('Fangtx_episodeList').innerHTML = '';
     return;
   }
+  /* 漫集状态直接读真实数据库，确保详情按钮与书架/仪表盘一致 */
+  Fangtx_dbShelfRows = await Fangtx_fetchDbShelfRows() || [];
   Fangtx_renderShortDetail(Fangtx_drama);
   console.log('[Fangtx_shortdetail] URL 传参 id=' + Fangtx_shortId + '，详情加载成功（来源：' + Fangtx_source + '）');
 

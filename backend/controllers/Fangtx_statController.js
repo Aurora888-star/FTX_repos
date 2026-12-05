@@ -13,7 +13,8 @@ async function Fangtx_overview(Fangtx_req, Fangtx_res) {
     const Fangtx_books = await Fangtx_findBooks(null);
     const Fangtx_shortplays = await Fangtx_findShortplays(null);
     const Fangtx_users = await Fangtx_queryUsers({ page: 1, size: 1 });
-    const Fangtx_shelf = await Fangtx_findShelfItems(null);
+    const Fangtx_username = Fangtx_req.Fangtx_user && Fangtx_req.Fangtx_user.username;
+    const Fangtx_shelf = await Fangtx_findShelfItems(null, Fangtx_username);
 
     const Fangtx_tagMap = {};
     for (const Fangtx_item of Fangtx_shortplays) {
@@ -27,6 +28,7 @@ async function Fangtx_overview(Fangtx_req, Fangtx_res) {
       books: Fangtx_books.length,
       shortplays: Fangtx_shortplays.length,
       users: Fangtx_users.total,
+      /* 书架条目数 = 当前登录账号在真实书架表里的实际行数；书籍/短剧/用户仍是全站统计 */
       shelf: Fangtx_shelf.length
     };
     console.log('[Fangtx_overview] 仪表盘统计：', Fangtx_totals);

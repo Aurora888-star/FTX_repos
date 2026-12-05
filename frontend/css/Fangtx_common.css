@@ -117,6 +117,9 @@ body.Fangtx_appBody {
   padding: 6px 0;
 }
 .Fangtx_headerAction svg { width: 20px; height: 20px; }
+/* 书城搜索栏后的 AI 推荐入口：相对路径跳转 ai.html，橙色高亮与「分类」区分 */
+a.Fangtx_headerAction { text-decoration: none; }
+a.Fangtx_headerAction.Fangtx_aiEntry { color: #ffb35c; }
 
 .Fangtx_topTabs {
   display: flex;

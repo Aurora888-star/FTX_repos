@@ -4,10 +4,16 @@
 const Fangtx_params = new URLSearchParams(location.search);
 const Fangtx_bookId = Fangtx_params.get('id') || '1';
 let Fangtx_currentBook = null;
+let Fangtx_dbShelfRows = [];
+
+/** 是否已在真实数据库书架中：按书名/id 匹配数据库行 */
+function Fangtx_bookInDbShelf(Fangtx_book) {
+  return Fangtx_matchShelfRows(Fangtx_dbShelfRows, Fangtx_book).length > 0;
+}
 
 function Fangtx_renderDetail(Fangtx_book) {
   Fangtx_currentBook = Fangtx_book;
-  const Fangtx_inShelf = !!Fangtx_findShelfEntry(Fangtx_book);
+  const Fangtx_inShelf = Fangtx_bookInDbShelf(Fangtx_book);
   const Fangtx_container = document.getElementById('Fangtx_detailBody');
   const Fangtx_tags = String(Fangtx_book.Fangtx_tags || '').split('|').filter(Boolean);
   let Fangtx_tagHtml = '';
@@ -42,23 +48,26 @@ function Fangtx_renderDetail(Fangtx_book) {
   document.getElementById('Fangtx_readBtn').addEventListener('click', function () {
     Fangtx_showToast('已为你打开「' + Fangtx_book.Fangtx_title + '」第 1 章');
   });
-  /* 加入/移出书架：先改本地真实书架并立即生效，再尽力同步后端；服务未启动也能用 */
+  /* 加入/移出书架：以真实数据库为准，按书名/id 找到数据库行再操作，避免删错或重复 */
   const Fangtx_shelfBtn = document.getElementById('Fangtx_shelfBtn');
   Fangtx_shelfBtn.addEventListener('click', async function () {
     Fangtx_shelfBtn.disabled = true;
-    const Fangtx_before = !!Fangtx_findShelfEntry(Fangtx_book);
-    let Fangtx_after = Fangtx_before;
-    if (Fangtx_before) {
-      const Fangtx_entry = Fangtx_findShelfEntry(Fangtx_book);
-      /* 本地先移出，保证立即生效；随后同步后端（失败不影响本地结果） */
-      Fangtx_localShelfRemoveById(Fangtx_entry.Fangtx_id);
-      try {
-        await Fangtx_fetchData('/api/shelf/' + Fangtx_entry.Fangtx_id, { method: 'DELETE' });
-      } catch (Fangtx_error) {
-        console.warn('[Fangtx_detail] 后端同步移出失败，本地已生效：', Fangtx_error);
+    const Fangtx_existing = Fangtx_matchShelfRows(Fangtx_dbShelfRows, Fangtx_book);
+    let Fangtx_after = Fangtx_existing.length > 0;
+    if (Fangtx_after) {
+      /* 删除真实数据库里该书的全部重复行，用每个数据库行自己的 id */
+      for (const Fangtx_row of Fangtx_existing) {
+        try {
+          await Fangtx_fetchData('/api/shelf/' + Fangtx_row.Fangtx_id, { method: 'DELETE' });
+        } catch (Fangtx_error) {
+          console.warn('[Fangtx_detail] 后端移出失败：', Fangtx_error);
+        }
       }
-      Fangtx_after = !!Fangtx_findShelfEntry(Fangtx_book);
-      Fangtx_showToast(Fangtx_after ? '移出失败，请重试' : '已移出书架');
+      Fangtx_dbShelfRows = Fangtx_dbShelfRows.filter(function (Fangtx_row) {
+        return Fangtx_existing.indexOf(Fangtx_row) < 0;
+      });
+      Fangtx_after = false;
+      Fangtx_showToast('已移出书架');
     } else {
       const Fangtx_payload = {
         Fangtx_id: Fangtx_book.Fangtx_id,
@@ -77,14 +86,13 @@ function Fangtx_renderDetail(Fangtx_book) {
         coverText: Fangtx_book.Fangtx_cover_text,
         coverImage: Fangtx_book.Fangtx_cover_image
       };
-      /* 本地先加入，保证立即生效；随后同步后端（失败不影响本地结果） */
-      Fangtx_localShelfAdd(Fangtx_payload);
       try {
-        await Fangtx_fetchData('/api/shelf', { method: 'POST', body: Fangtx_payload });
+        const Fangtx_added = await Fangtx_fetchData('/api/shelf', { method: 'POST', body: Fangtx_payload });
+        if (Fangtx_added && Fangtx_added.item) Fangtx_dbShelfRows.push(Fangtx_added.item);
+        Fangtx_after = true;
       } catch (Fangtx_error) {
-        console.warn('[Fangtx_detail] 后端同步加入失败，本地已生效：', Fangtx_error);
+        console.warn('[Fangtx_detail] 后端加入失败：', Fangtx_error);
       }
-      Fangtx_after = !!Fangtx_findShelfEntry(Fangtx_book);
       Fangtx_showToast(Fangtx_after ? '已加入书架' : '加入失败，请重试');
     }
     Fangtx_shelfBtn.textContent = Fangtx_after ? '✓ 已加入书架' : '+ 加入书架';
@@ -124,6 +132,8 @@ async function Fangtx_initDetail() {
     document.getElementById('Fangtx_detailBody').innerHTML = '<div class="Fangtx_empty">未找到该书籍，请返回书单重新选择</div>';
     return;
   }
+  /* 书架状态直接读真实数据库，确保详情按钮与书架/仪表盘一致 */
+  Fangtx_dbShelfRows = await Fangtx_fetchDbShelfRows() || [];
   Fangtx_renderDetail(Fangtx_book);
   console.log('[Fangtx_detail] URL 传参 id=' + Fangtx_bookId + '，详情加载成功（来源：' + Fangtx_source + '）');
 

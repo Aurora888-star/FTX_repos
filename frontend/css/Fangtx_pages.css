@@ -289,6 +289,12 @@ a.Fangtx_recoCard { display: block; color: inherit; text-decoration: none; }
 .Fangtx_detailSection { margin-top: 18px; padding: 14px; border-radius: 14px; background: var(--Fangtx-surface); border: 1px solid var(--Fangtx-line); }
 .Fangtx_detailSection h3 { margin: 0 0 10px; font-size: 14px; }
 .Fangtx_detailSection p { margin: 0; font-size: 12px; line-height: 1.8; color: #c3c3cb; }
+.Fangtx_logoutMainBtn { display: block; width: 100%; margin-top: 14px; padding: 11px; border-radius: 22px; border: 1px solid #6b3333; background: #33201f; color: #ff9d92; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; transition: background 0.18s ease; }
+.Fangtx_logoutMainBtn:hover { background: #442724; }
+/* 修改密码：与退出登录同宽，弱化的次级按钮避免误触 */
+.Fangtx_changePwdBtn { display: block; width: 100%; margin-top: 14px; padding: 11px; border-radius: 22px; border: 1px solid var(--Fangtx-line); background: #2c2c34; color: #ededf2; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; transition: background 0.18s ease; }
+.Fangtx_changePwdBtn:hover { background: #36363f; }
+.Fangtx_changePwdBtn:disabled { opacity: 0.65; cursor: wait; }
 .Fangtx_chapterList { display: grid; gap: 8px; }
 .Fangtx_chapterItem { display: flex; justify-content: space-between; padding: 9px 10px; border-radius: 8px; background: #25252b; font-size: 11px; color: #c8c8d0; }
 /* 漫剧选集：整行可点，交互与书籍目录一致 */
@@ -371,6 +377,14 @@ button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 .Fangtx_adminRowInfo { min-width: 0; flex: 1; }
 .Fangtx_adminThumb { width: 44px; height: 60px; flex: 0 0 auto; border-radius: 5px; }
 .Fangtx_adminThumb .Fangtx_coverText { font-size: 8px; padding: 3px; letter-spacing: 0; }
+/* 用户管理头像缩略图 */
+.Fangtx_adminAvatar { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; overflow: hidden; border: 1px solid var(--Fangtx-line); background: #2c2c34; }
+.Fangtx_adminAvatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 编辑弹窗头像选择：预览 + 下拉 + 本地上传 */
+.Fangtx_avatarField { display: flex; gap: 12px; align-items: center; }
+.Fangtx_avatarPreview { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 2px solid rgba(255,255,255,.18); background: #2c2c34; }
+.Fangtx_avatarFieldControls { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.Fangtx_avatarHint { font-size: 10px; color: var(--Fangtx-muted); line-height: 1.4; }
 .Fangtx_adminRow strong { display: block; font-size: 13px; margin-bottom: 5px; line-height: 1.4; }
 .Fangtx_adminRow p { margin: 3px 0; font-size: 10px; color: var(--Fangtx-muted); line-height: 1.5; }
 .Fangtx_adminActions { display: flex; gap: 8px; margin-top: 9px; }
@@ -422,3 +436,56 @@ button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 .Fangtx_infoRow:last-child { border-bottom: none; }
 .Fangtx_infoRow span { color: var(--Fangtx-muted); flex: 0 0 auto; }
 .Fangtx_infoRow b { color: #f1f1f5; font-weight: 600; text-align: right; word-break: break-all; }
+
+/* ============ AI 推荐 → AI 聊天入口 ============ */
+.Fangtx_aiChatEntry {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+  padding: 10px 16px; border-radius: 22px; text-decoration: none;
+  background: linear-gradient(90deg, #8b5cf6, #6d3fd6); color: #fff;
+  font-size: 12px; font-weight: 700;
+}
+.Fangtx_aiChatEntry:hover { filter: brightness(1.12); }
+
+/* ============ AI 聊天页 ============ */
+.Fangtx_chatMain { padding-bottom: 10px; }
+.Fangtx_chatIntro {
+  display: flex; flex-direction: column; gap: 5px; margin: 10px 0 16px; padding: 12px 14px;
+  border-radius: 12px; background: rgba(150, 110, 220, 0.1);
+  border: 1px solid rgba(150, 110, 220, 0.2);
+}
+.Fangtx_chatIntro strong { font-size: 12px; color: #d8c9f5; }
+.Fangtx_chatIntro span { font-size: 10px; line-height: 1.6; color: #a79bbd; }
+.Fangtx_chatBubble { margin: 10px 0; max-width: 86%; }
+.Fangtx_chatBubble.Fangtx_mine { margin-left: auto; }
+.Fangtx_chatBubble.Fangtx_ai { margin-right: auto; }
+.Fangtx_chatRole { margin: 0 0 4px 4px; font-size: 10px; color: #9b9ba6; }
+.Fangtx_chatBubble.Fangtx_mine .Fangtx_chatRole { text-align: right; margin-right: 4px; }
+.Fangtx_chatText {
+  padding: 10px 12px; border-radius: 14px; font-size: 12px;
+  line-height: 1.7; word-break: break-word;
+}
+.Fangtx_chatBubble.Fangtx_mine .Fangtx_chatText {
+  background: #ff6a4d; color: #fff; border-bottom-right-radius: 4px;
+}
+.Fangtx_chatBubble.Fangtx_ai .Fangtx_chatText {
+  background: #2c2c34; color: #ededf2; border: 1px solid var(--Fangtx-line); border-bottom-left-radius: 4px;
+}
+.Fangtx_chatThinking, .Fangtx_chatError { margin: 10px 0; font-size: 11px; color: #a79bbd; }
+.Fangtx_chatError { color: #ff8b7d; }
+.Fangtx_chatComposer {
+  flex: 0 0 auto; display: flex; align-items: flex-end; gap: 8px;
+  padding: 10px 16px; border-top: 1px solid var(--Fangtx-line); background: var(--Fangtx-surface);
+}
+.Fangtx_chatComposer textarea {
+  flex: 1; min-width: 0; max-height: 96px; padding: 9px 12px; border-radius: 14px;
+  border: 1px solid var(--Fangtx-line); background: #26262c; color: var(--Fangtx-text);
+  font-size: 12px; font-family: inherit; line-height: 1.5; resize: none; outline: none;
+}
+.Fangtx_chatComposer textarea::placeholder { color: #8d8d97; }
+.Fangtx_chatSendBtn {
+  flex: 0 0 64px; padding: 10px 0; border-radius: 14px; border: none;
+  background: linear-gradient(90deg, #8b5cf6, #6d3fd6); color: #fff;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.Fangtx_chatSendBtn:disabled { opacity: 0.6; cursor: wait; }
+.Fangtx_chatClear { font-size: 12px; width: auto; padding: 0 8px; }

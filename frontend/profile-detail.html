@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>我的资料 - 番茄读书</title>
-  <link rel="stylesheet" href="css/Fangtx_common.css?v=202612051720">
-  <link rel="stylesheet" href="css/Fangtx_pages.css?v=202612051720">
+  <link rel="stylesheet" href="css/Fangtx_common.css?v=202612051941">
+  <link rel="stylesheet" href="css/Fangtx_pages.css?v=202612051941">
 </head>
 <body class="Fangtx_appBody">
   <div class="Fangtx_phone">
@@ -25,7 +25,7 @@
 
     <main class="Fangtx_main" id="Fangtx_main">
       <div class="Fangtx_profileDetailHero">
-        <div class="Fangtx_avatar Fangtx_detailAvatar"><img src="images/tx.png" alt="用户头像"></div>
+        <div class="Fangtx_avatar Fangtx_detailAvatar"><img id="Fangtx_detailAvatarImg" src="images/Fangtx_avatar_guest.svg" alt="用户头像"></div>
         <div>
           <div class="Fangtx_profileName" id="Fangtx_detailNickname">未登录</div>
           <div class="Fangtx_muted" style="font-size:11px;margin-top:4px">ID：24001010733</div>
@@ -55,14 +55,45 @@
           <div class="Fangtx_infoRow"><span>登录状态</span><b id="Fangtx_infoLogin">未登录</b></div>
           <div class="Fangtx_infoRow"><span>注册时间</span><b id="Fangtx_infoTime">登录后可见</b></div>
         </div>
+        <button class="Fangtx_changePwdBtn" id="Fangtx_changePwdBtn" type="button" style="display:none">修改密码</button>
+        <button class="Fangtx_logoutMainBtn" id="Fangtx_logoutBtn" type="button" style="display:none">退出登录</button>
       </section>
     </main>
 
     <footer class="Fangtx_footer">番茄读书 · 我的资料 · <a href="profile.html">返回我的</a> · <a href="about.html">关于</a></footer>
     <nav class="Fangtx_bottomNav" id="Fangtx_nav"></nav>
+
+    <!-- 修改密码弹窗：直接写真实数据库，不走本地降级 -->
+    <div class="Fangtx_modalMask" id="Fangtx_pwdModalMask">
+      <div class="Fangtx_modal">
+        <div class="Fangtx_modalHead">
+          <h3>修改密码</h3>
+          <button class="Fangtx_iconBtn" id="Fangtx_pwdModalClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="Fangtx_modalBody">
+          <div class="Fangtx_field">
+            <label for="Fangtx_pwdCurrent">原密码</label>
+            <input class="Fangtx_input" id="Fangtx_pwdCurrent" type="password" placeholder="请输入当前登录密码" autocomplete="current-password">
+          </div>
+          <div class="Fangtx_field">
+            <label for="Fangtx_pwdNew">新密码</label>
+            <input class="Fangtx_input" id="Fangtx_pwdNew" type="password" placeholder="6-20位，请输入新密码" autocomplete="new-password">
+          </div>
+          <div class="Fangtx_field">
+            <label for="Fangtx_pwdConfirm">确认新密码</label>
+            <input class="Fangtx_input" id="Fangtx_pwdConfirm" type="password" placeholder="请再次输入新密码" autocomplete="new-password">
+          </div>
+          <div class="Fangtx_formError" id="Fangtx_pwdError"></div>
+        </div>
+        <div class="Fangtx_modalFoot">
+          <button class="Fangtx_ghostBtn" id="Fangtx_pwdCancel" type="button">取消</button>
+          <button class="Fangtx_primaryBtn" id="Fangtx_pwdSave" type="button">确认修改</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <script src="js/Fangtx_common.js?v=202612051720"></script>
-  <script src="js/Fangtx_profileDetail.js?v=202612051720"></script>
+  <script src="js/Fangtx_common.js?v=202612051941"></script>
+  <script src="js/Fangtx_profileDetail.js?v=202612051941"></script>
 </body>
 </html>

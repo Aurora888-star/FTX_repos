@@ -80,6 +80,7 @@ INSERT INTO Fangtx_shortplays (Fangtx_title, Fangtx_episodes, Fangtx_heat, Fangt
 DROP TABLE IF EXISTS Fangtx_shelf_items;
 CREATE TABLE Fangtx_shelf_items (
   Fangtx_id INT NOT NULL AUTO_INCREMENT,
+  Fangtx_username VARCHAR(50) NOT NULL DEFAULT '' COMMENT '所属登录账号（书架按账号隔离）',
   Fangtx_book_id INT NOT NULL DEFAULT 0 COMMENT '关联书籍或短剧ID',
   Fangtx_title VARCHAR(100) NOT NULL COMMENT '书架条目名称',
   Fangtx_type VARCHAR(20) NOT NULL DEFAULT '阅读' COMMENT '类型：阅读/漫剧/出版',
@@ -88,28 +89,26 @@ CREATE TABLE Fangtx_shelf_items (
   Fangtx_cover_color VARCHAR(20) NOT NULL DEFAULT '#b52b25' COMMENT '封面主色',
   Fangtx_cover_text VARCHAR(30) NOT NULL DEFAULT '' COMMENT '封面短标题',
   Fangtx_update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (Fangtx_id)
+  PRIMARY KEY (Fangtx_id),
+  KEY Fangtx_idx_shelf_username (Fangtx_username, Fangtx_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO Fangtx_shelf_items (Fangtx_id, Fangtx_book_id, Fangtx_title, Fangtx_type, Fangtx_progress, Fangtx_status_badge, Fangtx_cover_color, Fangtx_cover_text) VALUES
-(1, 1, '十日终焉', '阅读', '1章/1496章', '完结', '#8e1b1b', '十日终焉'),
-(2, 2, '我不是戏神', '阅读', '1章/1928章', '完结', '#b7332e', '我不是戏神'),
-(3, 3, '漫剧合集', '漫剧', '共6部', '漫剧', '#2f3a4a', '漫剧合集'),
-(4, 3, '我以香火弑神', '阅读', '已读完', '完结', '#a8791f', '香火弑神'),
-(5, 4, '罪名不朽', '阅读', '88章未读', '更新', '#1f4f6d', '罪名不朽'),
-(7, 7, '我说不出口的，都是假话', '漫剧', '更新至32集', '爆款', '#3d4a5c', '都是假话'),
-(8, 8, '规则怪谈除这七本神作', '漫剧', '更新至18集', '爆款', '#6b1f1f', '怪谈七本'),
-(10, 18, '请活到天明时分', '阅读', '69章/375章', '更新', '#3a3f5c', '活到天明'),
-(11, 19, '如果森林有童话', '出版', '已读完', '完结', '#3f5c46', '森林童话'),
-(12, 20, '全球躲猫猫，到底谁才是诡异啊', '阅读', '105章未读', '更新', '#4a3a5c', '躲猫猫'),
-(13, 21, '皮嫁骨！三世镜！天拜我！烂肉佛', '阅读', '34章未读', '更新', '#5c2f3b', '皮嫁骨'),
-(14, 9, '荒原狼', '出版', '未读', '出版', '#4b3c6b', '荒原狼'),
-(15, 10, '克林索尔的最后夏天', '出版', '未读', '出版', '#6b4a2f', '最后夏天'),
-(16, 14, '窄门', '出版', '未读', '出版', '#3b4a6b', '窄门'),
-(17, 15, '天蓝色的彼岸', '出版', '未读', '出版', '#4a6b7a', '天蓝色的彼岸'),
-(18, 17, '百年孤独', '出版', '未读', '出版', '#6b5a2f', '百年孤独'),
-(19, 1, '根本没有这种副本', '漫剧', '更新至166集', '爆款', '#4a3b34', '根本没有这种副本'),
-(20, 2, '阴差上岸：鬼公交带我学成KPI', '漫剧', '更新至120集', '漫剧', '#1f3d35', '阴差上岸');
+-- 与真实 MySQL 书架保持一致：以下初始条目全部归 FTX；其他账号初始书架为空
+INSERT INTO Fangtx_shelf_items (Fangtx_id, Fangtx_username, Fangtx_book_id, Fangtx_title, Fangtx_type, Fangtx_progress, Fangtx_status_badge, Fangtx_cover_color, Fangtx_cover_text) VALUES
+(4, 'FTX', 3, '我以香火弑神', '阅读', '已读完', '完结', '#a8791f', '香火弑神'),
+(5, 'FTX', 4, '罪名不朽', '阅读', '88章未读', '更新', '#1f4f6d', '罪名不朽'),
+(8, 'FTX', 5, '规则怪谈', '漫剧', '更新至88集', '爆款', '#6b1f1f', '怪谈七本神作'),
+(10, 'FTX', 18, '请活到天明时分', '阅读', '69章/375章', '更新', '#3a3f5c', '活到天明'),
+(11, 'FTX', 19, '如果森林有童话', '出版', '已读完', '完结', '#3f5c46', '森林童话'),
+(13, 'FTX', 21, '皮嫁骨！三世镜！天拜我！烂肉佛', '阅读', '34章未读', '更新', '#5c2f3b', '皮嫁骨'),
+(18, 'FTX', 17, '百年孤独', '出版', '未读', '出版', '#6b5a2f', '百年孤独'),
+(19, 'FTX', 1, '根本没有这种副本', '漫剧', '更新至166集', '爆款', '#4a3b34', '根本没有这种副本'),
+(20, 'FTX', 2, '阴差上岸：鬼公交带我学成KPI', '漫剧', '更新至120集', '漫剧', '#1f3d35', '阴差上岸'),
+(22, 'FTX', 2, '我不是戏神', '阅读', '1章/1928章', '完结', '#b7332e', '我不是戏神'),
+(27, 'FTX', 1, '十日终焉', '阅读', '1章/1496章', '完结', '#8e1b1b', '十日终焉'),
+(36, 'FTX', 11, '无限：在暗黑童话里艰难求生', '阅读', '1章/1120章', '更新', '#2f4a3b', '暗黑童话'),
+(44, 'FTX', 20, '全球躲猫猫，到底谁才是诡异啊', '阅读', '105章未读', '更新', '#4a3a5c', '躲猫猫'),
+(45, 'FTX', 10, '克林索尔的最后夏天', '出版', '未读', '出版', '#6b4a2f', '最后夏天');
 
 -- 4. 用户表（含登录账号、scrypt 加密密码与角色，测试密码统一为 123456）
 DROP TABLE IF EXISTS Fangtx_users;
@@ -120,6 +119,7 @@ CREATE TABLE Fangtx_users (
   Fangtx_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：user普通用户/admin管理员',
   Fangtx_nickname VARCHAR(60) NOT NULL COMMENT '昵称',
   Fangtx_avatar_color VARCHAR(20) NOT NULL DEFAULT '#4a90d9' COMMENT '头像底色',
+  Fangtx_avatar VARCHAR(255) NOT NULL DEFAULT '' COMMENT '头像图片路径(images/...)，空值用默认头像',
   Fangtx_following INT NOT NULL DEFAULT 0 COMMENT '关注数',
   Fangtx_fans INT NOT NULL DEFAULT 0 COMMENT '粉丝数',
   Fangtx_likes INT NOT NULL DEFAULT 0 COMMENT '获赞数',
@@ -133,13 +133,13 @@ CREATE TABLE Fangtx_users (
   UNIQUE KEY Fangtx_uk_username (Fangtx_username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_following, Fangtx_fans, Fangtx_likes, Fangtx_rescue, Fangtx_gold, Fangtx_balance, Fangtx_email, Fangtx_phone) VALUES
-('fangtx', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'admin', '番茄书友', '#4a90d9', 1, 0, 0, 0, 0, 1.69, 'fangtx@example.com', '13800000001'),
-('nightreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '夜读人', '#d94a4a', 28, 156, 892, 12, 340, 25.60, 'night@example.com', '13800000002'),
-('tomato', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '一只番茄', '#e67e22', 12, 43, 210, 5, 120, 8.80, 'tomato@example.com', '13800000003'),
-('booksea', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '书海拾贝', '#2ecc71', 56, 302, 1580, 31, 890, 66.30, 'booksea@example.com', '13800000004'),
-('dramafan', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '追剧小分队', '#9b59b6', 9, 88, 430, 7, 210, 15.20, 'drama@example.com', '13800000005'),
-('slacker', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '摸鱼看小说', '#3498db', 3, 21, 96, 2, 55, 3.40, 'slacker@example.com', '13800000006'),
-('midnight', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '深夜书房', '#1abc9c', 41, 190, 1102, 24, 620, 48.90, 'midnight@example.com', '13800000007'),
-('crazyreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '阅读狂魔', '#e74c3c', 77, 512, 2650, 43, 1500, 128.00, 'crazy@example.com', '13800000008'),
-('FTX', 'scrypt$fangtx2026$7a58e8355205683d654c9bc82ae0338ed1218dd441a2460d7ed59fc0d30b588702b05c9c06510dc0a91b6b46b04ba8af80b53a0670b990b1247e0b9e6eaf7f26', 'user', '咩咩', '#4a90d9', 12, 34, 56, 7, 88, 6.66, 'fangtianxiao@neu.com', '19741106845');
+INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_avatar, Fangtx_following, Fangtx_fans, Fangtx_likes, Fangtx_rescue, Fangtx_gold, Fangtx_balance, Fangtx_email, Fangtx_phone) VALUES
+('fangtx', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'admin', '番茄书友', '#4a90d9', '', 1, 0, 0, 0, 0, 1.69, 'fangtx@example.com', '13800000001'),
+('nightreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '夜读人', '#d94a4a', '', 28, 156, 892, 12, 340, 25.60, 'night@example.com', '13800000002'),
+('tomato', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '一只番茄', '#e67e22', '', 12, 43, 210, 5, 120, 8.80, 'tomato@example.com', '13800000003'),
+('booksea', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '书海拾贝', '#2ecc71', '', 56, 302, 1580, 31, 890, 66.30, 'booksea@example.com', '13800000004'),
+('dramafan', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '追剧小分队', '#9b59b6', '', 9, 88, 430, 7, 210, 15.20, 'drama@example.com', '13800000005'),
+('slacker', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '摸鱼看小说', '#3498db', '', 3, 21, 96, 2, 55, 3.40, 'slacker@example.com', '13800000006'),
+('midnight', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '深夜书房', '#1abc9c', '', 41, 190, 1102, 24, 620, 48.90, 'midnight@example.com', '13800000007'),
+('crazyreader', 'scrypt$fangtx2026$a79c3ff9902ecac66c1459d0f16c2e5dcfb6abca1c8f65ee0a730c2cb6827201af7045001ab2a4b3731c09c2421ada32e31b6383e1b7570ce409f00f4d9c4da1', 'user', '阅读狂魔', '#e74c3c', '', 77, 512, 2650, 43, 1500, 128.00, 'crazy@example.com', '13800000008'),
+('FTX', 'scrypt$fangtx2026$7a58e8355205683d654c9bc82ae0338ed1218dd441a2460d7ed59fc0d30b588702b05c9c06510dc0a91b6b46b04ba8af80b53a0670b990b1247e0b9e6eaf7f26', 'user', '咩咩', '#4a90d9', 'images/tx.png', 12, 34, 56, 7, 88, 6.66, 'fangtianxiao@neu.com', '19741106845');

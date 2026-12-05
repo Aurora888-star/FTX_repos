@@ -9,8 +9,9 @@ const Fangtx_app = Fangtx_express();
 const Fangtx_port = 8733;
 
 Fangtx_app.use(Fangtx_cors());
-Fangtx_app.use(Fangtx_express.json());
-Fangtx_app.use(Fangtx_express.urlencoded({ extended: true }));
+/* 图片以 base64 提交时体积较大，放开默认 100KB 限制，避免 PayloadTooLargeError */
+Fangtx_app.use(Fangtx_express.json({ limit: '8mb' }));
+Fangtx_app.use(Fangtx_express.urlencoded({ extended: true, limit: '8mb' }));
 
 Fangtx_app.use(Fangtx_express.static(Fangtx_path.join(__dirname, '..', 'frontend')));
 Fangtx_app.use('/api', require('./routes/Fangtx_index'));

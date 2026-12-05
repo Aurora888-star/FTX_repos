@@ -9,6 +9,20 @@ let Fangtx_currentRows = [];
 /** 封面图片实时从后端读取 frontend/images 目录；服务不可用时用本地缓存 */
 let Fangtx_coverOptions = [{ file: '', label: '不设封面（渐变占位）' }];
 
+/** 头像候选：只取内置头像 + images 目录图片，头像只能从下拉列表里选 */
+let Fangtx_avatarOptions = [{ file: '', label: '默认头像（系统内置）' }];
+
+/** 每次打开用户编辑弹窗前刷新头像列表；当前值不在候选里也保留，避免静默丢头像 */
+async function Fangtx_refreshAvatarOptions(Fangtx_currentValue) {
+  const Fangtx_data = await Fangtx_fetchData('/api/admin/avatars?t=' + Date.now());
+  const Fangtx_images = Fangtx_data && Array.isArray(Fangtx_data.images) ? Fangtx_data.images : [];
+  Fangtx_avatarOptions = [{ file: '', label: '默认头像（系统内置）' }].concat(Fangtx_images);
+  if (Fangtx_currentValue && !Fangtx_avatarOptions.some(function (Fangtx_item) { return Fangtx_item.file === Fangtx_currentValue; })) {
+    Fangtx_avatarOptions.push({ file: Fangtx_currentValue, label: Fangtx_currentValue.replace(/^images\//, '') + '（当前头像）' });
+  }
+  return Fangtx_avatarOptions;
+}
+
 /** 每次打开编辑/新增弹窗前刷新封面列表，新放进 images 目录的图片会自动出现 */
 async function Fangtx_refreshCoverOptions(Fangtx_currentValue) {
   const Fangtx_data = await Fangtx_fetchData('/api/admin/images?t=' + Date.now());
@@ -85,6 +99,7 @@ const Fangtx_entityConfig = {
       { key: 'Fangtx_role', label: '角色（user/admin）' },
       { key: 'Fangtx_nickname', label: '昵称' },
       { key: 'Fangtx_avatar_color', label: '头像底色' },
+      { key: 'Fangtx_avatar', label: '头像（从列表选择）', type: 'avatar' },
       { key: 'Fangtx_following', label: '关注数', type: 'number' },
       { key: 'Fangtx_fans', label: '粉丝数', type: 'number' },
       { key: 'Fangtx_likes', label: '获赞数', type: 'number' },
@@ -97,20 +112,34 @@ const Fangtx_entityConfig = {
   }
 };
 
-/** 未登录直接拦截，跳转登录页并携带返回地址 */
-function Fangtx_checkAuth() {
+/** 未登录/非管理员直接拦截；顶栏昵称来自 /api/user/me 的真实账号数据 */
+async function Fangtx_checkAuth() {
   if (!Fangtx_isLogin()) {
-    document.getElementById('Fangtx_authBlock').style.display = 'block';
-    document.getElementById('Fangtx_adminBody').style.display = 'none';
-    Fangtx_showToast('请先登录后再访问后台');
-    setTimeout(function () {
-      location.href = 'login.html?returnUrl=' + encodeURIComponent(location.href);
-    }, 1000);
+    Fangtx_blockAdmin('请先登录后再访问后台', 'login.html?returnUrl=' + encodeURIComponent(location.href));
     return false;
   }
-  /* 后台顶栏统一显示角色，不展示个人昵称，避免暴露登录账号 */
-  document.getElementById('Fangtx_adminUser').textContent = '管理员';
+  /* 从真实数据库读取当前账号资料：角色必须是 admin 才允许进入后台 */
+  const Fangtx_data = await Fangtx_fetchData('/api/user/me');
+  const Fangtx_user = Fangtx_data && Fangtx_data.user ? Fangtx_data.user : Fangtx_getUser();
+  if (!Fangtx_user || Fangtx_user.Fangtx_role !== 'admin') {
+    Fangtx_blockAdmin('只有管理员账号才能访问后台', 'index.html');
+    return false;
+  }
+  try { localStorage.setItem('Fangtx_user', JSON.stringify(Fangtx_user)); } catch (Fangtx_error) { console.warn(Fangtx_error); }
+  /* 顶栏显示"管理员" + 真实昵称，例如：管理员咩咩 */
+  const Fangtx_nickname = Fangtx_user.Fangtx_nickname || Fangtx_user.Fangtx_username || '';
+  document.getElementById('Fangtx_adminUser').textContent = '管理员' + Fangtx_nickname;
   return true;
+}
+
+/** 拦截后台访问：显示提示、隐藏内容、定时跳转 */
+function Fangtx_blockAdmin(Fangtx_message, Fangtx_target) {
+  const Fangtx_block = document.getElementById('Fangtx_authBlock');
+  Fangtx_block.style.display = 'block';
+  Fangtx_block.innerHTML = '<div class="Fangtx_empty">' + Fangtx_message + '，正在跳转…</div>';
+  document.getElementById('Fangtx_adminBody').style.display = 'none';
+  Fangtx_showToast(Fangtx_message);
+  setTimeout(function () { location.href = Fangtx_target; }, 1200);
 }
 
 /** 原生 SVG 柱状图：数据全部来自统计接口 */
@@ -185,12 +214,17 @@ function Fangtx_renderAdminRows(Fangtx_result) {
       } else if (Fangtx_entity === 'books') {
         Fangtx_thumbHtml = '<div class="Fangtx_cover Fangtx_adminThumb' + Fangtx_coverClass(Fangtx_row.Fangtx_id, Fangtx_row.Fangtx_cover_image) + '" style="' + Fangtx_coverStyle(Fangtx_row.Fangtx_id, Fangtx_row.Fangtx_cover_color, Fangtx_row.Fangtx_cover_image) + '">'
           + '<span class="Fangtx_coverText">' + Fangtx_escapeHtml(Fangtx_row.Fangtx_cover_text || Fangtx_title) + '</span></div>';
+      } else if (Fangtx_entity === 'users') {
+        /* 用户列表显示对应账号的真实头像，未设置时由 Fangtx_avatarSrc 回退到默认头像 */
+        Fangtx_thumbHtml = '<div class="Fangtx_adminAvatar"><img src="' + Fangtx_escapeHtml(Fangtx_avatarSrc(Fangtx_row)) + '" alt="头像"></div>';
       }
-      const Fangtx_coverLabel = Fangtx_row.Fangtx_cover_image ? Fangtx_row.Fangtx_cover_image : '渐变占位';
+      const Fangtx_coverLabel = Fangtx_entity === 'users'
+        ? (Fangtx_avatarSrc(Fangtx_row).replace(/^images\//, ''))
+        : (Fangtx_row.Fangtx_cover_image ? Fangtx_row.Fangtx_cover_image : '渐变占位');
       Fangtx_html += '<div class="Fangtx_adminRow">'
         + '<div class="Fangtx_adminRowMain">' + Fangtx_thumbHtml
         + '<div class="Fangtx_adminRowInfo"><strong>#' + Fangtx_row.Fangtx_id + ' ' + Fangtx_escapeHtml(Fangtx_title) + '</strong>'
-        + '<p>封面：' + Fangtx_escapeHtml(Fangtx_coverLabel) + '</p>'
+        + '<p>' + (Fangtx_entity === 'users' ? '头像' : '封面') + '：' + Fangtx_escapeHtml(Fangtx_coverLabel) + '</p>'
         + '<p>' + Fangtx_summary.map(function (item) { return Fangtx_escapeHtml(item); }).join(' · ') + '</p>'
         + '</div></div>'
         + '<div class="Fangtx_adminActions">'
@@ -226,10 +260,12 @@ async function Fangtx_openModal(Fangtx_rowId) {
   const Fangtx_config = Fangtx_entityConfig[Fangtx_entity];
   const Fangtx_row = Fangtx_editingId ? Fangtx_currentRows.find(function (item) { return String(item.Fangtx_id) === String(Fangtx_editingId); }) : null;
   const Fangtx_currentCover = Fangtx_row ? (Fangtx_row.Fangtx_cover_image || '') : '';
+  const Fangtx_currentAvatar = Fangtx_row ? (Fangtx_row.Fangtx_avatar || '') : '';
   const Fangtx_tagPool = Fangtx_row
     ? Fangtx_tagOptionsForDisplay(Fangtx_row.Fangtx_tags, Fangtx_row.Fangtx_tag)
     : Fangtx_shortplayTagOptions.slice();
   await Fangtx_refreshCoverOptions(Fangtx_currentCover);
+  if (Fangtx_entity === 'users') await Fangtx_refreshAvatarOptions(Fangtx_currentAvatar);
   document.getElementById('Fangtx_modalTitle').textContent = (Fangtx_editingId ? '编辑' : '新增') + Fangtx_config.label;
 
   let Fangtx_html = '<div class="Fangtx_formError" id="Fangtx_formError"></div>';
@@ -274,6 +310,18 @@ async function Fangtx_openModal(Fangtx_rowId) {
         Fangtx_html += '<option value="' + Fangtx_cover.file + '"' + (String(Fangtx_value) === Fangtx_cover.file ? ' selected' : '') + '>' + Fangtx_escapeHtml(Fangtx_cover.label) + '</option>';
       }
       Fangtx_html += '</select>';
+    } else if (Fangtx_field.type === 'avatar') {
+      /* 头像：左侧预览 + 下拉选择（仅列表内图片，本地选择图片入口已移除） */
+      Fangtx_html += '<div class="Fangtx_avatarField">'
+        + '<img class="Fangtx_avatarPreview" id="Fangtx_avatarPreview" src="' + Fangtx_escapeHtml(Fangtx_avatarSrc({ Fangtx_username: Fangtx_row ? Fangtx_row.Fangtx_username : '', Fangtx_avatar: Fangtx_value })) + '" alt="头像预览">'
+        + '<div class="Fangtx_avatarFieldControls">'
+        + '<select class="Fangtx_input" data-key="' + Fangtx_field.key + '" id="Fangtx_avatarSelect">';
+      for (const Fangtx_avatar of Fangtx_avatarOptions) {
+        Fangtx_html += '<option value="' + Fangtx_escapeHtml(Fangtx_avatar.file) + '"' + (String(Fangtx_value) === Fangtx_avatar.file ? ' selected' : '') + '>' + Fangtx_escapeHtml(Fangtx_avatar.label) + '</option>';
+      }
+      Fangtx_html += '</select>'
+        + '<small class="Fangtx_avatarHint">头像从上方列表选择；未设置时用系统默认头像</small>'
+        + '</div></div>';
     } else {
       const Fangtx_readOnly = Fangtx_field.readOnly ? ' readonly style="opacity:.6"' : '';
       Fangtx_html += '<input class="Fangtx_input" data-key="' + Fangtx_field.key + '" type="' + (Fangtx_field.type === 'number' ? 'number' : 'text') + '" value="' + Fangtx_escapeHtml(Fangtx_value) + '" placeholder="' + Fangtx_escapeHtml(Fangtx_field.placeholder || Fangtx_field.label) + '"' + Fangtx_readOnly + '>';
@@ -281,6 +329,18 @@ async function Fangtx_openModal(Fangtx_rowId) {
     Fangtx_html += '</div>';
   }
   document.getElementById('Fangtx_modalFields').innerHTML = Fangtx_html;
+  if (Fangtx_entity === 'users') {
+    const Fangtx_avatarPreview = document.getElementById('Fangtx_avatarPreview');
+    const Fangtx_avatarSelect = document.getElementById('Fangtx_avatarSelect');
+    if (Fangtx_avatarPreview && Fangtx_avatarSelect) {
+      Fangtx_avatarSelect.addEventListener('change', function () {
+        Fangtx_avatarPreview.src = Fangtx_avatarSrc({
+          Fangtx_username: Fangtx_row ? Fangtx_row.Fangtx_username : '',
+          Fangtx_avatar: Fangtx_avatarSelect.value
+        });
+      });
+    }
+  }
   if (Fangtx_entity === 'shortplays') {
     const Fangtx_checks = document.querySelectorAll('#Fangtx_modalFields [data-tag-checkbox]');
     const Fangtx_hidden = document.querySelector('#Fangtx_modalFields [data-key="Fangtx_tags"]');
@@ -378,7 +438,7 @@ function Fangtx_refreshAdminData() {
   else Fangtx_loadEntity();
 }
 
-function Fangtx_initAdmin() {
+async function Fangtx_initAdmin() {
   Fangtx_renderNav('');
   Fangtx_initBackTop();
   document.getElementById('Fangtx_backBtn').addEventListener('click', function () { location.href = 'index.html'; });
@@ -387,7 +447,7 @@ function Fangtx_initAdmin() {
     Fangtx_showToast('已退出登录');
     setTimeout(function () { location.href = 'login.html'; }, 600);
   });
-  if (!Fangtx_checkAuth()) return;
+  if (!await Fangtx_checkAuth()) return;
 
   document.getElementById('Fangtx_adminTabs').addEventListener('click', function (Fangtx_event) {
     const Fangtx_tab = Fangtx_event.target.closest('.Fangtx_adminTab');

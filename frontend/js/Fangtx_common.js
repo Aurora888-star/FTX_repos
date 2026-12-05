@@ -114,6 +114,28 @@ function Fangtx_isLogin() {
   return !!Fangtx_getToken();
 }
 
+/* ============ 头像解析：未登录→未登录头像；FTX→tx.png；其他账号→自定义或默认头像 ============ */
+const Fangtx_avatarDefault = 'images/Fangtx_avatar_default.svg';
+const Fangtx_avatarGuest = 'images/Fangtx_avatar_guest.svg';
+const Fangtx_avatarFtx = 'images/tx.png';
+
+/** 按账号返回真实头像路径：未登录显示未登录头像，其他账号无自定义头像时用默认头像 */
+function Fangtx_avatarSrc(Fangtx_user) {
+  if (!Fangtx_user || !Fangtx_user.Fangtx_username) return Fangtx_avatarGuest;
+  const Fangtx_custom = String(Fangtx_user.Fangtx_avatar || '').trim();
+  if (Fangtx_custom) return Fangtx_custom;
+  if (Fangtx_user.Fangtx_username === 'FTX') return Fangtx_avatarFtx;
+  return Fangtx_avatarDefault;
+}
+
+/** 把账号头像应用到页面上的 img 节点（不存在则跳过） */
+function Fangtx_applyAvatar(Fangtx_imgId, Fangtx_user) {
+  const Fangtx_img = document.getElementById(Fangtx_imgId);
+  if (!Fangtx_img) return;
+  Fangtx_img.src = Fangtx_avatarSrc(Fangtx_user);
+  Fangtx_img.alt = (Fangtx_user ? (Fangtx_user.Fangtx_nickname || Fangtx_user.Fangtx_username) : '未登录') + '的头像';
+}
+
 /* ============ 本地用户库：后台服务未启动时，登录/注册改用 localStorage 持久化 ============ */
 const Fangtx_localUsersKey = 'Fangtx_localUsers';
 
@@ -131,8 +153,8 @@ function Fangtx_hashLocalPassword(Fangtx_password) {
 /** 预置账号：FTX（咩咩）与演示管理员，资料与后端种子保持一致 */
 function Fangtx_defaultLocalUsers() {
   return [
-    { Fangtx_id: 100, Fangtx_username: 'FTX', Fangtx_password: Fangtx_hashLocalPassword('ftx12345678'), Fangtx_role: 'user', Fangtx_nickname: '咩咩', Fangtx_avatar_color: '#4a90d9', Fangtx_following: 12, Fangtx_fans: 34, Fangtx_likes: 56, Fangtx_rescue: 7, Fangtx_gold: 88, Fangtx_balance: 6.66, Fangtx_email: 'fangtianxiao@neu.com', Fangtx_phone: '19741106845', Fangtx_create_time: '2026-12-04 00:00:00' },
-    { Fangtx_id: 1, Fangtx_username: 'fangtx', Fangtx_password: Fangtx_hashLocalPassword('123456'), Fangtx_role: 'admin', Fangtx_nickname: '番茄书友', Fangtx_avatar_color: '#4a90d9', Fangtx_following: 1, Fangtx_fans: 0, Fangtx_likes: 0, Fangtx_rescue: 0, Fangtx_gold: 0, Fangtx_balance: 1.69, Fangtx_email: 'fangtx@example.com', Fangtx_phone: '13800000001', Fangtx_create_time: '2026-11-01 10:00:00' }
+    { Fangtx_id: 100, Fangtx_username: 'FTX', Fangtx_password: Fangtx_hashLocalPassword('ftx12345678'), Fangtx_role: 'user', Fangtx_nickname: '咩咩', Fangtx_avatar_color: '#4a90d9', Fangtx_avatar: 'images/tx.png', Fangtx_following: 12, Fangtx_fans: 34, Fangtx_likes: 56, Fangtx_rescue: 7, Fangtx_gold: 88, Fangtx_balance: 6.66, Fangtx_email: 'fangtianxiao@neu.com', Fangtx_phone: '19741106845', Fangtx_create_time: '2026-12-04 00:00:00' },
+    { Fangtx_id: 1, Fangtx_username: 'fangtx', Fangtx_password: Fangtx_hashLocalPassword('123456'), Fangtx_role: 'admin', Fangtx_nickname: '番茄书友', Fangtx_avatar_color: '#4a90d9', Fangtx_avatar: '', Fangtx_following: 1, Fangtx_fans: 0, Fangtx_likes: 0, Fangtx_rescue: 0, Fangtx_gold: 0, Fangtx_balance: 1.69, Fangtx_email: 'fangtx@example.com', Fangtx_phone: '13800000001', Fangtx_create_time: '2026-11-01 10:00:00' }
   ];
 }
 
@@ -203,6 +225,7 @@ function Fangtx_localRegister(Fangtx_body) {
     Fangtx_role: 'user',
     Fangtx_nickname: Fangtx_nickname,
     Fangtx_avatar_color: '#4a90d9',
+    Fangtx_avatar: '',
     Fangtx_following: 0, Fangtx_fans: 0, Fangtx_likes: 0, Fangtx_rescue: 0, Fangtx_gold: 0, Fangtx_balance: 0,
     Fangtx_email: String(Fangtx_bodyData.email || '').trim(),
     Fangtx_phone: String(Fangtx_bodyData.phone || '').trim(),
@@ -223,7 +246,18 @@ function Fangtx_localMe() {
 }
 
 /* ============ 本地书架库：服务未启动时加入/移出同样真实持久化 ============ */
-const Fangtx_localShelfKey = 'Fangtx_localShelf';
+/* 每个账号独立一份本地镜像；旧版共享 key 只迁移给 FTX，其他账号初始为空 */
+function Fangtx_currentShelfUsername() {
+  return String(Fangtx_getUser().Fangtx_username || '').trim();
+}
+
+function Fangtx_localShelfKeyFor(Fangtx_username) {
+  return 'Fangtx_localShelf_' + (Fangtx_username || 'guest');
+}
+
+function Fangtx_localShelfKey() {
+  return Fangtx_localShelfKeyFor(Fangtx_currentShelfUsername());
+}
 
 /** 加入书架时的栏目：仅按书籍状态/分类识别出版，其余沿用调用方传入的类型 */
 function Fangtx_shelfTypeForBook(Fangtx_book) {
@@ -239,7 +273,7 @@ function Fangtx_shelfTypeForBook(Fangtx_book) {
 function Fangtx_shelfBookInfo(Fangtx_book) {
   const Fangtx_source = Fangtx_book || {};
   return {
-    Fangtx_bookId: Number(Fangtx_source.Fangtx_id || Fangtx_source.bookId || 0),
+    Fangtx_bookId: Number(Fangtx_source.Fangtx_book_id || Fangtx_source.Fangtx_id || Fangtx_source.bookId || 0),
     Fangtx_title: String(Fangtx_source.Fangtx_title || Fangtx_source.title || ''),
     Fangtx_coverText: String(Fangtx_source.Fangtx_cover_text || Fangtx_source.coverText || ''),
     Fangtx_color: String(Fangtx_source.Fangtx_cover_color || Fangtx_source.color || '#4a4a55'),
@@ -267,22 +301,40 @@ function Fangtx_shelfMatch(Fangtx_item, Fangtx_book) {
 
 function Fangtx_writeLocalShelf(Fangtx_list) {
   try {
-    localStorage.setItem(Fangtx_localShelfKey, JSON.stringify(Fangtx_list));
+    localStorage.setItem(Fangtx_localShelfKey(), JSON.stringify(Fangtx_list));
   } catch (Fangtx_error) {
     console.error('[Fangtx] 保存本地书架失败：', Fangtx_error);
   }
 }
 
-/** 只读用户自己加入的书：不再用种子书架自动填充 */
+/** 只读当前账号自己加入的书：不再用种子书架自动填充，也不继承其他账号的本地缓存 */
 function Fangtx_readLocalShelf() {
+  const Fangtx_username = Fangtx_currentShelfUsername();
+  const Fangtx_key = Fangtx_localShelfKeyFor(Fangtx_username);
   try {
-    const Fangtx_raw = localStorage.getItem(Fangtx_localShelfKey);
+    const Fangtx_raw = localStorage.getItem(Fangtx_key);
     if (Fangtx_raw !== null) {
       const Fangtx_list = JSON.parse(Fangtx_raw);
       if (Array.isArray(Fangtx_list)) return Fangtx_list;
     }
   } catch (Fangtx_error) {
     console.warn('[Fangtx] 读取本地书架失败：', Fangtx_error);
+  }
+  /* 迁移旧版共享缓存：里面是 FTX 加入的书，其他账号绝不能继承 */
+  if (Fangtx_username === 'FTX') {
+    try {
+      const Fangtx_legacy = localStorage.getItem('Fangtx_localShelf');
+      if (Fangtx_legacy !== null) {
+        const Fangtx_list = JSON.parse(Fangtx_legacy);
+        if (Array.isArray(Fangtx_list)) {
+          Fangtx_writeLocalShelf(Fangtx_list);
+          localStorage.removeItem('Fangtx_localShelf');
+          return Fangtx_list;
+        }
+      }
+    } catch (Fangtx_error) {
+      console.warn('[Fangtx] 旧本地书架迁移失败：', Fangtx_error);
+    }
   }
   return [];
 }
@@ -292,6 +344,37 @@ function Fangtx_findShelfEntry(Fangtx_book) {
   return Fangtx_readLocalShelf().find(function (Fangtx_item) {
     return Fangtx_shelfMatch(Fangtx_item, Fangtx_book);
   }) || null;
+}
+
+/** 读取真实数据库书架条目；服务不可用时返回 null */
+async function Fangtx_fetchDbShelfRows() {
+  try {
+    const Fangtx_data = await Fangtx_fetchData('/api/shelf');
+    if (Fangtx_data && Array.isArray(Fangtx_data.shelf)) return Fangtx_data.shelf;
+  } catch (Fangtx_error) {
+    console.warn('[Fangtx] 读取数据库书架失败：', Fangtx_error);
+  }
+  return null;
+}
+
+/** 在书架条目中按精确书名（其次 book_id）匹配，返回全部匹配行；书籍与短剧 id 会重复，必须先按栏目隔离 */
+function Fangtx_matchShelfRows(Fangtx_rows, Fangtx_book) {
+  const Fangtx_info = Fangtx_shelfBookInfo(Fangtx_book);
+  const Fangtx_title = Fangtx_info.Fangtx_title;
+  const Fangtx_bookId = Fangtx_info.Fangtx_bookId;
+  const Fangtx_type = Fangtx_shelfTypeForBook(Fangtx_book);
+  const Fangtx_source = (Fangtx_rows || []).filter(function (Fangtx_row) {
+    if (!Fangtx_type) return true;
+    if (Fangtx_type === '漫剧') return String(Fangtx_row.Fangtx_type) === '漫剧';
+    return String(Fangtx_row.Fangtx_type) !== '漫剧';
+  });
+  const Fangtx_byTitle = Fangtx_title ? Fangtx_source.filter(function (Fangtx_row) {
+    return String(Fangtx_row.Fangtx_title || '').trim() === Fangtx_title;
+  }) : [];
+  if (Fangtx_byTitle.length) return Fangtx_byTitle;
+  return Fangtx_bookId ? Fangtx_source.filter(function (Fangtx_row) {
+    return Number(Fangtx_row.Fangtx_book_id) === Fangtx_bookId;
+  }) : [];
 }
 
 /** 加入本地书架，返回加入后的条目；已存在则直接返回原条目 */
@@ -668,6 +751,7 @@ function Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_body) {
       Fangtx_newRow.Fangtx_role = Fangtx_data.Fangtx_role || 'user';
       Fangtx_newRow.Fangtx_nickname = Fangtx_data.Fangtx_nickname || Fangtx_data.Fangtx_username;
       Fangtx_newRow.Fangtx_avatar_color = Fangtx_data.Fangtx_avatar_color || '#4a90d9';
+      Fangtx_newRow.Fangtx_avatar = Fangtx_data.Fangtx_avatar || '';
     } else {
       if (Fangtx_target.entity === 'books') {
         Fangtx_newRow.Fangtx_category = Fangtx_data.Fangtx_category || '悬疑脑洞';
@@ -766,6 +850,24 @@ async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
     if (/\/api\/books(?:\?|$)/.test(Fangtx_url)) return { books: Fangtx_catalogBooks() };
     if (/\/api\/shortplays(?:\?|$)/.test(Fangtx_url)) return { shortplays: Fangtx_catalogShortplays() };
     if (Fangtx_url.indexOf('/api/admin/images') >= 0) return { images: Fangtx_localCoverImages() };
+    if (Fangtx_url.indexOf('/api/admin/avatars') >= 0) {
+      const Fangtx_avatarUsers = Fangtx_readLocalUsers();
+      const Fangtx_builtin = [
+        { file: Fangtx_avatarDefault, label: '默认头像（系统内置）' },
+        { file: Fangtx_avatarGuest, label: '未登录头像（系统内置）' },
+        { file: Fangtx_avatarFtx, label: '咩咩头像 tx.png' }
+      ];
+      Fangtx_avatarUsers.forEach(function (Fangtx_user) {
+        const Fangtx_src = Fangtx_avatarSrc(Fangtx_user);
+        if (Fangtx_builtin.some(function (item) { return item.file === Fangtx_src; })) return;
+        Fangtx_builtin.push({ file: Fangtx_src, label: Fangtx_user.Fangtx_nickname || Fangtx_user.Fangtx_username });
+      });
+      return { images: Fangtx_builtin };
+    }
+    if (Fangtx_url.indexOf('/api/admin/avatar-upload') >= 0) {
+      /* 服务未启动时无法落盘，返回 dataURL 本身作为头像，保证编辑体验不中断 */
+      return { file: Fangtx_rawBody && Fangtx_rawBody.dataUrl ? Fangtx_rawBody.dataUrl : '' };
+    }
     if (Fangtx_url.indexOf('/api/admin/') >= 0) {
       if (Fangtx_method === 'GET') return Fangtx_localAdminList(Fangtx_url);
       return Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_rawBody);
@@ -797,7 +899,10 @@ async function Fangtx_fetchData(Fangtx_url, Fangtx_options) {
         Fangtx_localAdminMutate(Fangtx_url, Fangtx_method, Fangtx_rawBody);
       }
       if (Fangtx_url.indexOf('/api/shelf') >= 0) {
-        if (Fangtx_method === 'POST') Fangtx_localShelfAdd(Fangtx_rawBody);
+        /* 读书架时用真实数据库结果覆盖本地镜像，避免本地缓存与数据库长期漂移 */
+        if (Fangtx_method === 'GET' && Array.isArray(Fangtx_result.data && Fangtx_result.data.shelf)) {
+          Fangtx_writeLocalShelf(Fangtx_result.data.shelf);
+        } else if (Fangtx_method === 'POST') Fangtx_localShelfAdd(Fangtx_rawBody);
         else if (Fangtx_method === 'DELETE') {
           const Fangtx_idMatch = Fangtx_url.match(/\/api\/shelf\/(\d+)/);
           if (Fangtx_idMatch) Fangtx_localShelfRemoveById(Fangtx_idMatch[1]);
@@ -954,6 +1059,31 @@ function Fangtx_localOverview() {
       shelf: Fangtx_readLocalShelf().length
     }
   };
+}
+
+/** 当前登录用户是否为管理员：角色取自登录接口返回的真实 user 对象 */
+function Fangtx_isAdmin() {
+  const Fangtx_user = Fangtx_getUser();
+  return Fangtx_isLogin() && !!Fangtx_user && Fangtx_user.Fangtx_role === 'admin';
+}
+
+/** 按登录态/角色刷新页脚入口：登录链接仅未登录显示，后台管理仅管理员显示；整段隐藏时连同前导分隔符一起消失 */
+function Fangtx_refreshAuthLinks() {
+  const Fangtx_login = Fangtx_isLogin();
+  const Fangtx_admin = Fangtx_isAdmin();
+  document.querySelectorAll('.Fangtx_authGuest').forEach(function (Fangtx_node) {
+    Fangtx_node.style.display = Fangtx_login ? 'none' : '';
+  });
+  document.querySelectorAll('.Fangtx_authAdmin').forEach(function (Fangtx_node) {
+    Fangtx_node.style.display = Fangtx_admin ? '' : 'none';
+  });
+}
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', Fangtx_refreshAuthLinks);
+  } else {
+    Fangtx_refreshAuthLinks();
+  }
 }
 
 /** 返回顶部按钮：滚动监听 + 平滑滚动动画 */

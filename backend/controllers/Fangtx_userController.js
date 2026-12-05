@@ -125,6 +125,56 @@ async function Fangtx_login(Fangtx_req, Fangtx_res) {
   }
 }
 
+/** 修改密码：校验原密码后加密写入真实数据库，仅当前登录账号可操作 */
+async function Fangtx_changePassword(Fangtx_req, Fangtx_res) {
+  try {
+    const Fangtx_body = Fangtx_req.body || {};
+    const Fangtx_currentPassword = String(Fangtx_body.currentPassword || '');
+    const Fangtx_newPassword = String(Fangtx_body.newPassword || '');
+    const Fangtx_confirmPassword = String(Fangtx_body.confirmPassword || '');
+
+    if (!Fangtx_currentPassword) {
+      Fangtx_fail(Fangtx_res, 400, '请输入原密码', 400);
+      return;
+    }
+    if (!/^.{6,20}$/.test(Fangtx_newPassword)) {
+      Fangtx_fail(Fangtx_res, 400, '新密码长度需为6-20位', 400);
+      return;
+    }
+    if (Fangtx_newPassword !== Fangtx_confirmPassword) {
+      Fangtx_fail(Fangtx_res, 400, '两次输入的新密码不一致', 400);
+      return;
+    }
+
+    const Fangtx_user = await Fangtx_findUserById(Fangtx_req.Fangtx_user.id);
+    if (!Fangtx_user) {
+      Fangtx_fail(Fangtx_res, 401, '登录用户不存在，请重新登录', 401);
+      return;
+    }
+    if (!Fangtx_checkPassword(Fangtx_currentPassword, Fangtx_user.Fangtx_password)) {
+      Fangtx_fail(Fangtx_res, 400, '原密码不正确', 400);
+      return;
+    }
+    if (Fangtx_checkPassword(Fangtx_newPassword, Fangtx_user.Fangtx_password)) {
+      Fangtx_fail(Fangtx_res, 400, '新密码不能与原密码相同', 400);
+      return;
+    }
+
+    const Fangtx_result = await Fangtx_updateUser(Fangtx_user.Fangtx_id, {
+      Fangtx_password: Fangtx_hashPassword(Fangtx_newPassword)
+    });
+    if (!Fangtx_result || !Fangtx_result.affectedRows) {
+      Fangtx_fail(Fangtx_res, 500, '修改密码失败，请稍后重试', 500);
+      return;
+    }
+    console.log('[Fangtx_changePassword] 密码已更新：' + Fangtx_user.Fangtx_username);
+    Fangtx_ok(Fangtx_res, { username: Fangtx_user.Fangtx_username }, '密码修改成功');
+  } catch (Fangtx_error) {
+    console.error('[Fangtx_changePassword] 修改密码失败：', Fangtx_error);
+    Fangtx_fail(Fangtx_res, 500, '修改密码失败', 500);
+  }
+}
+
 async function Fangtx_adminListUsers(Fangtx_req, Fangtx_res) {
   try {
     const Fangtx_result = await Fangtx_queryUsers(Fangtx_req.query);
@@ -228,6 +278,7 @@ module.exports = {
   Fangtx_getMe,
   Fangtx_register,
   Fangtx_login,
+  Fangtx_changePassword,
   Fangtx_adminListUsers,
   Fangtx_adminCreateUser,
   Fangtx_adminUpdateUser,

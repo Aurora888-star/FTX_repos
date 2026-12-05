@@ -39,8 +39,8 @@ async function Fangtx_queryUsers(Fangtx_options) {
 }
 
 async function Fangtx_createUser(Fangtx_data) {
-  const Fangtx_sqlText = 'INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_email, Fangtx_phone) VALUES (?,?,?,?,?,?,?)';
-  const Fangtx_params = [Fangtx_data.Fangtx_username, Fangtx_data.Fangtx_password, Fangtx_data.Fangtx_role || 'user', Fangtx_data.Fangtx_nickname, Fangtx_data.Fangtx_avatar_color || '#4a90d9', Fangtx_data.Fangtx_email || '', Fangtx_data.Fangtx_phone || ''];
+  const Fangtx_sqlText = 'INSERT INTO Fangtx_users (Fangtx_username, Fangtx_password, Fangtx_role, Fangtx_nickname, Fangtx_avatar_color, Fangtx_avatar, Fangtx_email, Fangtx_phone) VALUES (?,?,?,?,?,?,?,?)';
+  const Fangtx_params = [Fangtx_data.Fangtx_username, Fangtx_data.Fangtx_password, Fangtx_data.Fangtx_role || 'user', Fangtx_data.Fangtx_nickname, Fangtx_data.Fangtx_avatar_color || '#4a90d9', Fangtx_data.Fangtx_avatar || '', Fangtx_data.Fangtx_email || '', Fangtx_data.Fangtx_phone || ''];
   return await Fangtx_queryWithFallback(Fangtx_sqlText, Fangtx_params, function () {
     const Fangtx_newId = Math.max.apply(null, Fangtx_users.map(function (item) { return item.Fangtx_id; })) + 1;
     Fangtx_users.push(Object.assign({
@@ -55,9 +55,11 @@ async function Fangtx_createUser(Fangtx_data) {
 async function Fangtx_updateUser(Fangtx_id, Fangtx_data) {
   const Fangtx_fields = [];
   const Fangtx_params = [];
-  const Fangtx_allowed = ['Fangtx_username', 'Fangtx_nickname', 'Fangtx_role', 'Fangtx_avatar_color', 'Fangtx_email', 'Fangtx_phone', 'Fangtx_password'];
+  const Fangtx_allowed = ['Fangtx_username', 'Fangtx_nickname', 'Fangtx_role', 'Fangtx_avatar_color', 'Fangtx_avatar', 'Fangtx_email', 'Fangtx_phone', 'Fangtx_password'];
   for (const Fangtx_key of Fangtx_allowed) {
-    if (Fangtx_data[Fangtx_key] !== undefined && Fangtx_data[Fangtx_key] !== '') {
+    /* 头像允许传空字符串以恢复默认头像；密码仍保持留空不修改 */
+    const Fangtx_canBeEmpty = Fangtx_key === 'Fangtx_avatar';
+    if (Fangtx_data[Fangtx_key] !== undefined && (Fangtx_canBeEmpty || Fangtx_data[Fangtx_key] !== '')) {
       Fangtx_fields.push(Fangtx_key + ' = ?');
       Fangtx_params.push(Fangtx_data[Fangtx_key]);
     }

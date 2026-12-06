@@ -489,3 +489,24 @@ button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 }
 .Fangtx_chatSendBtn:disabled { opacity: 0.6; cursor: wait; }
 .Fangtx_chatClear { font-size: 12px; width: auto; padding: 0 8px; }
+/* 详情页“问 AI 这本书”入口：紫色 AI 主题，与开始阅读/加入书架区分 */
+.Fangtx_askAiBtn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; margin: 12px 0 2px; padding: 11px; border-radius: 22px; cursor: pointer;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.18), rgba(109, 63, 214, 0.18));
+  color: #d8c9f5; border: 1px solid rgba(139, 92, 246, 0.5);
+  font-size: 13px; font-weight: 700; font-family: inherit;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.Fangtx_askAiBtn:hover { background: rgba(139, 92, 246, 0.3); transform: translateY(-1px); }
+.Fangtx_askAiBtn svg { width: 17px; height: 17px; }
+/* 聊天页“本书问答”上下文提示条 */
+.Fangtx_chatBookBar {
+  align-items: center; gap: 8px; flex-wrap: wrap; margin: -6px 0 14px; padding: 9px 12px;
+  border-radius: 10px; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.Fangtx_chatBookTag {
+  flex: 0 0 auto; padding: 2px 7px; border-radius: 8px;
+  background: #8b5cf6; color: #fff; font-size: 10px; font-weight: 700;
+}
+.Fangtx_chatBookTitle { font-size: 12px; color: #e6dcf7; line-height: 1.5; word-break: break-all; }

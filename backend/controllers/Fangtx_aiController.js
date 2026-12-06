@@ -160,13 +160,31 @@ async function Fangtx_chat(Fangtx_req, Fangtx_res) {
       return;
     }
     const Fangtx_apiUrl = process.env.LLM_API_URL || 'https://api.siliconflow.cn/v1/chat/completions';
+
+    /* 书籍问答模式：前端传 book（title/category/description），system prompt 由后端拼装，
+       限定模型只基于这本书回答（本地模式，不联网），避免退化成通用闲聊；不信任前端自带的 system 消息。 */
+    const Fangtx_book = Fangtx_body.book && typeof Fangtx_body.book === 'object' ? Fangtx_body.book : null;
+    let Fangtx_systemText = '你是一个有用的助手';
+    if (Fangtx_book) {
+      const Fangtx_title = String(Fangtx_book.title || '').slice(0, 120);
+      const Fangtx_category = String(Fangtx_book.category || '').slice(0, 60);
+      const Fangtx_description = String(Fangtx_book.description || '').slice(0, 1500);
+      Fangtx_systemText = '你是「番茄读书」的书籍问答助手，正在为用户解答关于下面这本书的问题。'
+        + '严格要求：只基于这本书的信息回答；不要编造书中不存在的内容；'
+        + '不要脱离这本书进行通用闲聊或推荐别的作品；'
+        + '如问题超出这本书的信息范围，请明确说明"根据这本书的信息无法回答"。'
+        + '\n书名：' + (Fangtx_title || '未知')
+        + '\n分类：' + (Fangtx_category || '未知')
+        + '\n内容简介：' + (Fangtx_description || '（暂无简介）');
+    }
     const Fangtx_payload = {
       model: process.env.LLM_MODEL || 'deepseek-ai/DeepSeek-V4-Flash',
-      messages: [{ role: 'system', content: '你是一个有用的助手' }].concat(Fangtx_cleanMessages),
+      messages: [{ role: 'system', content: Fangtx_systemText }].concat(Fangtx_cleanMessages),
       temperature: 0.7,
       max_tokens: 1024
     };
-    console.log('[Fangtx_aiChat] ===== 发送给大模型的数据 =====');
+    console.log('[Fangtx_aiChat] ===== 发送给大模型的数据 ====='
+      + (Fangtx_book ? '（书籍问答模式）' : ''));
     console.log(JSON.stringify(Fangtx_payload, null, 2));
 
     /* 网络抖动（ECONNRESET / 超时）时自动重试，最多 3 次 */
@@ -210,6 +228,7 @@ async function Fangtx_chat(Fangtx_req, Fangtx_res) {
     Fangtx_ok(Fangtx_res, {
       reply: Fangtx_reply || '',
       model: Fangtx_payload.model,
+      mode: Fangtx_book ? 'book' : 'general',
       usage: Fangtx_result.usage || null
     }, 'AI 聊天成功');
   } catch (Fangtx_error) {

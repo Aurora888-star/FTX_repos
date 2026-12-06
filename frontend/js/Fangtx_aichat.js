@@ -4,6 +4,13 @@
 let Fangtx_chatHistory = [];
 /* 防止等待回复时重复提交（连续请求容易触发大模型连接重置） */
 let Fangtx_chatSending = false;
+/* 从详情页跳转携带的书籍上下文：有值时进入“只基于这本书回答”模式 */
+const Fangtx_bookParams = new URLSearchParams(location.search);
+const Fangtx_chatBook = Fangtx_bookParams.get('title') ? {
+  title: Fangtx_bookParams.get('title') || '',
+  category: Fangtx_bookParams.get('category') || '',
+  description: Fangtx_bookParams.get('description') || ''
+} : null;
 
 function Fangtx_renderChatMessages() {
   const Fangtx_box = document.getElementById('Fangtx_chatMessages');
@@ -39,6 +46,7 @@ async function Fangtx_sendChat() {
   Fangtx_renderChatMessages();
 
   const Fangtx_payload = { messages: Fangtx_chatHistory.slice() };
+  if (Fangtx_chatBook) Fangtx_payload.book = Fangtx_chatBook;
   console.log('[Fangtx_aichat] ===== 发送给大模型的数据（经后端代理）=====');
   console.log(JSON.stringify(Fangtx_payload, null, 2));
 
@@ -89,6 +97,22 @@ async function Fangtx_sendChat() {
 
 function Fangtx_initAiChat() {
   Fangtx_renderNav('');
+  /* 书籍问答模式：显示当前书籍提示，并调整输入占位文案 */
+  if (Fangtx_chatBook) {
+    const Fangtx_intro = document.getElementById('Fangtx_chatIntro');
+    if (Fangtx_intro) {
+      const Fangtx_strong = Fangtx_intro.querySelector('strong');
+      if (Fangtx_strong) Fangtx_strong.textContent = '只基于这本书回答';
+    }
+    const Fangtx_bar = document.getElementById('Fangtx_chatBookBar');
+    if (Fangtx_bar) {
+      Fangtx_bar.innerHTML = '<span class="Fangtx_chatBookTag">本书问答</span>'
+        + '<span class="Fangtx_chatBookTitle">' + Fangtx_escapeHtml(Fangtx_chatBook.title) + '</span>';
+      Fangtx_bar.style.display = 'flex';
+    }
+    const Fangtx_inputEl = document.getElementById('Fangtx_chatInput');
+    if (Fangtx_inputEl) Fangtx_inputEl.placeholder = '问问这本书的内容，如「这本书讲了什么？」';
+  }
   const Fangtx_backBtn = document.getElementById('Fangtx_backBtn');
   if (Fangtx_backBtn) Fangtx_backBtn.addEventListener('click', function () { history.back(); });
   const Fangtx_sendBtn = document.getElementById('Fangtx_chatSendBtn');
@@ -114,7 +138,7 @@ function Fangtx_initAiChat() {
       Fangtx_input.style.height = Math.min(Fangtx_input.scrollHeight, 96) + 'px';
     });
   }
-  console.log('[Fangtx_aichat] AI 聊天页面已就绪');
+  console.log('[Fangtx_aichat] AI 聊天页面已就绪' + (Fangtx_chatBook ? '（书籍问答模式：《' + Fangtx_chatBook.title + '》）' : ''));
 }
 
 Fangtx_initAiChat();

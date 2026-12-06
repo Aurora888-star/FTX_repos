@@ -48,6 +48,19 @@ function Fangtx_renderDetail(Fangtx_book) {
   document.getElementById('Fangtx_readBtn').addEventListener('click', function () {
     Fangtx_showToast('已为你打开「' + Fangtx_book.Fangtx_title + '」第 1 章');
   });
+  /* 问 AI 这本书：把当前书的 title/category/description 通过 URL 传给聊天页，
+     聊天页再作为 book 上下文交给 /api/ai/chat，system prompt 限定只基于本书回答 */
+  const Fangtx_askAiBtn = document.getElementById('Fangtx_askAiBtn');
+  if (Fangtx_askAiBtn) {
+    Fangtx_askAiBtn.addEventListener('click', function () {
+      const Fangtx_aiParams = new URLSearchParams();
+      Fangtx_aiParams.set('id', String(Fangtx_book.Fangtx_id || ''));
+      Fangtx_aiParams.set('title', String(Fangtx_book.Fangtx_title || ''));
+      Fangtx_aiParams.set('category', String(Fangtx_book.Fangtx_category || ''));
+      Fangtx_aiParams.set('description', String(Fangtx_book.Fangtx_description || ''));
+      location.href = 'aichat.html?' + Fangtx_aiParams.toString();
+    });
+  }
   /* 加入/移出书架：以真实数据库为准，按书名/id 找到数据库行再操作，避免删错或重复 */
   const Fangtx_shelfBtn = document.getElementById('Fangtx_shelfBtn');
   Fangtx_shelfBtn.addEventListener('click', async function () {

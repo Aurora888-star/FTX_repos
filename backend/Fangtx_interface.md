@@ -392,3 +392,31 @@
 
 - **说明**：后台仪表盘柱状图直接读取本接口数据绘制，不在前端写死。
 - **修改时间**：2026-12-04 11:15:00
+
+## 22. AI 聊天（支持书籍问答上下文）
+
+- **接口路径**：`/api/ai/chat`
+- **HTTP 方法**：POST
+- **请求参数**：`messages`（消息数组，含 role/content）、可选 `book`（书籍上下文，含 title/category/description）、可选 `webSearch`（布尔，普通聊天是否联网）。普通聊天示例：`{"messages":[{"role":"user","content":"你好"}],"webSearch":true}`；书籍问答示例：`{"messages":[{"role":"user","content":"这本书真实存在吗"}],"book":{"title":"十日终焉","category":"悬疑脑洞","description":"……"}}`
+- **响应格式**：
+
+```json
+{ "code": 0, "message": "AI 聊天成功", "msg": "AI 聊天成功", "data": { "reply": "模型回复内容", "model": "deepseek-ai/DeepSeek-V4-Flash", "mode": "book", "webSearch": true, "usage": { "total_tokens": 200 } } }
+```
+
+- **说明**：后端代理调用 SiliconFlow 大模型，密钥只留服务端；收发数据在服务端控制台打印。传入 `book` 为书籍问答模式，自动开启联网（ SiliconFlow `enable_search`），system prompt 由后端拼装：要求先联网核实真实网文，真实作品以网络资料为准并指出与用户简介的差异，查无此书的虚构书名明确说明；前端自带 system 消息被忽略。普通聊天传 `webSearch:true` 也可联网。`data.mode` 为 `book`/`general`，`data.webSearch` 表示本次是否联网。网络抖动时后端最多重试 5 次。
+- **修改时间**：2026-12-06 11:30:00
+
+## 23. AI 聊天（回退为本地问答，不联网）
+
+- **接口路径**：`/api/ai/chat`
+- **HTTP 方法**：POST
+- **请求参数**：`messages`（消息数组，含 role/content）、可选 `book`（书籍上下文，含 title/category/description）。普通聊天示例：`{"messages":[{"role":"user","content":"你好"}]}`；书籍问答示例：`{"messages":[{"role":"user","content":"这本书讲了什么"}],"book":{"title":"十日终焉","category":"悬疑脑洞","description":"……"}}`。本次移除了原 `webSearch` 参数。
+- **响应格式**：
+
+```json
+{ "code": 0, "message": "AI 聊天成功", "msg": "AI 聊天成功", "data": { "reply": "模型回复内容", "model": "deepseek-ai/DeepSeek-V4-Flash", "mode": "book", "usage": { "total_tokens": 200 } } }
+```
+
+- **说明**：因联网搜索回答过慢，回退为本地问答模式。后端代理调用 SiliconFlow 大模型，密钥只留服务端；收发数据在服务端控制台打印。传入 `book` 为书籍问答模式，**不再开启联网**（移除 `enable_search`），system prompt 由后端拼装：只基于这本书的书名/分类/简介回答，不编造、不脱离本书闲聊，超出范围明确说明「根据这本书的信息无法回答」；前端自带 system 消息被忽略。`data.mode` 为 `book`/`general`，响应不再包含 `webSearch`。网络抖动时后端最多重试 5 次。
+- **修改时间**：2026-12-06 11:46:00

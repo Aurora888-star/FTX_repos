@@ -37,3 +37,7 @@
 | 2026-12-04 23:13:51 | 三级项目 GitHub 公钥位置 C:/Users/17259/.ssh，相关文件 ssh-ed25519_thpr，请把项目上传更新到 GitHub：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |
 | 2026-12-05 17:23:35 | 三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git 请帮我把项目传到GitHub上 | Tencent Hunyuan Hy |
 | 2026-12-05 23:26:32 | 三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git 请帮我把项目传到GitHub上 | Tencent Hunyuan Hy |
+| 2026-12-06 11:15:00 | 在 detail.html 加"问 AI 这本书"按钮，把当前书的 title/category/description 传给 /api/ai/chat，system prompt 限定"只基于这本书回答"，避免现在聊天是通用闲聊。 | Tencent Hunyuan Hy |
+| 2026-12-06 11:30:00 | 有些书是编的、有些是真实热门网文，既然连了 LLM 也要能联网搜索。改为书籍问答自动联网核实真实网文（真实作品以网络为准并指出与简介差异，虚构书明确说查无此书），普通聊天加联网开关。 | Tencent Hunyuan Hy |
+| 2026-12-06 11:46:00 | 联网好像回答太慢了，还是跑本地吧，回到这个状态就行（截图：只基于这本书简介回答）。回退：移除 enable_search/webSearch 与前端联网开关，system prompt 恢复"只基于这本书回答"。 | Tencent Hunyuan Hy |
+| 2026-12-06 19:32:41 | 把我的代码传到GitHub 三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |

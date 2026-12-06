@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI 聊天 - 番茄读书</title>
-  <link rel="stylesheet" href="css/Fangtx_common.css?v=202612052027">
-  <link rel="stylesheet" href="css/Fangtx_pages.css?v=202612052027">
+  <link rel="stylesheet" href="css/Fangtx_common.css?v=202612061146">
+  <link rel="stylesheet" href="css/Fangtx_pages.css?v=202612061146">
 </head>
 <body class="Fangtx_appBody">
   <div class="Fangtx_phone">
@@ -24,10 +24,11 @@
     </header>
 
     <main class="Fangtx_main Fangtx_chatMain" id="Fangtx_main">
-      <div class="Fangtx_chatIntro">
+      <div class="Fangtx_chatIntro" id="Fangtx_chatIntro">
         <strong>直接和大模型对话</strong>
         <span>消息经后端代理发送给 SiliconFlow · deepseek-ai/DeepSeek-V4-Flash，密钥不会暴露到浏览器。发送与接收的完整数据会打印在浏览器控制台和服务端控制台。</span>
       </div>
+      <div class="Fangtx_chatBookBar" id="Fangtx_chatBookBar" style="display:none"></div>
       <div id="Fangtx_chatMessages">
         <div class="Fangtx_empty">说点什么开始聊天吧…</div>
       </div>
@@ -43,7 +44,7 @@
     <div class="Fangtx_toast" id="Fangtx_toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="js/Fangtx_common.js?v=202612052027"></script>
-  <script src="js/Fangtx_aichat.js?v=202612052027"></script>
+  <script src="js/Fangtx_common.js?v=202612061146"></script>
+  <script src="js/Fangtx_aichat.js?v=202612061146"></script>
 </body>
 </html>

@@ -41,3 +41,4 @@
 | 2026-12-06 11:30:00 | 有些书是编的、有些是真实热门网文，既然连了 LLM 也要能联网搜索。改为书籍问答自动联网核实真实网文（真实作品以网络为准并指出与简介差异，虚构书明确说查无此书），普通聊天加联网开关。 | Tencent Hunyuan Hy |
 | 2026-12-06 11:46:00 | 联网好像回答太慢了，还是跑本地吧，回到这个状态就行（截图：只基于这本书简介回答）。回退：移除 enable_search/webSearch 与前端联网开关，system prompt 恢复"只基于这本书回答"。 | Tencent Hunyuan Hy |
 | 2026-12-06 19:32:41 | 把我的代码传到GitHub 三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |
+| 2026-12-06 19:43:17 | 三级项目Gitee私人令牌：[已脱敏] 链接：https://gitee.com/fang-tianxiao/ftx_threepr.git 帮我把这个项目也传到gitee上（Gitee 仓库已有独立早期历史，用户确认强推覆盖） | Tencent Hunyuan Hy |

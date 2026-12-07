@@ -56,3 +56,4 @@
 | 2026-12-07 20:35:39 | @image#1:Clipboard_Screenshot.png 还是不太对啊，明明已经抓到书名了，但是没有写明参考来源，回答也没有提取联网参考来源给出信息；@image#2:Clipboard_Screenshot-1.png 而且读取的内容也不完全，明明有写澎湃著，可是没有提取到（指《异兽迷城》封面写有「彭湃 作品」，意图分析未提取作者、Bing 偶发零结果导致无来源） | Tencent Hunyuan Hy |
 | 2026-12-07 20:44:12 | 我要的不是你把你搜到的现成的东西写到本地，我要你设计好逻辑，然后把我问的问题完完整整地发给真实连接的大模型，然后把大模型真实联网搜索的答案传回到这个对话框，而且这个过程不是你来完成，是我在我自己做的网页问答过程完成的（改为 Function Calling：模型自己决定调用 web_search 工具并生成搜索词，后端只执行工具并回传真实结果） | Tencent Hunyuan Hy |
 | 2026-12-07 21:07:10 | 现在把我这版代码交到GitHub上吧，三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |
+| 2026-12-07 21:41:41 | 三级项目Gitee私人令牌：0eeb2216***7d7d（已脱敏，完整值仅本次临时用于 HTTPS 推送，不写入代码/记录） 链接：https://gitee.com/fang-tianxiao/ftx_threepr.git 再帮我把这个项目传到gitee上 | Tencent Hunyuan Hy |

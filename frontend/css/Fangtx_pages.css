@@ -455,6 +455,46 @@ button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 }
 .Fangtx_chatIntro strong { font-size: 12px; color: #d8c9f5; }
 .Fangtx_chatIntro span { font-size: 10px; line-height: 1.6; color: #a79bbd; }
+/* 普通聊天联网搜索开关：用户手动切换，书籍问答模式由 JS 隐藏 */
+.Fangtx_webSearchRow {
+  display: flex; align-items: center; gap: 8px; margin: -6px 0 14px; padding: 8px 12px;
+  border-radius: 10px; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.22);
+  cursor: pointer; user-select: none;
+}
+.Fangtx_webSearchText { font-size: 11px; font-weight: 600; color: #e6dcf7; }
+.Fangtx_webSwitchInput { position: absolute; opacity: 0; width: 0; height: 0; }
+.Fangtx_webSwitchTrack {
+  position: relative; flex: 0 0 34px; width: 34px; height: 18px; border-radius: 10px;
+  background: #55555e; transition: background 0.2s ease;
+}
+.Fangtx_webSwitchThumb {
+  position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s ease;
+}
+.Fangtx_webSwitchInput:checked + .Fangtx_webSwitchTrack { background: #8b5cf6; }
+.Fangtx_webSwitchInput:checked + .Fangtx_webSwitchTrack .Fangtx_webSwitchThumb { transform: translateX(16px); }
+.Fangtx_webSwitchState { font-size: 10px; color: #a79bbd; }
+/* 打字框上方：联网开关 + 平台/模型选择条 */
+.Fangtx_modelBar { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 12px 6px; }
+/* 内联在模型条里的紧凑联网开关 */
+.Fangtx_inlineSwitch { margin: 0; padding: 4px 8px; gap: 5px; border-radius: 12px; }
+.Fangtx_inlineSwitch .Fangtx_webSearchText { font-size: 10px; }
+.Fangtx_inlineSwitch .Fangtx_webSwitchState { font-size: 9px; }
+.Fangtx_inlineSwitch .Fangtx_webSwitchTrack { flex-basis: 30px; width: 30px; height: 16px; }
+.Fangtx_inlineSwitch .Fangtx_webSwitchThumb { width: 12px; height: 12px; }
+.Fangtx_inlineSwitch .Fangtx_webSwitchInput:checked + .Fangtx_webSwitchTrack .Fangtx_webSwitchThumb { transform: translateX(14px); }
+.Fangtx_modelBadge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 12px; cursor: pointer; user-select: none; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.3); color: #e5d9ff; font-size: 10px; }
+.Fangtx_modelBadgeDot { width: 6px; height: 6px; border-radius: 50%; background: #8b5cf6; }
+.Fangtx_modelBadgeArrow { color: #a79bbd; font-size: 9px; }
+.Fangtx_modelHint { font-size: 9px; color: #7f748f; }
+.Fangtx_modelPanel { position: absolute; left: 12px; bottom: calc(100% - 2px); z-index: 30; width: 250px; padding: 10px; border-radius: 12px; background: #26232e; border: 1px solid rgba(139, 92, 246, 0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.Fangtx_modelGroupTitle { font-size: 10px; color: #8b5cf6; margin: 2px 0 6px; font-weight: 600; }
+.Fangtx_modelGroup + .Fangtx_modelGroup { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
+.Fangtx_modelOption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 8px; cursor: pointer; font-size: 11px; color: #d8d3e0; }
+.Fangtx_modelOption:hover { background: rgba(139, 92, 246, 0.12); }
+.Fangtx_modelOption.Fangtx_active { background: rgba(139, 92, 246, 0.22); color: #fff; }
+.Fangtx_modelOptionTier { font-size: 9px; padding: 1px 6px; border-radius: 8px; background: rgba(139, 92, 246, 0.25); color: #c9b3ff; }
+.Fangtx_modelOptionTier.Fangtx_pro { background: rgba(234, 179, 8, 0.2); color: #f0c94a; }
 .Fangtx_chatBubble { margin: 10px 0; max-width: 86%; }
 .Fangtx_chatBubble.Fangtx_mine { margin-left: auto; }
 .Fangtx_chatBubble.Fangtx_ai { margin-right: auto; }
@@ -473,9 +513,26 @@ button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 .Fangtx_chatThinking, .Fangtx_chatError { margin: 10px 0; font-size: 11px; color: #a79bbd; }
 .Fangtx_chatError { color: #ff8b7d; }
 .Fangtx_chatComposer {
-  flex: 0 0 auto; display: flex; align-items: flex-end; gap: 8px;
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px;
   padding: 10px 16px; border-top: 1px solid var(--Fangtx-line); background: var(--Fangtx-surface);
 }
+.Fangtx_composerRow { display: flex; align-items: flex-end; gap: 8px; }
+.Fangtx_imageBtn {
+  flex: 0 0 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; border: 1px solid var(--Fangtx-line); background: #26262c;
+  color: #c9b3ff; cursor: pointer;
+}
+.Fangtx_imageBtn svg { width: 18px; height: 18px; }
+.Fangtx_imageBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.Fangtx_pendingImages { display: flex; gap: 8px; flex-wrap: wrap; }
+.Fangtx_pendingImage { position: relative; width: 56px; height: 56px; border-radius: 8px; overflow: hidden; border: 1px solid var(--Fangtx-line); }
+.Fangtx_pendingImage img { width: 100%; height: 100%; object-fit: cover; }
+.Fangtx_pendingImageDel {
+  position: absolute; top: 0; right: 0; width: 16px; height: 16px; border: none; border-radius: 0 0 0 6px;
+  background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; line-height: 16px; cursor: pointer; padding: 0;
+}
+.Fangtx_chatImage { display: block; max-width: 220px; max-height: 180px; border-radius: 8px; margin-bottom: 6px; cursor: zoom-in; }
+.Fangtx_modelOptionNoVision { margin-left: 4px; font-size: 8px; padding: 1px 4px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #9b9ba6; }
 .Fangtx_chatComposer textarea {
   flex: 1; min-width: 0; max-height: 96px; padding: 9px 12px; border-radius: 14px;
   border: 1px solid var(--Fangtx-line); background: #26262c; color: var(--Fangtx-text);
@@ -489,6 +546,63 @@ button.Fangtx_episodeItem:hover { background: #313138; color: #fff; }
 }
 .Fangtx_chatSendBtn:disabled { opacity: 0.6; cursor: wait; }
 .Fangtx_chatClear { font-size: 12px; width: auto; padding: 0 8px; }
+.Fangtx_chatHeaderBtn { width: 30px; height: 30px; }
+.Fangtx_chatHeaderBtn svg { width: 16px; height: 16px; }
+/* ===== 历史对话抽屉：新建 / 切换 / 删除 / 全部清空 ===== */
+.Fangtx_chatDrawerMask {
+  position: absolute; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.6);
+  opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+}
+.Fangtx_chatDrawerMask.Fangtx_open { opacity: 1; pointer-events: auto; }
+.Fangtx_chatDrawer {
+  position: absolute; top: 0; left: 0; bottom: 0; z-index: 31;
+  width: 82%; max-width: 348px; display: flex; flex-direction: column;
+  background: #1c1c22; border-right: 1px solid var(--Fangtx-line);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
+  transform: translateX(-102%); transition: transform 0.24s ease;
+}
+.Fangtx_chatDrawer.Fangtx_open { transform: translateX(0); }
+.Fangtx_chatDrawerHead {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+  padding: 14px 14px 10px; border-bottom: 1px solid var(--Fangtx-line);
+}
+.Fangtx_chatDrawerHead strong { font-size: 14px; }
+.Fangtx_chatDrawerHead .Fangtx_iconBtn { margin-left: auto; width: 28px; height: 28px; }
+.Fangtx_chatDrawerHead .Fangtx_iconBtn svg { width: 15px; height: 15px; }
+.Fangtx_chatDrawerNew {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin: 12px; padding: 10px; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(90deg, #8b5cf6, #6d3fd6); color: #fff; border: none;
+  font-size: 12px; font-weight: 700; font-family: inherit;
+}
+.Fangtx_chatDrawerNew svg { width: 15px; height: 15px; }
+.Fangtx_chatSessionList { flex: 1 1 auto; overflow-y: auto; padding: 0 10px 10px; }
+.Fangtx_chatSessionEmpty { padding: 30px 8px; text-align: center; font-size: 11px; color: #8d8d97; }
+.Fangtx_chatSessionItem {
+  position: relative; margin: 4px 0; padding: 10px 54px 10px 10px; border-radius: 10px;
+  background: #24242b; border: 1px solid transparent; cursor: pointer;
+}
+.Fangtx_chatSessionItem:hover { background: #2b2b34; }
+.Fangtx_chatSessionItem.Fangtx_active { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.45); }
+.Fangtx_chatSessionMeta { display: flex; align-items: center; gap: 8px; }
+.Fangtx_chatSessionTitle { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: #e8e8ee; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.Fangtx_chatSessionTime { flex: 0 0 auto; font-size: 9px; color: #8d8d97; }
+.Fangtx_chatSessionPreview { margin-top: 4px; font-size: 10px; line-height: 1.4; color: #9b9ba6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.Fangtx_chatSessionDel {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  padding: 4px 6px; border-radius: 6px; border: 1px solid var(--Fangtx-line);
+  background: #2f2f37; color: #b9b9c2; font-size: 10px; font-family: inherit; cursor: pointer;
+}
+.Fangtx_chatSessionDel:hover { color: #ff9d92; border-color: rgba(255, 157, 146, 0.5); }
+.Fangtx_chatDrawerFoot {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px; border-top: 1px solid var(--Fangtx-line);
+}
+.Fangtx_chatDrawerClearAll {
+  padding: 7px 14px; border-radius: 16px; border: 1px solid rgba(255, 157, 146, 0.4);
+  background: rgba(255, 157, 146, 0.08); color: #ff9d92; font-size: 11px; cursor: pointer; font-family: inherit;
+}
+.Fangtx_chatDrawerFoot span { font-size: 9px; color: #8d8d97; }
 /* 详情页“问 AI 这本书”入口：紫色 AI 主题，与开始阅读/加入书架区分 */
 .Fangtx_askAiBtn {
   display: flex; align-items: center; justify-content: center; gap: 7px;

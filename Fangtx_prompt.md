@@ -42,3 +42,17 @@
 | 2026-12-06 11:46:00 | 联网好像回答太慢了，还是跑本地吧，回到这个状态就行（截图：只基于这本书简介回答）。回退：移除 enable_search/webSearch 与前端联网开关，system prompt 恢复"只基于这本书回答"。 | Tencent Hunyuan Hy |
 | 2026-12-06 19:32:41 | 把我的代码传到GitHub 三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |
 | 2026-12-06 19:43:17 | 三级项目Gitee私人令牌：[已脱敏] 链接：https://gitee.com/fang-tianxiao/ftx_threepr.git 帮我把这个项目也传到gitee上（Gitee 仓库已有独立早期历史，用户确认强推覆盖） | Tencent Hunyuan Hy |
+| 2026-12-07 13:34:05 | 我想要仅这一块的AI是联网搜索，别的地方还是本地对话可以吗（指 aichat 普通聊天联网，书籍问答保持本地） | Tencent Hunyuan Hy |
+| 2026-12-07 13:45:00 | 加个开关让我手动切（在 aichat 普通聊天页加「联网搜索」开关，可手动开/关联网；书籍问答仍固定本地） | Tencent Hunyuan Hy |
+| 2026-12-07 13:51:00 | @image#1:Clipboard_Screenshot.png 这个页面我要保存聊天记录有上下文，再加个清空聊天记录按钮和新建聊天界面按钮，模仿联网的AI一样 | Tencent Hunyuan Hy |
+| 2026-12-07 14:09:00 | 我感觉现在这个联网搜索的AI也不是很智能呀，它真的是联网搜索的吗，我问的书，它答的都不对（诊断：SiliconFlow 无 enable_search 参数，此前联网是假的；用户选择接真实联网搜索） | Tencent Hunyuan Hy |
+| 2026-12-07 14:35:00 | 我还有个deepseek的api，key是：sk-f4b4****a876（已脱敏，完整值仅写入 backend/.env）；你看看能不能基于这两个不同的apikey区分选择不同的模型，我现在的模型是SiliconFlow的deepseek | Tencent Hunyuan Hy |
+| 2026-12-07 14:42:56 | 1.我想要把这个切换模型的换到打字框上面（截图红圈位置）2.deepseek这个接口有flash和pro两个模型，你看看能不能分平台分模型显示然后让我选择 | Tencent Hunyuan Hy |
+| 2026-12-07 18:55:02 | 这个联网搜索开关也放在打字框上面吧，这样问答记录多了更改模式方便一点 | Tencent Hunyuan Hy |
+| 2026-12-07 19:08:38 | 这几个模型可以识别图片吗，给我加上识别图片功能，有不能识别图片的模型，我粘贴图片上去的时候提示该模型无法识别图片 | Tencent Hunyuan Hy |
+| 2026-12-07 19:22:18 | 你看看能不能加一些提示词，这个联网了，但是联网参考来源的东西它总是自己找不对，它应该锁定书名进行联网搜索的 | Tencent Hunyuan Hy |
+| 2026-12-07 19:33:03 | 还是不对，它的联网参考文献还是这些，它应该提取我问的是什么，我给图片的话，要识别文字，如果有文字，需要提取并且搜索关键词，没有文字也要识别图片，然后要分析我的问题，判断我要得到什么信息 | Tencent Hunyuan Hy |
+| 2026-12-07 19:45:30 | AI能识别到关键剧名或者书名了，用《》括起来了，很好，第二步就是纠正联网参考来源，有书名（或者短剧名字，或者别的关键字了）就整个书名地搜索 | Tencent Hunyuan Hy |
+| 2026-12-07 20:35:39 | @image#1:Clipboard_Screenshot.png 还是不太对啊，明明已经抓到书名了，但是没有写明参考来源，回答也没有提取联网参考来源给出信息；@image#2:Clipboard_Screenshot-1.png 而且读取的内容也不完全，明明有写澎湃著，可是没有提取到（指《异兽迷城》封面写有「彭湃 作品」，意图分析未提取作者、Bing 偶发零结果导致无来源） | Tencent Hunyuan Hy |
+| 2026-12-07 20:44:12 | 我要的不是你把你搜到的现成的东西写到本地，我要你设计好逻辑，然后把我问的问题完完整整地发给真实连接的大模型，然后把大模型真实联网搜索的答案传回到这个对话框，而且这个过程不是你来完成，是我在我自己做的网页问答过程完成的（改为 Function Calling：模型自己决定调用 web_search 工具并生成搜索词，后端只执行工具并回传真实结果） | Tencent Hunyuan Hy |
+| 2026-12-07 21:07:10 | 现在把我这版代码交到GitHub上吧，三级项目GitHub公钥位置：C:\Users\17259\.ssh 文件ssh-ed25519_thpr 项目地址：https://github.com/Aurora888-star/FTX_repos.git | Tencent Hunyuan Hy |

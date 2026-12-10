@@ -1,0 +1,37 @@
+{
+  "id": "5260281",
+  "name": "a",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "4942661",
+      "name": "视频",
+      "font_class": "shipin",
+      "unicode": "e61e",
+      "unicode_decimal": 58910
+    },
+    {
+      "icon_id": "6010927",
+      "name": "我的",
+      "font_class": "wode",
+      "unicode": "e617",
+      "unicode_decimal": 58903
+    },
+    {
+      "icon_id": "9097250",
+      "name": "书架",
+      "font_class": "shujia",
+      "unicode": "e620",
+      "unicode_decimal": 58912
+    },
+    {
+      "icon_id": "16328034",
+      "name": "书本",
+      "font_class": "shuben",
+      "unicode": "e64c",
+      "unicode_decimal": 58956
+    }
+  ]
+}

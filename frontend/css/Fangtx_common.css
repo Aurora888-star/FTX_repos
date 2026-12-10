@@ -1,5 +1,16 @@
 /* 姓名：FTX | 学号：24001010733 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy */
 
+/* 底部导航图标字体：源自 images/download/font_5260281_s3xshu8gakf，
+   已按项目规范复制到 fonts/Fangtx_iconfont.*，字体文件随源码发布 */
+@font-face {
+  font-family: 'Fangtx_iconfont';
+  src: url('../fonts/Fangtx_iconfont.woff2') format('woff2'),
+       url('../fonts/Fangtx_iconfont.woff') format('woff'),
+       url('../fonts/Fangtx_iconfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
   --Fangtx-bg: #0d0d10;
   --Fangtx-surface: #1b1b20;
@@ -49,6 +60,8 @@ body.Fangtx_appBody {
   font-weight: 700;
   letter-spacing: 0.4px;
 }
+/* 隐藏模拟手机状态栏（时间 / 5G / 电量那一行）：全站统一隐藏，让页面内容顶到最上方 */
+.Fangtx_statusBar { display: none !important; }
 .Fangtx_statusRight { display: flex; align-items: center; gap: 7px; font-size: 11px; }
 .Fangtx_battery {
   width: 20px; height: 10px;
@@ -185,9 +198,20 @@ a.Fangtx_headerAction.Fangtx_aiEntry { color: #ffb35c; }
   transition: color 0.2s ease;
 }
 .Fangtx_navItem svg { width: 23px; height: 23px; }
+/* 底部导航 iconfont 图标：单色字形继承 currentColor，未选中灰、选中红 */
+.Fangtx_iconfont {
+  font-family: 'Fangtx_iconfont' !important;
+  font-size: 23px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 23px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 .Fangtx_navItem:hover { color: #d6d6dc; }
 .Fangtx_navItem.Fangtx_active { color: var(--Fangtx-red); font-weight: 600; }
 .Fangtx_navItem.Fangtx_active svg { filter: drop-shadow(0 3px 8px rgba(255, 90, 78, 0.4)); }
+.Fangtx_navItem.Fangtx_active .Fangtx_iconfont { filter: drop-shadow(0 3px 8px rgba(255, 90, 78, 0.4)); }
 
 .Fangtx_card {
   background: var(--Fangtx-surface);

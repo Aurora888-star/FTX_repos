@@ -44,11 +44,15 @@ function Fangtx_coverStyle(Fangtx_id, Fangtx_color, Fangtx_dbImage) {
   return Fangtx_base + (Fangtx_image ? "background-image:url('" + Fangtx_image + "');" : '');
 }
 
+/* 底部导航图标：统一使用自定义 iconfont 字体（fonts/Fangtx_iconfont.woff2），
+   单色字形继承 currentColor，未选中灰 / 选中红自动生效。
+   对应关系：书城=书本 e64c、短剧=视频 e61e、书架=书架 e620、我的=我的 e617 */
+const Fangtx_iconClass = 'Fangtx_iconfont';
 const Fangtx_icons = {
-  bookstore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
-  shortplay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>',
-  bookshelf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="6" width="5" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>',
-  profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  bookstore: '<i class="' + Fangtx_iconClass + '" aria-hidden="true">&#xe64c;</i>',
+  shortplay: '<i class="' + Fangtx_iconClass + '" aria-hidden="true">&#xe61e;</i>',
+  bookshelf: '<i class="' + Fangtx_iconClass + '" aria-hidden="true">&#xe620;</i>',
+  profile: '<i class="' + Fangtx_iconClass + '" aria-hidden="true">&#xe617;</i>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>',
